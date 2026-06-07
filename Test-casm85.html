@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASM-85 - Inventario de Hábitos de Estudio</title>
+    <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <style>
+        :root {
+            /* LIGHT MODE - Azul Monocromático */
+            --color-bg: #f0f9ff;
+            --color-bg-dark: #0f172a;
+            --color-bg-warm: #ffffff;
+            --color-texto: #0f172a;
+            --color-texto-claro: #334155;
+            --color-borde: #bae6fd;
+            --color-primary: #0284c7;
+            --color-primary-dark: #0369a1;
+            --color-primary-light: #e0f2fe;
+            --color-accent: #0ea5e9;
+            --color-danger: #ef4444;
+            --color-success: #10b981;
+
+            --bg-page: var(--color-bg);
+            --bg-card: var(--color-bg-warm);
+            --primary: var(--color-primary); 
+            --primary-hover: var(--color-primary-dark);
+            --accent: var(--color-accent);
+            --text-main: var(--color-texto);
+            --text-muted: var(--color-texto-claro);
+            --border: var(--color-borde);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        html[data-theme="dark"] {
+            /* DARK MODE - Azul Monocromático */
+            --color-bg: #082f49;
+            --color-bg-dark: #0f172a;
+            --color-bg-warm: #0c4a6e;
+            --color-texto: #f0f9ff;
+            --color-texto-claro: #cbd5e1;
+            --color-borde: #1e3a5f;
+            --color-primary: #38bdf8;
+            --color-primary-dark: #0284c7;
+            --color-primary-light: #072238;
+            --color-accent: #38bdf8;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 !important;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .main-test-container {
+            padding-top: calc(var(--header-height, 72px) + 2rem);
+            padding-bottom: 2rem;
+            min-height: calc(100vh - var(--header-height, 72px));
+        }
+
+        .test-card {
+            max-width: 850px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            background: var(--bg-card);
+            padding: 40px;
+            border: 2px solid var(--border);
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .test-header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+        .test-header p { color: var(--text-muted); }
+
+        /* Instrucciones */
+        .instructions {
+            text-align: center;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        /* Paginación y Progreso */
+        .progress-container { margin-bottom: 30px; }
+        .progress-bar {
+            width: 100%; height: 10px; background: var(--border);
+            border-radius: 5px; overflow: hidden; margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--accent);
+            width: 0%; transition: width 0.4s ease;
+        }
+        .progress-text {
+            text-align: right; color: var(--text-muted);
+            font-size: 0.9rem; font-weight: bold;
+        }
+
+        /* UI de Pregunta Única */
+        .question-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 50px;
+            text-align: center;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: var(--primary); font-size: 1.1rem; font-weight: bold;
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.4rem; font-weight: 600; margin-bottom: 40px;
+            color: var(--color-texto); line-height: 1.4; text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .option-btn {
+            background: var(--bg-page); border: 2px solid var(--border);
+            color: var(--text-main); padding: 20px; border-radius: 8px;
+            font-size: 1.2rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s ease; text-align: center;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: var(--color-primary-light, rgba(59, 130, 246, 0.05));
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: var(--primary); border-color: var(--primary);
+            color: #ffffff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Controles de navegación */
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 30px; gap: 15px; flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 6px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-main); border: 1px solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) { 
+            background: rgba(255,255,255,0.05); border-color: var(--text-muted);
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* RESULTADOS */
+        #results-view { display: none; text-align: center; }
+        
+        .profile-chart {
+            margin: 40px 0; border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; background: rgba(0,0,0,0.05);
+        }
+        .chart-row {
+            display: grid; grid-template-columns: 260px 1fr 60px; align-items: center;
+            gap: 15px; margin-bottom: 20px; border-bottom: 1px dashed var(--border); padding-bottom: 10px;
+        }
+        .chart-label { font-size: 0.9rem; font-weight: bold; text-align: left;}
+        .bar-container {
+            width: 100%; background: var(--border); height: 28px;
+            border-radius: 14px; position: relative; overflow: hidden;
+        }
+        .bar {
+            height: 100%; border-radius: 14px; position: absolute; left: 0;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 10px; font-size: 0.8rem; color: #ffffff; font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6); transition: width 1s ease;
+        }
+        
+        .chart-scale {
+            display: grid; grid-template-columns: 260px 1fr 60px; gap: 15px;
+            margin-bottom: 15px; color: var(--text-muted); font-size: 0.8rem; text-align: left;
+        }
+
+        /* Sección de Interpretaciones */
+        .interpretations-section { margin-top: 40px; text-align: left; }
+        
+        .interp-card {
+            margin-bottom: 20px; padding: 20px; border-radius: 8px;
+            background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+            border-left: 6px solid var(--primary);
+        }
+        .interp-card h4 {
+            color: var(--color-texto); margin-bottom: 8px;
+            display: flex; justify-content: space-between; font-size: 1.1rem;
+        }
+        .interp-pct { font-size: 0.9rem; color: var(--text-muted); font-weight: normal; }
+
+        .category-badge {
+            display: inline-block; padding: 4px 10px; border-radius: 4px;
+            font-size: 0.85rem; font-weight: bold; margin-top: 5px; color: #fff;
+        }
+
+        .missed-question {
+            border-color: var(--danger); background: rgba(239, 68, 68, 0.05);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .pdf-btn {
+            background-color: var(--color-accent); color: #ffffff; font-weight: bold;
+            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;
+            font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+        }
+        .pdf-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .chart-row { grid-template-columns: 100px 1fr 40px; }
+            .chart-label { font-size: 0.75rem; }
+            .chart-scale { grid-template-columns: 100px 1fr 40px; }
+            .interp-card h4 { flex-direction: column; }
+        }
+
+        /* Utilidad de Colores Clínicos */
+        .c-muy-positivo { background-color: var(--color-success); }
+        .c-positivo { background-color: #34d399; }
+        .c-ten-positivo { background-color: var(--primary); }
+        .c-ten-negativo { background-color: #f59e0b; color: #000!important; }
+        .c-negativo { background-color: #f87171; }
+        .c-muy-negativo { background-color: var(--color-danger); }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="google-site-verification" content="oJW00jAbLXFTNO_4LSvhVzvTZS224XL7W_iu-awVlwA" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
+            </a>
+
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación principal">
+                <ul class="header__nav-list">
+                    <li><a href="index.html#quien-soy" class="header__nav-link">Quién Soy</a></li>
+                    <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link" style="color: var(--color-primary); font-weight: 700;">Tests</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-test-container">
+        <div class="container test-card">
+            <div class="test-header">
+                <h1>Test CASM-85</h1>
+                <p>Inventario de Hábitos de Estudio de Luis Vicuña Peri</p>
+            </div>
+
+            <div id="quiz-view">
+                <div class="instructions">
+                    <strong>Instrucciones:</strong> Lea cada afirmación y marque <strong>SIEMPRE</strong> o <strong>NUNCA</strong> según coincida o no con lo que usted hace. Responda con veracidad, no existen respuestas buenas ni malas.
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <details style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; cursor: pointer;">
+                        <summary style="font-size: 0.85rem; color: var(--text-muted);">Herramienta de pruebas (Pegar desde Excel)</summary>
+                        <div style="margin-top: 10px;">
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px;">Pega ÚNICAMENTE las dos columnas de respuesta (SIEMPRE y NUNCA) de los 53 ítems:</p>
+                            <textarea id="excel-paste-area" rows="3" style="width: 100%; background: var(--bg-page); color: var(--text-main); border: 1px solid var(--border); border-radius: 4px; padding: 5px; font-family: monospace;" placeholder="1&#9;&#10;&#9;1&#10;1&#9;"></textarea>
+                            <button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem; padding: 5px 10px;" onclick="loadFromExcel()">Cargar Respuestas y Calcular</button>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <div id="progress-text" class="progress-text">Pregunta 1 de 53</div>
+                </div>
+
+                <div id="question-container">
+                    <!-- La pregunta se inyecta aquí -->
+                </div>
+
+                <div class="controls" style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+                    <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()" disabled>&#8592; Anterior</button>
+                    
+                    <div style="display: flex; gap: 10px; margin-left: auto;">
+                        <button class="btn btn-outline" style="border-color: var(--accent); color: var(--accent); font-size: 0.8rem;" onclick="autoFillMock()" title="Autocompletar test aleatoriamente">Simular Test</button>
+                        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" style="display: none;">Siguiente &#8594;</button>
+                        <button class="btn btn-primary" id="btn-finish" onclick="finishTest()" style="display: none;">Finalizar Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-view">
+                <h2>Perfil de Hábitos de Estudio</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">
+                    Los resultados obtenidos definen la categoría diagnóstica general y el perfil específico por áreas de estudio, indicando las fortalezas y los aspectos que requieren atención.
+                </p>
+
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <button id="toggle-chart-btn" class="btn btn-outline" style="font-size: 0.8rem; padding: 5px 10px;" onclick="toggleChartType()">Ver Gráfico de Líneas</button>
+                </div>
+                <div class="profile-chart">
+                    <div id="bar-chart-container">
+                        <div class="chart-scale" style="text-align: left;">
+                            <div>Áreas de Evaluación</div>
+                            <div style="text-align: center;">Nivel de Eficiencia (Puntuación Bruta / Máxima)</div>
+                            <div>Ptos</div>
+                        </div>
+                        <div id="chart-rows"></div>
+                    </div>
+                    <div id="line-chart-container" style="display: none; padding: 20px 0;">
+                        <svg id="line-chart-svg" viewBox="0 0 500 220" style="width: 100%; height: auto; max-width: 600px; margin: 0 auto; display: block; overflow: visible;"></svg>
+                    </div>
+                </div>
+
+                <div class="interpretations-section" id="interpretations-container">
+                    <!-- Las interpretaciones agrupadas se inyectan aquí -->
+                </div>
+
+                <div class="controls" style="justify-content: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="location.reload()">Realizar Test Nuevamente</button>
+                    <button class="pdf-btn" onclick="downloadPDF()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Descargar resultados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo" style="background-color: #0f172a !important; color: rgba(255,255,255,0.8) !important;">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo" aria-label="Ir al inicio">
+                    <img src="logotipo-blanco.svg" alt="Logotipo" class="footer__logo-img" width="150" height="40">
+                </a>
+                <p class="footer__descripcion">
+                    Consultorio profesional de salud y bienestar integral.
+                </p>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h3 class="footer__titulo">Enlaces</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html#quien-soy">Quién Soy</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contacto">
+                <h3 class="footer__titulo">Contacto</h3>
+                <ul class="footer__contacto-lista">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <a href="mailto:aderiangodoypsi@gmail.com">aderiangodoypsi@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.08 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="tel:+584242631211">+584242631211</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Caracas/Los Teques, Venezuela</span>
+                    </li>
+                </ul>
+
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/aderianpsicoloco?igsh=MWVkcXJleTByaGU2dA==" class="footer__social-link" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jesús-alberto-godoy-de-oliveira-0183ab121?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="10" r="2"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><path d="M14 14a3 3 0 016 0v6"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@aderianpsicoloco" class="footer__social-link" aria-label="TikTok" title="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-14.6 6.4L3 21l3.2-3.2A8.5 8.5 0 1121 11.5z"/><path d="M9 10.5c.3-.8 1-1.3 1.8-1.3s1.5.5 1.8 1.3M13.2 14.3c.3.8 1 1.3 1.8 1.3s1.5-.5 1.8-1.3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__copyright">
+            <div class="container">
+                <p>&copy; 2026 Lic. Jesús Godoy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+<script>
+    // Estructura de Ítems CASM-85 (53 items)
+    // Formato: [ID, "Pregunta", Area (1 a 5), "Respuesta Correcta" ('S' para Siempre, 'N' para Nunca)]
+    const allItems = [
+        [1, "Leo todo lo que tengo que estudiar subrayando los puntos más importantes.", 1, 'S'],
+        [2, "Subrayo las palabras cuyo significado no sé.", 1, 'S'],
+        [3, "Regreso a los puntos subrayados con el propósito de aclararlo.", 1, 'S'],
+        [4, "Busco de inmediato en el diccionario el significado de las palabras que no sé.", 1, 'S'],
+        [5, "Me hago preguntas y me respondo en mi propio lenguaje lo que he comprendido.", 1, 'S'],
+        [6, "Luego escribo en mi propio lenguaje lo que he comprendido.", 1, 'S'],
+        [7, "Doy una leída parte por parte y repito varias veces hasta recitarlo de memoria.", 1, 'N'],
+        [8, "Trato de memorizar todo lo que estudio.", 1, 'N'],
+        [9, "Repaso lo que he estudiado después de 4 a 8 horas.", 1, 'S'],
+        [10, "Me limito a dar una leída general a todo lo que tengo que estudiar.", 1, 'N'],
+        [11, "Trato de relacionar el tema que estoy estudiando con otros temas ya estudiados.", 1, 'S'],
+        [12, "Estudio solo para los exámenes.", 1, 'N'],
+        [13, "Leo la pregunta, busco en el libro y escribo la respuesta casi como dice el libro.", 2, 'N'],
+        [14, "Leo la pregunta, busco en el libro, lo leo todo, lo comprendo y respondo con mis propias palabras.", 2, 'S'],
+        [15, "Empiezo a resolver un problema, no lo entiendo y lo dejo.", 2, 'N'],
+        [16, "Le pido a mis familiares que me ayuden a hacer mis tareas.", 2, 'N'],
+        [17, "Pido a mis compañeros que me ayuden a hacer mis tareas.", 2, 'N'],
+        [18, "Mis padres o familiares me hacen las tareas.", 2, 'N'],
+        [19, "Pido a mis amigos que me presten sus tareas para copiarlas.", 2, 'N'],
+        [20, "Copio las tareas de mis amigos mientras el profesor explica la clase.", 2, 'N'],
+        [21, "Copio las tareas de mis compañeros durante el recreo.", 2, 'N'],
+        [22, "Hago mis tareas en mi casa y las termino en el colegio.", 2, 'S'],
+        [23, "Estudio por lo menos dos horas todos los días.", 3, 'S'],
+        [24, "Espero que se fije la fecha de un examen para ponerme a estudiar.", 3, 'N'],
+        [25, "Cuando hay examen estudio recién el día anterior.", 3, 'N'],
+        [26, "Me pongo a estudiar el mismo día del examen.", 3, 'N'],
+        [27, "Repaso mis cuadernos o apuntes poco antes del examen.", 3, 'N'],
+        [28, "Preparar un plagio por si me olvido el tema.", 3, 'N'],
+        [29, "Confío en que mi compañero me sople alguna respuesta.", 3, 'N'],
+        [30, "Confío en mi buena suerte.", 3, 'N'],
+        [31, "Cuando tengo examen trato de no asistir al colegio.", 3, 'S'],
+        [32, "Me presento a dar mis exámenes sin haber estudiado.", 3, 'N'],
+        [33, "Durante el examen se me confunden los temas, se me olvida lo que he estudiado.", 3, 'N'],
+        [34, "Trato de tomar apuntes de todo lo que dice el profesor.", 4, 'N'],
+        [35, "Sólo tomo apuntes de las cosas más importantes.", 4, 'S'],
+        [36, "Inmediatamente después de una clase ordeno mis apuntes.", 4, 'S'],
+        [37, "Cuando el profesor utiliza alguna palabra que no sé, levanto la mano y pido su significado.", 4, 'S'],
+        [38, "Estoy más atento a las bromas de mis compañeros que a la clase.", 4, 'N'],
+        [39, "Me canso rápidamente y me pongo a hacer otras cosas.", 4, 'N'],
+        [40, "Cuando me aburro me pongo a jugar o a conversar con mi amigo.", 4, 'N'],
+        [41, "Cuando no puedo tomar nota de lo que dice el profesor me aburro y lo dejo todo.", 4, 'N'],
+        [42, "Cuando no entiendo un tema mi mente se pone a pensar soñando despierto.", 4, 'N'],
+        [43, "Mis imaginaciones o fantasías me distraen durante las clases.", 4, 'N'],
+        [44, "Durante las clases me distraigo pensando lo que voy a hacer a la salida.", 4, 'N'],
+        [45, "Durante las clases me gustaría dormir o tal vez irme de clase.", 4, 'N'],
+        [46, "Requiero de música sea del radio o equipo de audio (mp3, mp4).", 5, 'N'],
+        [47, "Requiero la compañía de la TV.", 5, 'N'],
+        [48, "Requiero de tranquilidad y silencio.", 5, 'S'],
+        [49, "Requiero de algún alimento que como mientras estudio.", 5, 'N'],
+        [50, "Mi familia; que conversan, ven TV o escuchan música.", 5, 'N'],
+        [51, "Interrupciones por parte de mis padres pidiéndome algún favor.", 5, 'N'],
+        [52, "Interrupciones de visitas, amigos, que me quitan tiempo.", 5, 'N'],
+        [53, "Interrupciones con fiestas, paseos, citas, etc.", 5, 'N']
+    ];
+
+    const nombresAreas = [
+        "I. ¿Cómo estudia usted?",
+        "II. ¿Cómo hace sus tareas?",
+        "III. ¿Cómo prepara sus exámenes?",
+        "IV. ¿Cómo escucha las clases?",
+        "V. ¿Qué acompaña sus momentos de estudio?"
+    ];
+
+    const maxPuntos = { 1: 12, 2: 10, 3: 11, 4: 12, 5: 8 };
+
+    let currentIndex = 0;
+    const totalQuestions = allItems.length;
+    let userAnswers = {};
+
+    function renderQuestion() {
+        const container = document.getElementById('question-container');
+        const item = allItems[currentIndex];
+        const id = item[0];
+        const text = item[1];
+        
+        const savedValue = userAnswers[id];
+        
+        container.innerHTML = `
+            <div class="question-card" id="q-card">
+                <div class="question-number">Pregunta ${id}</div>
+                <div class="question-text">${text}</div>
+                <div class="options-grid">
+                    <div class="option-btn ${savedValue === 'S' ? 'selected' : ''}" onclick="selectOption(${id}, 'S')">
+                        SIEMPRE
+                    </div>
+                    <div class="option-btn ${savedValue === 'N' ? 'selected' : ''}" onclick="selectOption(${id}, 'N')">
+                        NUNCA
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('progress-text').innerText = `Pregunta ${currentIndex + 1} de ${totalQuestions}`;
+        document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / totalQuestions) * 100}%`;
+        
+        document.getElementById('btn-prev').disabled = currentIndex === 0;
+        
+        const btnNext = document.getElementById('btn-next');
+        const btnFinish = document.getElementById('btn-finish');
+        
+        if (currentIndex === totalQuestions - 1) {
+            btnNext.style.display = 'none';
+            btnFinish.style.display = 'block';
+        } else {
+            btnFinish.style.display = 'none';
+            btnNext.style.display = 'block';
+        }
+    }
+
+    function selectOption(id, val) {
+        userAnswers[id] = val;
+        
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(btn => btn.classList.remove('selected'));
+        
+        let btnIndex = val === 'S' ? 0 : 1;
+        btns[btnIndex].classList.add('selected');
+
+        document.getElementById('q-card').classList.remove('missed-question');
+
+        setTimeout(() => {
+            if (currentIndex < totalQuestions - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }, 350);
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        const currentId = allItems[currentIndex][0];
+        if (!userAnswers[currentId]) {
+            const card = document.getElementById('q-card');
+            card.classList.add('missed-question');
+            setTimeout(() => card.classList.remove('missed-question'), 500);
+            return;
+        }
+        
+        if (currentIndex < totalQuestions - 1) {
+            currentIndex++;
+            renderQuestion();
+        }
+    }
+
+    function finishTest() {
+        const currentId = allItems[currentIndex][0];
+        if (!userAnswers[currentId]) {
+            const card = document.getElementById('q-card');
+            card.classList.add('missed-question');
+            setTimeout(() => card.classList.remove('missed-question'), 500);
+            return;
+        }
+        
+        calcularResultados();
+    }
+
+    function autoFillMock() {
+        // Llena aleatoriamente tendiendo a perfiles realistas
+        allItems.forEach(item => {
+            const id = item[0];
+            const correct = item[3];
+            // 60% de probabilidad de tener un buen hábito
+            userAnswers[id] = Math.random() > 0.4 ? correct : (correct === 'S' ? 'N' : 'S');
+        });
+        calcularResultados();
+    }
+
+    function loadFromExcel() {
+        const text = document.getElementById('excel-paste-area').value.trim();
+        if (!text) { alert('Pega las respuestas primero.'); return; }
+        let lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+        
+        let answersCount = 0;
+        let itemIndex = 0;
+
+        for (let i = 0; i < lines.length && itemIndex < 53; i++) {
+            let line = lines[i];
+            // Si la línea contiene el texto de la pregunta, intentamos extraer los números.
+            // Para simplificar, buscamos si hay un '1' (o 'x') separado por tabulaciones.
+            let parts = line.split('\t');
+            
+            // Si copiaron sólo las dos columnas, parts debería tener tamaño 2 o poco más
+            // Si hay muchas columnas, asumimos que las respuestas SIEMPRE y NUNCA están hacia el final, 
+            // pero lo más seguro es revisar los valores.
+            
+            // Buscar valores truthy ('1', 'x', etc.) en las partes
+            let vals = parts.map(p => p.trim());
+            let hasS = false;
+            let hasN = false;
+            
+            if (vals.length >= 2) {
+                // Tomar los últimos dos como NUNCA y SIEMPRE si copiaron varias columnas, 
+                // o los primeros dos si solo copiaron las dos columnas.
+                // Lo más común es que las columnas sean: ..., "SIEMPRE", "NUNCA", ...
+                // Si solo copian 2: vals[0] es Siempre, vals[1] es Nunca
+                let v1 = vals[vals.length - 2];
+                let v2 = vals[vals.length - 1];
+                
+                // Si copian todo desde A hasta K, length es 11. 
+                // J es 9 (Siempre), K es 10 (Nunca)
+                if (vals.length >= 10 && vals.length <= 13) {
+                    v1 = vals[9];
+                    v2 = vals[10];
+                } else if (vals.length >= 2) {
+                    // Buscar los dos únicos valores no vacíos (o los últimos)
+                    let nonEmpties = [];
+                    for(let k=0; k<vals.length; k++) {
+                        if(vals[k] === '1' || vals[k].toLowerCase() === 'x') {
+                            nonEmpties.push(k);
+                        }
+                    }
+                    if (nonEmpties.length > 0) {
+                        // Asumimos que si está a la izquierda es Siempre, si está a la derecha es Nunca.
+                        // Esto es frágil, pero funciona si solo copiaron 2 columnas.
+                        // En realidad, si copiaron 2 columnas y vals[0] es '1', es Siempre.
+                        if (vals[0] === '1' || vals[0].toLowerCase() === 'x') hasS = true;
+                        else if (vals[1] === '1' || vals[1].toLowerCase() === 'x') hasN = true;
+                    }
+                }
+                
+                if (v1 === '1' || v1 === 'x' || v1 === 'X') hasS = true;
+                if (v2 === '1' || v2 === 'x' || v2 === 'X') hasN = true;
+            } else if (vals.length === 1) {
+                // Raro, solo una columna. No podemos distinguir bien si no sabemos la posición.
+            }
+
+            if (hasS || hasN) {
+                let id = allItems[itemIndex][0];
+                userAnswers[id] = hasS ? 'S' : 'N';
+                answersCount++;
+                itemIndex++;
+            }
+        }
+        
+        if (answersCount >= 53) {
+            calcularResultados();
+        } else {
+            alert('Se cargaron ' + answersCount + ' respuestas de las 53 necesarias. Asegúrate de copiar las columnas correctamente, idealmente sólo las 2 columnas de SIEMPRE y NUNCA o todas las columnas desde la A hasta la K.');
+        }
+    }
+
+    // Funciones Diagnósticas
+    function getCategoryColor(cat) {
+        if(cat === "Muy Positivo") return "c-muy-positivo";
+        if(cat === "Positivo") return "c-positivo";
+        if(cat === "Tendencia Positivo") return "c-ten-positivo";
+        if(cat === "Tendencia Negativo") return "c-ten-negativo";
+        if(cat === "Negativo") return "c-negativo";
+        return "c-muy-negativo"; // Muy Negativo
+    }
+
+    function getDiagnosticCategory(area, score) {
+        if (area === 1) {
+            if(score === 0) return "Muy Negativo"; if(score <= 2) return "Negativo"; if(score <= 4) return "Tendencia Negativo"; if(score <= 7) return "Tendencia Positivo"; if(score <= 9) return "Positivo"; return "Muy Positivo";
+        } else if (area === 2) {
+            if(score === 0) return "Muy Negativo"; if(score <= 2) return "Negativo"; if(score <= 5) return "Tendencia Negativo"; if(score <= 7) return "Tendencia Positivo"; if(score <= 9) return "Positivo"; return "Muy Positivo";
+        } else if (area === 3) {
+            if(score <= 1) return "Muy Negativo"; if(score <= 3) return "Negativo"; if(score <= 6) return "Tendencia Negativo"; if(score <= 8) return "Tendencia Positivo"; if(score <= 10) return "Positivo"; return "Muy Positivo";
+        } else if (area === 4) {
+            if(score <= 1) return "Muy Negativo"; if(score <= 3) return "Negativo"; if(score <= 5) return "Tendencia Negativo"; if(score <= 7) return "Tendencia Positivo"; if(score <= 9) return "Positivo"; return "Muy Positivo";
+        } else if (area === 5) {
+            if(score === 0) return "Muy Negativo"; if(score <= 3) return "Negativo"; if(score === 4) return "Tendencia Negativo"; if(score === 5) return "Tendencia Positivo"; if(score === 6) return "Positivo"; return "Muy Positivo";
+        } else if (area === "GLOBAL") {
+            if(score <= 8) return "Muy Negativo"; if(score <= 17) return "Negativo"; if(score <= 27) return "Tendencia Negativo"; if(score <= 35) return "Tendencia Positivo"; if(score <= 43) return "Positivo"; return "Muy Positivo";
+        }
+    }
+
+    function getDiagnosticText(cat) {
+        switch(cat) {
+            case "Muy Positivo": return "Excelentes hábitos de estudio. Emplea técnicas sumamente efectivas que garantizan un óptimo aprendizaje y rendimiento académico.";
+            case "Positivo": return "Cuenta con buenos hábitos en general. Su método de estudio es adecuado, aunque podría optimizar algunos detalles específicos.";
+            case "Tendencia Positivo": return "Muestra un manejo aceptable de las técnicas de estudio, sin embargo, existen varias distracciones o prácticas que merman su eficiencia y requieren corrección.";
+            case "Tendencia Negativo": return "Se observa la presencia de malos hábitos de estudio que ya comienzan a interferir notablemente con el aprendizaje y retención de información.";
+            case "Negativo": return "Hábitos deficientes. Carece de estrategias apropiadas, lo que le genera fatiga innecesaria y escasos resultados académicos.";
+            case "Muy Negativo": return "Se encuentra en riesgo. Sus hábitos de estudio son perjudiciales y contraproducentes. Urge una reestructuración total en la forma de abordar sus responsabilidades escolares.";
+            default: return "";
+        }
+    }
+
+    function calcularResultados() {
+        let scores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+        let totalScore = 0;
+
+        allItems.forEach(item => {
+            const id = item[0];
+            const area = item[2];
+            const correctAns = item[3];
+            
+            if (userAnswers[id] === correctAns) {
+                scores[area]++;
+                totalScore++;
+            }
+        });
+
+        // Generar Gráfico Global
+        const globalCat = getDiagnosticCategory("GLOBAL", totalScore);
+        const globalColorClass = getCategoryColor(globalCat);
+
+        let resultsHtml = `
+            <div class="interp-card" style="border-left-width: 8px; margin-bottom: 35px;">
+                <h3 style="color: var(--primary); margin-bottom: 5px;">DIAGNÓSTICO GENERAL</h3>
+                <h1 style="margin: 10px 0;">${totalScore} / 53 pts</h1>
+                <div class="category-badge ${globalColorClass}" style="font-size: 1.1rem; margin-bottom: 15px;">${globalCat.toUpperCase()}</div>
+                <p style="font-size: 1.05rem; line-height: 1.6;">${getDiagnosticText(globalCat)}</p>
+            </div>
+            <h3 style="text-align: left; margin-bottom: 15px; color: var(--text-main);">Desglose por Áreas:</h3>
+        `;
+
+        // Generar Gráficos por Área
+        let chartHtml = '';
+        for(let i=1; i<=5; i++) {
+            const s = scores[i];
+            const max = maxPuntos[i];
+            const pct = Math.round((s / max) * 100);
+            const cat = getDiagnosticCategory(i, s);
+            const colorClass = getCategoryColor(cat);
+            const nombre = nombresAreas[i-1];
+
+            chartHtml += `
+                <div class="chart-row">
+                    <div class="chart-label">${nombre}</div>
+                    <div class="bar-container">
+                        <div class="bar ${colorClass}" style="width: ${pct}%;">${pct}%</div>
+                    </div>
+                    <div style="font-size: 0.9rem; text-align: right; font-weight: bold;">
+                        ${s} <span style="font-size: 0.75rem; color:var(--text-muted);">/ ${max}</span>
+                    </div>
+                </div>
+            `;
+
+            resultsHtml += `
+                <div class="interp-card">
+                    <h4>${nombre} <span class="category-badge ${colorClass}" style="margin-top:0;">${cat}</span></h4>
+                    <p style="font-size:0.95rem; color: var(--text-muted); margin-top: 10px;">Obtuvo <strong>${s} de ${max} puntos</strong> posibles en esta área técnica.</p>
+                </div>
+            `;
+        }
+
+        document.getElementById('chart-rows').innerHTML = chartHtml;
+        document.getElementById('interpretations-container').innerHTML = resultsHtml;
+
+        // Draw Line Chart
+        drawLineChart(Object.keys(maxPuntos).map(k => Math.round((scores[k] / maxPuntos[k]) * 100)));
+
+        document.getElementById('quiz-view').style.display = 'none';
+        document.getElementById('results-view').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function downloadPDF() {
+        const btn = document.querySelector('.pdf-btn');
+        if (btn) btn.style.display = 'none';
+        
+        const originalText = btn.innerHTML;
+        const element = document.getElementById('results-view');
+        
+        if (!element) return;
+
+        html2canvas(element, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: window.getComputedStyle(document.body).backgroundColor || '#ffffff'
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'Resultados_CASM85.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            if (btn) {
+                btn.style.display = 'inline-flex';
+                btn.innerHTML = originalText;
+            }
+        }).catch(err => {
+            console.error(err);
+            alert("Hubo un problema al generar la captura.");
+            if (btn) {
+                btn.style.display = 'inline-flex';
+                btn.innerHTML = originalText;
+            }
+        });
+    }
+
+    function toggleChartType() {
+        const barContainer = document.getElementById('bar-chart-container');
+        const lineContainer = document.getElementById('line-chart-container');
+        const btn = document.getElementById('toggle-chart-btn');
+        
+        if (barContainer.style.display !== 'none') {
+            barContainer.style.display = 'none';
+            lineContainer.style.display = 'block';
+            btn.innerText = 'Ver Gráfico de Barras';
+        } else {
+            barContainer.style.display = 'block';
+            lineContainer.style.display = 'none';
+            btn.innerText = 'Ver Gráfico de Líneas';
+        }
+    }
+
+    function drawLineChart(percentages) {
+        const svg = document.getElementById('line-chart-svg');
+        const width = 500;
+        const height = 220;
+        const paddingLeft = 40;
+        const paddingRight = 20;
+        const paddingTop = 30;
+        const paddingBottom = 40;
+        const chartW = width - paddingLeft - paddingRight;
+        const chartH = height - paddingTop - paddingBottom;
+        
+        const maxVal = 100;
+        const stepX = chartW / (percentages.length - 1);
+        
+        let points = '';
+        let circles = '';
+        let labelsX = '';
+        
+        let guidelines = '';
+        [0, 20, 40, 60, 80, 100].forEach(yVal => {
+            const y = height - paddingBottom - (yVal / maxVal) * chartH;
+            guidelines += `<line x1="${paddingLeft}" y1="${y}" x2="${width - paddingRight}" y2="${y}" stroke="var(--border)" stroke-dasharray="4,4" />`;
+            guidelines += `<text x="${paddingLeft - 8}" y="${y + 4}" fill="var(--text-muted)" font-size="12" text-anchor="end">${yVal}</text>`;
+        });
+
+        const romanAreas = ['I', 'II', 'III', 'IV', 'V'];
+
+        percentages.forEach((pct, i) => {
+            const x = paddingLeft + i * stepX;
+            const y = height - paddingBottom - (pct / maxVal) * chartH;
+            points += `${x},${y} `;
+            circles += `<circle cx="${x}" cy="${y}" r="5" fill="var(--primary)" stroke="var(--bg-card)" stroke-width="2" />`;
+            circles += `<text x="${x}" y="${y - 12}" fill="var(--text-main)" font-size="14" text-anchor="middle" font-weight="bold">${pct}</text>`;
+            labelsX += `<text x="${x}" y="${height - paddingBottom + 20}" fill="var(--text-muted)" font-size="12" text-anchor="middle">Área ${romanAreas[i]}</text>`;
+        });
+
+        svg.innerHTML = `
+            ${guidelines}
+            <polyline points="${points.trim()}" fill="none" stroke="var(--primary)" stroke-width="3" />
+            ${circles}
+            ${labelsX}
+            <text x="${width/2}" y="${height - 5}" fill="var(--text-main)" font-size="12" text-anchor="middle" font-weight="bold">Perfil de Hábitos de Estudio</text>
+        `;
+    }
+
+    renderQuestion();
+</script>
+</body>
+</html>

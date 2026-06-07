@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIL Test - Sentido en la Vida</title>
+    <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <style>
+        :root {
+            /* LIGHT MODE - Azul Monocromático */
+            --color-bg: #f0f9ff; /* Fondo general azul muy suave */
+            --color-bg-dark: #0f172a; /* Restaurado para que el footer sea oscuro */
+            --color-bg-warm: #ffffff; /* Tarjeta principal blanca */
+            --color-texto: #0f172a; /* Texto azul muy oscuro */
+            --color-texto-claro: #334155; /* Texto secundario */
+            --color-borde: #bae6fd; /* Bordes azul claro */
+            --color-primary: #0284c7; /* Azul profesional para botones */
+            --color-primary-dark: #0369a1; /* Azul oscuro para hover */
+            --color-primary-light: #e0f2fe; /* Azul resaltado claro */
+            --color-accent: #0ea5e9; /* Azul vibrante */
+
+            --bg-page: var(--color-bg);
+            --bg-card: var(--color-bg-warm);
+            --primary: var(--color-primary); 
+            --blue-accent: var(--color-primary-dark);
+            --text-main: var(--color-texto);
+            --text-highlight: var(--color-texto);
+            --text-muted: var(--color-texto-claro);
+            --border: var(--color-borde);
+            --progress-bg: rgba(0,0,0,0.05);
+            
+            /* Colores de diagnóstico */
+            --c-neurosis: #b71c1c;
+            --c-vacio: #d32f2f;
+            --c-frustracion: #f57c00;
+            --c-indefinicion: #1976d2;
+            --c-orientado: #0288d1;
+            --c-realizacion: #388e3c;
+            --c-plenitud: #1b5e20;
+        }
+
+        html[data-theme="dark"] {
+            /* DARK MODE - Azul Monocromático */
+            --color-bg: #082f49;
+            --color-bg-dark: #0f172a; /* Footer invariable */
+            --color-bg-warm: #0c4a6e;
+            --color-texto: #f0f9ff;
+            --color-texto-claro: #cbd5e1;
+            --color-borde: #1e3a5f;
+            --color-primary: #38bdf8;
+            --color-primary-dark: #0284c7;
+            --color-primary-light: #072238;
+            --color-accent: #38bdf8;
+            --progress-bg: rgba(255,255,255,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .test-header {
+            background-color: var(--bg-page);
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary);
+            text-align: center;
+        }
+
+        .test-header h1 {
+            color: var(--text-highlight);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .test-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .test-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border: 2px solid var(--border);
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--progress-bg);
+            margin-bottom: 30px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .instructions {
+            background-color: var(--border);
+            padding: 20px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .instructions h2 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .instructions p {
+            font-size: 0.9rem;
+        }
+
+        .question-step {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .question-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-.test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            color: var(--text-highlight);
+            min-height: 3.5rem;
+        }
+
+        .radio-group {
+            background: var(--bg-page);
+            padding: 30px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .poles-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .radios-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .radio-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            flex: 1;
+            transition: transform 0.2s;
+        }
+
+        .radio-item:hover {
+            transform: scale(1.1);
+        }
+
+        .radio-item input {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .radio-item span {
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--text-muted);
+        }
+
+        .radio-item input:checked + span {
+            color: var(--primary);
+        }
+
+        /* Rejilla para selector de edad */
+        .age-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .age-option {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            color: var(--text-muted);
+        }
+
+        .age-option:hover {
+            border-color: var(--primary);
+            background: rgba(48, 79, 254, 0.1);
+        }
+
+        .age-option input {
+            display: none;
+        }
+
+        .age-option.selected {
+            background: var(--primary);
+            color: var(--text-main);
+            border-color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 18px;
+            font-size: 1rem;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            border-radius: 6px;
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 2px solid var(--border);
+        }
+
+        .btn-back:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-next, .btn-submit {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .btn:hover:not(:disabled) {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+        }
+
+        #results-view {
+            display: none;
+        }
+
+        .results-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-highlight);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .result-box {
+            margin-bottom: 25px;
+            padding: 30px;
+            border-radius: 8px;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .result-.test-header {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 15px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .result-stats {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            font-family: monospace;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .result-desc {
+            font-size: 1.05rem;
+            background: rgba(0,0,0,0.25);
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        .subscales-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        footer {
+            background-color: var(--bg-page);
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .poles-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                font-size: 0.8rem;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+            .result-.test-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+
+    <style>
+        body { padding: 0 !important; }
+        .main-test-container {
+            padding-top: calc(var(--header-height, 72px) + 2rem);
+            padding-bottom: 2rem;
+            min-height: calc(100vh - var(--header-height, 72px));
+        }
+        .pdf-btn {
+            background-color: var(--color-accent);
+            color: #ffffff;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+        .pdf-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="google-site-verification" content="oJW00jAbLXFTNO_4LSvhVzvTZS224XL7W_iu-awVlwA" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
+            </a>
+
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación principal">
+                <ul class="header__nav-list">
+                    <li><a href="index.html#quien-soy" class="header__nav-link">Quién Soy</a></li>
+                    <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link" style="color: var(--color-primary); font-weight: 700;">Tests</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+    <div class="main-test-container">
+    
+    
+
+<div class="test-header">
+    <h1>Test de Sentido de Vida</h1>
+    <p>Purpose in Life Test (PIL) - Evaluación en Percentiles</p>
+</div>
+
+<main>
+    
+
+<div class="test-header">
+    <h1>Test de Sentido de Vida</h1>
+    <p>Purpose in Life Test (PIL) - Evaluación en Percentiles</p>
+</div>
+
+<main>
+    <div id="quiz-view" class="container">
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div id="intro-section" class="instructions">
+            <h2>Instrucciones</h2>
+            <p>Seleccione primero su rango de edad. Luego, para cada afirmación, marque el número (1 al 7) que mejor describa su realidad actual. Las respuestas se analizarán comparadas estadísticamente con su grupo etario.</p>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <details style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; cursor: pointer;">
+                <summary style="font-size: 0.85rem; color: var(--text-muted);">Herramienta de pruebas (Pegar desde Excel)</summary>
+                <div style="margin-top: 10px;">
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px;">Asegúrate de haber seleccionado tu edad arriba. Luego, pega las respuestas (del 1 al 7) de los 20 ítems en una columna:</p>
+                    <textarea id="excel-paste-area" rows="3" style="width: 100%; background: var(--bg-page); color: var(--text-main); border: 1px solid var(--border); border-radius: 4px; padding: 5px; font-family: monospace;" placeholder="4&#10;7&#10;1&#10;..."></textarea>
+                    <button class="btn" style="margin-top: 10px; font-size: 0.8rem; padding: 5px 10px; background-color: var(--primary); color: white; border: none; border-radius: 4px;" onclick="loadFromExcel()">Cargar Respuestas y Calcular</button>
+                </div>
+            </details>
+        </div>
+
+        <form id="pil-form">
+            <!-- Paso 0: Edad -->
+            <div id="step-0" class="question-step active">
+                <div class="question-header">
+                    <span class="question-number">Paso Previo: Datos Demográficos</span>
+                </div>
+                <div class="question-text">Seleccione su rango de edad para aplicar los baremos correctos:</div>
+                <div class="age-grid">
+                    <label class="age-option"><input type="radio" name="ageGroup" value="15-17" onchange="selectAge(this)"> 15 a 17 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="18-19" onchange="selectAge(this)"> 18 a 19 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="20-25" onchange="selectAge(this)"> 20 a 25 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="26-29" onchange="selectAge(this)"> 26 a 29 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="30-39" onchange="selectAge(this)"> 30 a 39 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="40-49" onchange="selectAge(this)"> 40 a 49 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="50-59" onchange="selectAge(this)"> 50 a 59 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="60-69" onchange="selectAge(this)"> 60 a 69 años</label>
+                    <label class="age-option"><input type="radio" name="ageGroup" value="70-79" onchange="selectAge(this)"> 70 a 79 años</label>
+                </div>
+            </div>
+
+            <!-- Contenedor para las 20 preguntas -->
+            <div id="questions-container"></div>
+            
+            <div class="nav-buttons">
+                <button type="button" id="btn-prev" class="btn btn-back" onclick="changeQuestion(-1)" disabled>Anterior</button>
+                <button type="button" id="btn-next" class="btn btn-next" onclick="changeQuestion(1)">Siguiente</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="results-view" class="container">
+        <h2 class="results-title">Interpretación Clínica</h2>
+        <div id="global-result"></div>
+        
+        <h3 style="color: var(--text-muted); margin-bottom: 20px; text-align: center; text-transform: uppercase; font-size: 1.1rem; border-top: 1px solid var(--border); padding-top: 30px;">Análisis de Subescalas</h3>
+        <div id="subscales-result" class="subscales-grid"></div>
+        
+        <div class="controls" style="display: flex; gap: 15px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
+                <button class="btn btn-next" onclick="location.reload()">Realizar Test Nuevamente</button>
+                <button class="pdf-btn" onclick="downloadPDF()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Descargar resultados
+                </button>
+            </div>
+            <script>
+                function downloadPDF() {
+                    const btn = document.querySelector('.pdf-btn');
+                    if (btn) btn.style.display = 'none';
+                    
+                    // Asegurarnos de que el botón dice que está cargando
+                    const originalText = btn.innerHTML;
+                    
+                    // Buscar el contenedor de resultados (diferente ID en IPP vs PIL)
+                    const element = document.getElementById('results-view') || document.getElementById('results-screen');
+                    
+                    if (!element) {
+                        alert("No se encontró la vista de resultados.");
+                        if (btn) btn.style.display = 'inline-flex';
+                        return;
+                    }
+
+                    // Usar html2canvas para crear una captura de pantalla
+                    html2canvas(element, {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: window.getComputedStyle(document.body).backgroundColor || '#ffffff'
+                    }).then(canvas => {
+                        // Descargar como imagen PNG
+                        const link = document.createElement('a');
+                        link.download = 'Resultados_Test.webp';
+                        link.href = canvas.toDataURL('image/png');
+                        link.click();
+                        
+                        if (btn) {
+                            btn.style.display = 'inline-flex';
+                            btn.innerHTML = originalText;
+                        }
+                    }).catch(err => {
+                        console.error(err);
+                        alert("Hubo un problema al generar la captura.");
+                        if (btn) {
+                            btn.style.display = 'inline-flex';
+                            btn.innerHTML = originalText;
+                        }
+                    });
+                }
+            </script>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2024 Evaluación Psicológica Digital</p>
+    <p>Algoritmo de Percentiles basado en Baremos de Adaptación Argentina (Manual A. Gottfried).</p>
+</footer>
+
+<script>
+    
+    // Baremos extraídos del manual (Percentil vs Puntaje Bruto).
+    // Estructura: 'GrupoEdad': [ [percentil, puntajeBruto], ... ] ordenados ascendentemente
+    const baremosData = {
+        total: {
+            '15-17': [[1,68], [5,75], [10,81], [20,91], [25,93], [30,94], [40,97], [50,102], [60,108], [70,111], [75,113], [80,117], [90,122], [95,126], [99,128]],
+            '18-19': [[1,64], [5,76], [10,85], [20,94], [25,98], [30,101], [40,106], [50,109], [60,114], [70,114], [75,117], [80,119], [90,124], [95,129], [99,134]],
+            '20-25': [[1,64], [5,77], [10,84], [20,93], [25,97], [30,101], [40,106], [50,110], [60,112], [70,118], [75,120], [80,122], [90,127], [95,131], [99,136]],
+            '26-29': [[1,67], [5,83], [10,88], [20,93], [25,96], [30,99], [40,106], [50,113], [60,115], [70,118], [75,121], [80,123], [90,128], [95,130], [99,137]],
+            '30-39': [[1,67], [5,82], [10,89], [20,95], [25,99], [30,103], [40,108], [50,112], [60,115], [70,120], [75,122], [80,125], [90,130], [95,132], [99,138]],
+            '40-49': [[1,69], [5,80], [10,87], [20,96], [25,99], [30,105], [40,111], [50,115], [60,119], [70,122], [75,124], [80,126], [90,130], [95,134], [99,138]],
+            '50-59': [[1,67], [5,88], [10,92], [20,98], [25,105], [30,109], [40,115], [50,117], [60,122], [70,125], [75,125], [80,128], [90,131], [95,134], [99,137]],
+            '60-69': [[1,67], [5,79], [10,83], [20,95], [25,99], [30,102], [40,110], [50,114], [60,117], [70,122], [75,125], [80,126], [90,129], [95,131], [99,134]],
+            '70-79': [[5,69], [10,72], [20,81], [25,87], [30,90], [40,97], [50,100], [60,106], [70,112], [75,113], [80,114], [90,121], [95,130], [99,132]]
+        },
+        percepcion: {
+            '15-17': [[1,38], [10,45], [25,51], [50,57], [75,64], [90,67], [99,72]],
+            '18-19': [[1,34], [10,46], [25,53], [50,60], [75,65], [90,69], [99,75]],
+            '20-25': [[1,32], [10,46], [25,53], [50,62], [75,67], [90,71], [99,76]],
+            '26-29': [[1,36], [10,47], [25,54], [50,63], [75,68], [90,72], [99,76]],
+            '30-39': [[1,37], [10,48], [25,55], [50,63], [75,69], [90,74], [99,77]],
+            '40-49': [[1,38], [10,49], [25,56], [50,64], [75,69], [90,75], [99,77]],
+            '50-59': [[1,38], [10,51], [25,57], [50,64], [75,71], [90,75], [99,77]],
+            '60-69': [[1,36], [10,46], [25,53], [50,64], [75,70], [90,72], [99,74]],
+            '70-79': [[5,38], [10,43], [25,49], [50,57], [75,64], [90,67], [95,72]]
+        },
+        vivencia: {
+            '15-17': [[5,14], [10,17], [25,20], [50,23], [75,27], [90,29], [99,33]],
+            '18-19': [[1,13], [10,18], [25,20], [50,25], [75,29], [90,30], [99,35]],
+            '20-25': [[1,14], [10,19], [25,23], [50,26], [75,29], [90,32], [95,33]],
+            '26-29': [[1,14], [10,19], [25,23], [50,26], [75,30], [90,32], [99,35]],
+            '30-39': [[1,14], [10,19], [25,23], [50,28], [75,30], [90,32], [99,35]],
+            '40-49': [[1,14], [10,21], [25,24], [50,29], [75,31], [90,32], [99,35]],
+            '50-59': [[5,17], [10,19], [25,25], [50,30], [75,32], [90,34], [95,34]],
+            '60-69': [[5,18], [10,20], [25,23], [50,27], [75,30], [90,32], [99,34]],
+            '70-79': [[5,9],  [10,11], [25,17], [50,22], [75,27], [90,29], [95,31]]
+        },
+        actitud: {
+            '15-17': [[1,9],  [10,13], [25,17], [50,20], [75,22], [90,24], [95,25]],
+            '18-19': [[1,10], [10,15], [25,18], [50,21], [75,23], [90,25], [95,25]],
+            '20-25': [[1,10], [10,16], [25,19], [50,22], [75,23], [90,25], [95,26]],
+            '26-29': [[1,11], [10,16], [25,20], [50,22], [75,24], [90,26], [99,28]],
+            '30-39': [[1,11], [10,17], [25,19], [50,22], [75,25], [90,26], [99,28]],
+            '40-49': [[1,12], [10,17], [25,19], [50,23], [75,25], [90,27], [99,28]],
+            '50-59': [[1,13], [10,18], [25,21], [50,24], [75,26], [90,27], [95,28]],
+            '60-69': [[1,13], [10,18], [25,21], [50,23], [75,25], [90,27], [99,28]],
+            '70-79': [[5,13], [10,13], [25,20], [50,22], [75,25], [90,27], [95,28]]
+        }
+    };
+
+    const questions = [
+        { id: 1, text: "1. Generalmente estoy:", left: "1 (Completamente aburrido)", right: "7 (Totalmente entusiasmado)", reverse: false },
+        { id: 2, text: "2. La vida me parece:", left: "7 (Siempre emocionante)", right: "1 (Completamente rutinaria)", reverse: true },
+        { id: 3, text: "3. Para mi vida:", left: "1 (No tengo meta ni propósito claro)", right: "7 (Tengo metas y propósitos bien definidos)", reverse: false },
+        { id: 4, text: "4. Mi existencia, mi vida personal:", left: "1 (No tiene ningún sentido)", right: "7 (Tiene mucho sentido)", reverse: false },
+        { id: 5, text: "5. Vivo cada día como:", left: "7 (Constantemente nuevo)", right: "1 (Exactamente idéntico)", reverse: true },
+        { id: 6, text: "6. Si pudiera elegir, preferiría:", left: "1 (No haber nacido)", right: "7 (Vivir mil veces más una vida idéntica a la mía)", reverse: false },
+        { id: 7, text: "7. Después de jubilarme o retirarme, me gustaría:", left: "7 (Hacer algunas cosas que siempre me interesaron)", right: "1 (Vaguear el resto de mi vida)", reverse: true },
+        { id: 8, text: "8. En alcanzar las metas de la vida:", left: "1 (No he progresado nada)", right: "7 (He progresado mucho)", reverse: false },
+        { id: 9, text: "9. Mi vida está:", left: "1 (Vacía, llena de desesperación)", right: "7 (Llena de cosas buenas y valiosas)", reverse: false },
+        { id: 10, text: "10. Si muriera hoy, sentiría que mi vida:", left: "7 (Valió mucho la pena)", right: "1 (No valió la pena para nada)", reverse: true },
+        { id: 11, text: "11. Al pensar mi vida:", left: "1 (Me pregunto a menudo por qué existo)", right: "7 (Siempre veo una razón por la que estoy aquí)", reverse: false },
+        { id: 12, text: "12. Considero que el mundo en el que vivo:", left: "1 (Me confunde completamente)", right: "7 (Tiene sentido para mi vida)", reverse: false },
+        { id: 13, text: "13. Yo soy:", left: "1 (Muy irresponsable)", right: "7 (Muy responsable)", reverse: false },
+        { id: 14, text: "14. Creo que el hombre para tomar sus propias decisiones es:", left: "7 (Totalmente libre para elegir)", right: "1 (Completamente limitado)", reverse: true },
+        { id: 15, text: "15. Con respecto a la muerte:", left: "7 (Estoy preparado y no tengo miedo)", right: "1 (No estoy preparado y tengo miedo)", reverse: true },
+        { id: 16, text: "16. Con respecto al suicidio:", left: "1 (He pensado seriamente que es una salida)", right: "7 (Nunca he pensado en ello)", reverse: false },
+        { id: 17, text: "17. Considero que mi capacidad para encontrar un sentido o misión:", left: "7 (Es muy grande)", right: "1 (Es prácticamente nula)", reverse: true },
+        { id: 18, text: "18. Mi vida está:", left: "7 (En mis manos y bajo mi control)", right: "1 (Fuera de mis manos y controlada por factores externos)", reverse: true },
+        { id: 19, text: "19. Enfrentarme a mis tareas diarias es:", left: "7 (Una fuente de placer y satisfacción)", right: "1 (Una experiencia aburrida y penosa)", reverse: true },
+        { id: 20, text: "20. Yo he descubierto que:", left: "1 (No tengo ningún sentido, ni propósito)", right: "7 (Tengo metas claras y un sentido que me satisface)", reverse: false }
+    ];
+
+    let currentStep = 0;
+    const totalSteps = questions.length + 1; // Edad(0) + 20 preguntas
+
+    function selectAge(radio) {
+        document.querySelectorAll(".age-option").forEach(opt => opt.classList.remove("selected"));
+        radio.parentElement.classList.add("selected");
+        setTimeout(() => changeQuestion(1), 300);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById("questions-container");
+        questions.forEach((q, index) => {
+            const stepIndex = index + 1; // step 0 is age
+            const values = q.reverse ? [7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7];
+            let radiosHTML = "";
+            
+            values.forEach(val => {
+                radiosHTML += `
+                    <label class="radio-item">
+                        <input type="radio" name="q${q.id}" value="${val}" onchange="autoNext()">
+                        <span>${val}</span>
+                    </label>
+                `;
+            });
+
+            const html = `
+                <div id="step-${stepIndex}" class="question-step">
+                    <div class="question-header">
+                        <span class="question-number">Pregunta ${stepIndex} de ${questions.length}</span>
+                    </div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="radio-group">
+                        <div class="poles-container">
+                            <span class="left-pole">${q.left}</span>
+                            <span class="right-pole">${q.right}</span>
+                        </div>
+                        <div class="radios-container">${radiosHTML}</div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+        updateProgress();
+    }
+
+    function changeQuestion(delta) {
+        const nextStep = currentStep + delta;
+        
+        // Validación antes de avanzar
+        if (delta > 0) {
+            if (currentStep === 0) {
+                const ageSel = document.querySelector('input[name="ageGroup"]:checked');
+                if (!ageSel) {
+                    alert("Por favor, seleccione su rango de edad antes de iniciar el test.");
+                    return;
+                }
+            } else {
+                const selected = document.querySelector(`input[name="q${questions[currentStep-1].id}"]:checked`);
+                if (!selected) {
+                    alert("Por favor, selecciona una opción antes de continuar.");
+                    return;
+                }
+            }
+        }
+
+        if (nextStep >= 0 && nextStep < totalSteps) {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            currentStep = nextStep;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            
+            document.getElementById('btn-prev').disabled = currentStep === 0;
+            const nextBtn = document.getElementById('btn-next');
+            if (currentStep === totalSteps - 1) {
+                nextBtn.innerText = "Calcular e Interpretar";
+                nextBtn.onclick = () => finishTest();
+            } else {
+                nextBtn.innerText = "Siguiente";
+                nextBtn.onclick = () => changeQuestion(1);
+            }
+            
+            updateProgress();
+        }
+    }
+
+    function autoNext() {
+        if (currentStep < totalSteps - 1) {
+            setTimeout(() => changeQuestion(1), 350);
+        }
+    }
+
+    function updateProgress() {
+        const pct = ((currentStep) / (totalSteps - 1)) * 100;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function finishTest() {
+        const selected = document.querySelector(`input[name="q${questions[currentStep-1].id}"]:checked`);
+        if (!selected) {
+            alert("Por favor, seleccione la última opción para finalizar.");
+            return;
+        }
+        calcularResultados();
+    }
+
+    // Función de interpolación lineal para hallar el percentil exacto
+    function calcularPercentil(score, ageGroup, scaleType) {
+        const data = baremosData[scaleType][ageGroup];
+        if (!data) return 50; // Fallback
+
+        // Extremes
+        if (score <= data[0][1]) return data[0][0];
+        if (score >= data[data.length-1][1]) return data[data.length-1][0];
+
+        // Linear interpolation between points
+        for (let i = 0; i < data.length - 1; i++) {
+            const pLow = data[i][0];
+            const sLow = data[i][1];
+            const pHigh = data[i+1][0];
+            const sHigh = data[i+1][1];
+            
+            if (score === sLow) return pLow;
+            if (score === sHigh) return pHigh;
+            
+            if (score > sLow && score < sHigh) {
+                const fraction = (score - sLow) / (sHigh - sLow);
+                return Math.round(pLow + fraction * (pHigh - pLow));
+            }
+        }
+        return 50;
+    }
+
+    function getInterpretation(pct) {
+        if (pct <= 10) return { 
+            ref: "Puntaje Muy Bajo", 
+            diag: "Neurosis Noógena / Vacío Profundo", 
+            desc: "Se manifiesta un profundo sentimiento de vacío, aburrimiento agudo, apatía y falta de objetivos. Puede haber un alto grado de angustia, desinterés generalizado y actitudes fatalistas o conformistas extremas. La 'voluntad de sentido' se encuentra fuertemente frustrada. Este nivel indica una frustración existencial severa que requiere acompañamiento terapéutico (Logoterapia) inmediato para prevenir o tratar somatizaciones, adicciones o depresiones noógenas.", 
+            color: "var(--c-neurosis)" 
+        };
+        if (pct <= 25) return { 
+            ref: "Puntaje Bajo", 
+            diag: "Vacío Existencial", 
+            desc: "Predomina la indiferencia y la sensación de que la vida carece de significado o dirección. Las tareas diarias se sienten como una carga vacía. Existe una alta tendencia a la pasividad, al conformismo social o a mecanismos de escape pasajeros (búsqueda de placer como fin, consumo). Riesgo latente de que esta frustración se consolide en patología.", 
+            color: "var(--c-vacio)" 
+        };
+        if (pct <= 40) return { 
+            ref: "Promedio Bajo", 
+            diag: "Zona de Frustración: Alarma y Riesgo", 
+            desc: "Se experimenta frustración por metas que no se alcanzan o que, al alcanzarse, resultan insatisfactorias. Hay preocupación, inseguridad y sensación de estancamiento. Es una 'zona de alarma' porque el sentido no está claro y los valores creativos o de vivencia no están logrando anclar a la persona. Momento crucial para la introspección.", 
+            color: "var(--c-frustracion)" 
+        };
+        if (pct <= 60) return { 
+            ref: "Puntaje Promedio", 
+            diag: "Zona de Indefinición de Sentido", 
+            desc: "Estado de neutralidad existencial. La vida transcurre, a menudo pareciendo rutinaria o monótona. No se experimenta gran desesperación clínica, pero hay una notable falta de entusiasmo, novedad o propósitos trascendentes. Se vive enfocado en el 'cumplir' diario (valores vitales y sensibles) más que en una misión o valores espirituales.", 
+            color: "var(--c-indefinicion)" 
+        };
+        if (pct <= 74) return { 
+            ref: "Promedio Alto", 
+            diag: "Orientación hacia el Logro de Sentido", 
+            desc: "Existe una actitud positiva y activa hacia la vida. Se intuyen propósitos, hay motivación para realizar actividades y se asume la libertad con responsabilidad. Comienza a manifestarse una adecuada realización de valores superiores (estéticos, intelectuales, creativos) y el individuo está bien encaminado en la autotrascendencia.", 
+            color: "var(--c-orientado)" 
+        };
+        if (pct <= 89) return { 
+            ref: "Puntaje Alto", 
+            diag: "Realización Interior de Sentido", 
+            desc: "Evidencia una clara percepción del 'para qué' vivir. Presencia de satisfacción, coherencia e identidad personal sólidas. La persona ha encontrado razones válidas para existir y actuar, siendo capaz de captar la plenitud en el dar (valores de creación) y en el recibir (valores de experiencia, amor). Gran estabilidad emocional.", 
+            color: "var(--c-realizacion)" 
+        };
+        return { 
+            ref: "Puntaje Muy Alto", 
+            diag: "Plenitud Existencial", 
+            desc: "Excelente y profunda realización interior. Conexión arraigada con valores espirituales, éticos o sagrados. Se experimenta un sentido inquebrantable, incluso frente a la 'tríada trágica' (sufrimiento, culpa, muerte), logrando transformar la adversidad en crecimiento a través de los valores de actitud. Vida vivida como una misión plena.", 
+            color: "var(--c-plenitud)" 
+        };
+    }
+
+    function renderResultBox(title, rawScore, pct, interp) {
+        return `
+            <div class="result-box" style="background-color: ${interp.color}">
+                <div class="result-header">
+                    <span>${title}</span>
+                    <span style="font-size: 0.8rem; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 15px;">Percentil ${pct}</span>
+                </div>
+                <div class="result-stats">Puntaje Bruto: ${rawScore} | Rango: ${interp.ref}</div>
+                <div class="result-score">${interp.diag}</div>
+                <div class="result-desc">${interp.desc}</div>
+            </div>
+        `;
+    }
+
+    function loadFromExcel() {
+        let ageInput = document.querySelector('input[name="ageGroup"]:checked');
+        if (!ageInput) {
+            alert("Falta indicar la edad.");
+            return;
+        }
+
+        const text = document.getElementById('excel-paste-area').value.trim();
+        if (!text) { alert('Pega las respuestas primero.'); return; }
+        let lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+        
+        let answersCount = 0;
+        let itemIndex = 1;
+
+        for (let i = 0; i < lines.length && itemIndex <= 20; i++) {
+            let line = lines[i];
+            let parts = line.split(/[\t,]+/);
+            let val = parseInt(parts[parts.length - 1].trim());
+            
+            if (isNaN(val)) {
+                val = parseInt(parts[0].trim());
+            }
+
+            if (!isNaN(val) && val >= 1 && val <= 7) {
+                let el = document.querySelector(`input[name="q${itemIndex}"][value="${val}"]`);
+                if (el) {
+                    el.checked = true;
+                    // Actualizar UI visual
+                    const label = el.closest('label');
+                    if (label) {
+                        const allLabels = el.closest('.poles-container') ? el.closest('.poles-container').querySelectorAll('label') : label.parentElement.querySelectorAll('label');
+                        allLabels.forEach(l => l.style.border = '1px solid rgba(255,255,255,0.1)');
+                        allLabels.forEach(l => l.style.backgroundColor = 'var(--bg-card)');
+                        
+                        label.style.border = '2px solid var(--primary)';
+                        label.style.backgroundColor = 'rgba(219, 162, 58, 0.1)';
+                    }
+                    answersCount++;
+                }
+                itemIndex++;
+            }
+        }
+        
+        if (answersCount >= 20) {
+            calcularResultados();
+        } else {
+            alert('Se cargaron ' + answersCount + ' respuestas de las 20 necesarias.');
+        }
+    }
+
+    function calcularResultados() {
+        let ageInput = document.querySelector('input[name="ageGroup"]:checked');
+        if (!ageInput) {
+            alert("Falta indicar la edad.");
+            return;
+        }
+        const ageGroup = ageInput.value;
+        const scores = {};
+        let totalRaw = 0;
+
+        // Extraer puntajes
+        for (let i = 1; i <= 20; i++) {
+            let el = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!el) {
+                alert("Por favor responda todas las preguntas.");
+                return;
+            }
+            const val = parseInt(el.value);
+            scores[i] = val;
+            totalRaw += val;
+        }        // Subescalas según Manual
+        const percepcionItems = [4, 7, 8, 9, 11, 12, 13, 14, 17, 18, 20];
+        const vivenciaItems = [1, 2, 3, 5, 19];
+        const actitudItems = [6, 10, 15, 16];
+
+        let percepcionRaw = 0; percepcionItems.forEach(i => percepcionRaw += scores[i]);
+        let vivenciaRaw = 0; vivenciaItems.forEach(i => vivenciaRaw += scores[i]);
+        let actitudRaw = 0; actitudItems.forEach(i => actitudRaw += scores[i]);
+
+        // Calcular Percentiles usando los Baremos
+        const pctTotal = calcularPercentil(totalRaw, ageGroup, 'total');
+        const pctPercepcion = calcularPercentil(percepcionRaw, ageGroup, 'percepcion');
+        const pctVivencia = calcularPercentil(vivenciaRaw, ageGroup, 'vivencia');
+        const pctActitud = calcularPercentil(actitudRaw, ageGroup, 'actitud');
+
+        // Renderizado
+        const interpGlobal = getInterpretation(pctTotal);
+        document.getElementById("global-result").innerHTML = renderResultBox("Puntuación Global (PIL)", totalRaw, pctTotal, interpGlobal);
+
+        // Para subescalas usamos descripciones más cortas generadas en el vuelo
+        document.getElementById("subscales-result").innerHTML = 
+            renderResultBox("Percepción de Sentido", percepcionRaw, pctPercepcion, {
+                color: "var(--color-primary-dark)",
+                ref: `Percentil ${pctPercepcion}`,
+                diag: pctPercepcion >= 61 ? "Buena Percepción" : pctPercepcion <= 40 ? "Baja Percepción" : "Percepción Neutra",
+                desc: "Evalúa la captación consciente de sentido, la responsabilidad y si la persona percibe que progresa o cumple metas."
+            }) +
+            renderResultBox("Vivencia de Sentido", vivenciaRaw, pctVivencia, {
+                color: "var(--color-primary-dark)",
+                ref: `Percentil ${pctVivencia}`,
+                diag: pctVivencia >= 61 ? "Vivencia Positiva" : pctVivencia <= 40 ? "Vivencia Apatía/Rutina" : "Vivencia Monótona",
+                desc: "Mide la carga afectiva del día a día: entusiasmo, novedad, placer y satisfacción vs aburrimiento y rutina."
+            }) +
+            renderResultBox("Actitud ante la Muerte", actitudRaw, pctActitud, {
+                color: "var(--color-primary-dark)",
+                ref: `Percentil ${pctActitud}`,
+                diag: pctActitud >= 61 ? "Actitud Resiliente" : pctActitud <= 40 ? "Temor / Riesgo" : "Actitud Neutra",
+                desc: "Indica cómo se posiciona el individuo frente al destino, la aceptación de haber nacido, el miedo al final y al suicidio."
+            });
+
+        // Cambiar Vistas
+        document.getElementById("quiz-view").style.display = "none";
+        document.getElementById("results-view").style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicializar app
+    renderQuestions();
+</script>
+        </div>
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo" style="background-color: #0f172a !important; color: rgba(255,255,255,0.8) !important;">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo" aria-label="Ir al inicio">
+                    <img src="logotipo-blanco.svg" alt="Logotipo" class="footer__logo-img" width="150" height="40">
+                </a>
+                <p class="footer__descripcion">
+                    Consultorio profesional de salud y bienestar integral.
+                </p>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h3 class="footer__titulo">Enlaces</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html#quien-soy">Quién Soy</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contacto">
+                <h3 class="footer__titulo">Contacto</h3>
+                <ul class="footer__contacto-lista">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <a href="mailto:aderiangodoypsi@gmail.com">aderiangodoypsi@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.08 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="tel:+584242631211">+584242631211</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Caracas/Los Teques, Venezuela</span>
+                    </li>
+                </ul>
+
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/aderianpsicoloco?igsh=MWVkcXJleTByaGU2dA==" class="footer__social-link" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jesús-alberto-godoy-de-oliveira-0183ab121?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="10" r="2"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><path d="M14 14a3 3 0 016 0v6"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@aderianpsicoloco" class="footer__social-link" aria-label="TikTok" title="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-14.6 6.4L3 21l3.2-3.2A8.5 8.5 0 1121 11.5z"/><path d="M9 10.5c.3-.8 1-1.3 1.8-1.3s1.5.5 1.8 1.3M13.2 14.3c.3.8 1 1.3 1.8 1.3s1.5-.5 1.8-1.3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__copyright">
+            <div class="container test-card">
+                <p>&copy; 2026 Lic. Jesús Godoy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js" defer></script>
+</body>
+</html>

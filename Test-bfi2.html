@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFI-2 - Big Five Inventory</title>
+    <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <style>
+        :root {
+            /* LIGHT MODE - Azul Monocromático */
+            --color-bg: #f0f9ff;
+            --color-bg-dark: #0f172a;
+            --color-bg-warm: #ffffff;
+            --color-texto: #0f172a;
+            --color-texto-claro: #334155;
+            --color-borde: #bae6fd;
+            --color-primary: #0284c7;
+            --color-primary-dark: #0369a1;
+            --color-primary-light: #e0f2fe;
+            --color-accent: #0ea5e9;
+            --color-danger: #ef4444;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+
+            --bg-page: var(--color-bg);
+            --bg-card: var(--color-bg-warm);
+            --primary: var(--color-primary);
+            --primary-hover: var(--color-primary-dark);
+            --accent: var(--color-accent);
+            --text-main: var(--color-texto);
+            --text-muted: var(--color-texto-claro);
+            --border: var(--color-borde);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        html[data-theme="dark"] {
+            /* DARK MODE - Azul Monocromático */
+            --color-bg: #082f49;
+            --color-bg-dark: #0f172a;
+            --color-bg-warm: #0c4a6e;
+            --color-texto: #f0f9ff;
+            --color-texto-claro: #cbd5e1;
+            --color-borde: #1e3a5f;
+            --color-primary: #38bdf8;
+            --color-primary-dark: #0284c7;
+            --color-primary-light: #072238;
+            --color-accent: #38bdf8;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 !important;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .main-test-container {
+            padding-top: calc(var(--header-height, 72px) + 2rem);
+            padding-bottom: 2rem;
+            min-height: calc(100vh - var(--header-height, 72px));
+        }
+
+        .test-card {
+            max-width: 900px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            background: var(--bg-card);
+            padding: 40px;
+            border: 2px solid var(--border);
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .test-header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+        .test-header p { color: var(--text-muted); }
+
+        /* Instrucciones */
+        .instructions {
+            text-align: center;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        /* Paginación y Progreso */
+        .progress-container { margin-bottom: 30px; }
+        .progress-bar {
+            width: 100%; height: 10px; background: var(--border);
+            border-radius: 5px; overflow: hidden; margin-bottom: 10px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--accent);
+            width: 0%; transition: width 0.4s ease;
+        }
+        .progress-text {
+            text-align: right; color: var(--text-muted);
+            font-size: 0.9rem; font-weight: bold;
+        }
+
+        /* UI de Pregunta Única */
+        .question-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: var(--primary); font-size: 1.1rem; font-weight: bold;
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.4rem; font-weight: 600; margin-bottom: 40px;
+            color: var(--color-texto); line-height: 1.4; text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .option-btn {
+            background: var(--bg-page); border: 2px solid var(--border);
+            color: var(--text-main); padding: 15px 10px; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease; text-align: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: var(--color-primary-light, rgba(59, 130, 246, 0.05));
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: var(--primary); border-color: var(--primary);
+            color: #ffffff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .opt-letter { font-size: 1.2rem; font-weight: 900; margin-bottom: 5px; }
+        .opt-desc { font-size: 0.75rem; opacity: 0.9; }
+
+        /* Controles de navegación */
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 30px; gap: 15px; flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 6px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-main); border: 1px solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: rgba(255,255,255,0.05); border-color: var(--text-muted);
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* RESULTADOS */
+        #results-view { display: none; text-align: center; }
+
+        .profile-chart {
+            margin: 40px 0; border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; background: rgba(0,0,0,0.05);
+        }
+        .chart-row {
+            display: grid; grid-template-columns: 220px 1fr 60px; align-items: center;
+            gap: 15px; margin-bottom: 16px; border-bottom: 1px dashed var(--border); padding-bottom: 10px;
+        }
+        .chart-label { font-size: 0.95rem; font-weight: bold; color: var(--primary); text-align: left; }
+        .bar-container {
+            width: 100%; background: var(--border); height: 24px;
+            border-radius: 12px; position: relative;
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+        }
+        .bar {
+            height: 100%; border-radius: 12px; position: absolute; left: 0;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 10px; font-size: 0.75rem; color: #ffffff; font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8); background: var(--accent);
+            transition: width 1s ease;
+        }
+
+        .chart-scale {
+            display: grid; grid-template-columns: 220px 1fr 60px; gap: 15px;
+            margin-bottom: 15px; color: var(--text-muted); font-size: 0.8rem;
+        }
+        .scale-markers {
+            display: flex; justify-content: space-between; position: relative; padding: 0 10px;
+        }
+        .scale-markers span { position: absolute; transform: translateX(-50%); }
+
+        /* Sección de Interpretaciones */
+        .interpretations-section { margin-top: 40px; text-align: left; }
+
+        .interpretation-group {
+            margin-bottom: 35px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border); border-radius: 8px; padding: 25px;
+        }
+
+        .interpretation-group h3 {
+            margin-bottom: 15px; padding-bottom: 10px;
+            border-bottom: 2px solid var(--border); color: var(--primary);
+        }
+
+        .interp-card {
+            margin-bottom: 20px; padding: 20px; border-radius: 8px;
+            background: rgba(255,255,255,0.03); border-left: 5px solid var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .interp-card h4 {
+            color: var(--color-texto); margin-bottom: 10px; font-size: 1.2rem;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .badge {
+            font-size: 0.8rem; padding: 4px 10px; border-radius: 20px;
+            background: var(--border); color: var(--text-main);
+        }
+
+        .missed-question {
+            border-color: var(--color-danger); background: rgba(239, 68, 68, 0.05);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+        }
+
+        .pdf-btn {
+            background-color: var(--color-accent); color: #ffffff; font-weight: bold;
+            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;
+            font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+        }
+        .pdf-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .chart-row { grid-template-columns: 120px 1fr 40px; }
+            .chart-label { font-size: 0.8rem; }
+            .chart-scale { grid-template-columns: 120px 1fr 40px; }
+            .option-btn { flex-direction: row; justify-content: flex-start; gap: 15px; }
+            .opt-letter { margin-bottom: 0; }
+            .interp-card h4 { flex-direction: column; align-items: flex-start; gap: 8px; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="google-site-verification" content="oJW00jAbLXFTNO_4LSvhVzvTZS224XL7W_iu-awVlwA" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
+            </a>
+
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación principal">
+                <ul class="header__nav-list">
+                    <li><a href="index.html#quien-soy" class="header__nav-link">Quién Soy</a></li>
+                    <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link" style="color: var(--color-primary); font-weight: 700;">Tests</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-test-container">
+        <div class="container test-card">
+            <div class="test-header">
+                <h1>Test BFI-2</h1>
+                <p>Big Five Inventory - Versión en Español</p>
+            </div>
+
+            <div id="quiz-view">
+                <div class="instructions">
+                    <strong>Instrucciones:</strong> A continuación se presentan una serie de afirmaciones. Por favor, indique en qué medida está de acuerdo o en desacuerdo con ellas basándose en cómo es usted en realidad (no cómo le gustaría ser).
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <details style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; cursor: pointer;">
+                        <summary style="font-size: 0.85rem; color: var(--text-muted);">Herramienta de pruebas (Pegar desde Excel)</summary>
+                        <div style="margin-top: 10px;">
+                            <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px;">Pega las respuestas (del 1 al 5) de los 60 ítems en una columna:</p>
+                            <textarea id="excel-paste-area" rows="3" style="width: 100%; background: var(--bg-page); color: var(--text-main); border: 1px solid var(--border); border-radius: 4px; padding: 5px; font-family: monospace;" placeholder="4&#10;5&#10;2&#10;..."></textarea>
+                            <button class="btn btn-outline" style="margin-top: 10px; font-size: 0.8rem; padding: 5px 10px;" onclick="loadFromExcel()">Cargar Respuestas y Calcular</button>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <div id="progress-text" class="progress-text">Pregunta 1 de 60</div>
+                </div>
+
+                <div id="question-container">
+                    <!-- La pregunta se inyecta aquí -->
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()" disabled>&#8592; Anterior</button>
+
+                    <div style="display: flex; gap: 10px; margin-left: auto;">
+                        <button class="btn btn-outline" style="border-color: var(--accent); color: var(--accent); font-size: 0.8rem;" onclick="autoFillMock()" title="Llenar aleatoriamente para prueba">Simular Test</button>
+                        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" style="display: none;">Siguiente &#8594;</button>
+                        <button class="btn btn-primary" id="btn-finish" onclick="finishTest()" style="display: none;">Finalizar Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-view">
+                <h2>Informe Interpretativo (Basado en BFQ-2)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">
+                    El perfil de personalidad ofrecido permite profundizar en la interpretación con una intuitiva descripción. Ofrece información útil para el autoconocimiento o para exigencias del assessment en el ámbito organizacional o clínico. Los puntajes están expresados en porcentaje de logro sobre el máximo posible de la escala.
+                </p>
+
+                <div class="profile-chart">
+                    <div class="chart-scale">
+                        <div>Dimensión</div>
+                        <div class="scale-markers">
+                            <span style="left: 0%;">0%</span>
+                            <span style="left: 25%;">25%</span>
+                            <span style="left: 50%;">50%</span>
+                            <span style="left: 75%;">75%</span>
+                            <span style="left: 100%;">100%</span>
+                        </div>
+                        <div>%</div>
+                    </div>
+                    <div id="chart-rows"></div>
+                </div>
+
+                <div class="interpretations-section" id="interpretations-container">
+                    <!-- Las interpretaciones agrupadas se inyectan aquí -->
+                </div>
+
+                <div class="controls" style="justify-content: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="location.reload()">Realizar Test Nuevamente</button>
+                    <button class="pdf-btn" onclick="downloadPDF()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Descargar resultados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo" style="background-color: #0f172a !important; color: rgba(255,255,255,0.8) !important;">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo" aria-label="Ir al inicio">
+                    <img src="logotipo-blanco.svg" alt="Logotipo" class="footer__logo-img" width="150" height="40">
+                </a>
+                <p class="footer__descripcion">
+                    Consultorio profesional de salud y bienestar integral.
+                </p>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h3 class="footer__titulo">Enlaces</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html#quien-soy">Quién Soy</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contacto">
+                <h3 class="footer__titulo">Contacto</h3>
+                <ul class="footer__contacto-lista">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <a href="mailto:aderiangodoypsi@gmail.com">aderiangodoypsi@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.08 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="tel:+584242631211">+584242631211</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Caracas/Los Teques, Venezuela</span>
+                    </li>
+                </ul>
+
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/aderianpsicoloco?igsh=MWVkcXJleTByaGU2dA==" class="footer__social-link" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jesús-alberto-godoy-de-oliveira-0183ab121?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="10" r="2"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><path d="M14 14a3 3 0 016 0v6"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@aderianpsicoloco" class="footer__social-link" aria-label="TikTok" title="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-14.6 6.4L3 21l3.2-3.2A8.5 8.5 0 1121 11.5z"/><path d="M9 10.5c.3-.8 1-1.3 1.8-1.3s1.5.5 1.8 1.3M13.2 14.3c.3.8 1 1.3 1.8 1.3s1.5-.5 1.8-1.3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__copyright">
+            <div class="container">
+                <p>&copy; 2026 Lic. Jesús Godoy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+<script>
+    // 60 Ítems del BFI-2
+    // R indica si es inverso (True). D = Dimensión.
+    const allItems = [
+        {id: 1, text: "Soy alguien... Abierto/a, sociable", R: false, D: 'E'},
+        {id: 2, text: "Soy alguien... Compasivo/a, con un gran corazón", R: false, D: 'A'},
+        {id: 3, text: "Soy alguien... Que tiende a ser desorganizado/a", R: true, D: 'C'},
+        {id: 4, text: "Soy alguien... Relajado/a, que gestiona bien el estrés", R: true, D: 'S'},
+        {id: 5, text: "Soy alguien... Con pocos intereses artísticos", R: true, D: 'M'},
+        {id: 6, text: "Soy alguien... Con una personalidad asertiva", R: false, D: 'E'},
+        {id: 7, text: "Soy alguien... Respetuoso/a, que trata a los demás con respeto", R: false, D: 'A'},
+        {id: 8, text: "Soy alguien... Que tiende a ser perezoso/a", R: true, D: 'C'},
+        {id: 9, text: "Soy alguien... Que se mantiene optimista después de sufrir un contratiempo", R: true, D: 'S'},
+        {id: 10, text: "Soy alguien... Que siente curiosidad por gran variedad de cosas", R: false, D: 'M'},
+        {id: 11, text: "Soy alguien... Que raramente se siente emocionado/a o entusiasmado/a", R: true, D: 'E'},
+        {id: 12, text: "Soy alguien... Que tiende a buscar los defectos de los demás", R: true, D: 'A'},
+        {id: 13, text: "Soy alguien... Formal, constante", R: false, D: 'C'},
+        {id: 14, text: "Soy alguien... Variable, con notables cambios de humor", R: false, D: 'S'},
+        {id: 15, text: "Soy alguien... Ingenioso/a, que busca formas inteligentes de hacer las cosas", R: false, D: 'M'},
+        {id: 16, text: "Soy alguien... Que tiende a estar callado/a", R: true, D: 'E'},
+        {id: 17, text: "Soy alguien... Que siente poca compasión hacia los demás", R: true, D: 'A'},
+        {id: 18, text: "Soy alguien... Metódico/a, a quien le gusta mantenerlo todo en orden", R: false, D: 'C'},
+        {id: 19, text: "Soy alguien... Que puede ponerse tenso/a", R: false, D: 'S'},
+        {id: 20, text: "Soy alguien... Fascinado por el arte, la música o la literatura", R: false, D: 'M'},
+        {id: 21, text: "Soy alguien... Dominante, que actúa como líder", R: false, D: 'E'},
+        {id: 22, text: "Soy alguien... Que empieza discusiones con los demás", R: true, D: 'A'},
+        {id: 23, text: "Soy alguien... A quien le cuesta empezar las tareas", R: true, D: 'C'},
+        {id: 24, text: "Soy alguien... Que se siente seguro/a, cómodo/a consigo mismo/a", R: true, D: 'S'},
+        {id: 25, text: "Soy alguien... Que evita conversaciones intelectuales y filosóficas", R: true, D: 'M'},
+        {id: 26, text: "Soy alguien... Menos activo/a que otras personas", R: true, D: 'E'},
+        {id: 27, text: "Soy alguien... Comprensivo/a con los demás", R: false, D: 'A'},
+        {id: 28, text: "Soy alguien... Que puede ser algo descuidado/a", R: true, D: 'C'},
+        {id: 29, text: "Soy alguien... Emocionalmente estable, que no se altera con facilidad", R: true, D: 'S'},
+        {id: 30, text: "Soy alguien... Con poca creatividad", R: true, D: 'M'},
+        {id: 31, text: "Soy alguien... A veces tímido/a, introvertido/a", R: true, D: 'E'},
+        {id: 32, text: "Soy alguien... Servicial y generoso/a con los demás", R: false, D: 'A'},
+        {id: 33, text: "Soy alguien... Que mantiene todo limpio y ordenado", R: false, D: 'C'},
+        {id: 34, text: "Soy alguien... Que se preocupa mucho", R: false, D: 'S'},
+        {id: 35, text: "Soy alguien... Que valora el arte y la belleza", R: false, D: 'M'},
+        {id: 36, text: "Soy alguien... A quien le es difícil influir en los demás", R: true, D: 'E'},
+        {id: 37, text: "Soy alguien... Que a veces es grosero/a con los demás", R: true, D: 'A'},
+        {id: 38, text: "Soy alguien... Eficiente, que consigue que las cosas se hagan", R: false, D: 'C'},
+        {id: 39, text: "Soy alguien... Que a menudo se siente triste", R: false, D: 'S'},
+        {id: 40, text: "Soy alguien... Complejo/a, de pensamientos profundos", R: false, D: 'M'},
+        {id: 41, text: "Soy alguien... Lleno/a de energía", R: false, D: 'E'},
+        {id: 42, text: "Soy alguien... Que desconfía de las intenciones de los demás", R: true, D: 'A'},
+        {id: 43, text: "Soy alguien... Fiable, con el/la que siempre se puede contar", R: false, D: 'C'},
+        {id: 44, text: "Soy alguien... Que controla sus emociones", R: true, D: 'S'},
+        {id: 45, text: "Soy alguien... Que tiene dificultad para imaginarse las cosas", R: true, D: 'M'},
+        {id: 46, text: "Soy alguien... Hablador/a", R: false, D: 'E'},
+        {id: 47, text: "Soy alguien... Que puede ser frío/a e insensible", R: true, D: 'A'},
+        {id: 48, text: "Soy alguien... Que lo deja todo hecho un lío, que no limpia", R: true, D: 'C'},
+        {id: 49, text: "Soy alguien... Que raramente se siente ansioso/a o miedoso/a", R: true, D: 'S'},
+        {id: 50, text: "Soy alguien... Que considera que la poesía y el teatro son aburridos", R: true, D: 'M'},
+        {id: 51, text: "Soy alguien... Que prefiere que otros asuman la responsabilidad", R: true, D: 'E'},
+        {id: 52, text: "Soy alguien... Educado/a, cortés con los demás", R: false, D: 'A'},
+        {id: 53, text: "Soy alguien... Tenaz, que trabaja hasta terminar la tarea", R: false, D: 'C'},
+        {id: 54, text: "Soy alguien... Que tiende a sentirse deprimido/a, melancólico/a", R: false, D: 'S'},
+        {id: 55, text: "Soy alguien... Con poco interés por ideas abstractas", R: true, D: 'M'},
+        {id: 56, text: "Soy alguien... Que muestra mucho entusiasmo", R: false, D: 'E'},
+        {id: 57, text: "Soy alguien... Que piensa bien de la gente", R: false, D: 'A'},
+        {id: 58, text: "Soy alguien... Que a veces se comporta de manera irresponsable", R: true, D: 'C'},
+        {id: 59, text: "Soy alguien... Temperamental, que se exalta fácilmente", R: false, D: 'S'},
+        {id: 60, text: "Soy alguien... Original, que aporta ideas nuevas", R: false, D: 'M'}
+    ];
+
+    const domainsInfo = {
+        'E': { name: "Energía / Extraversión", max: 60, min: 12 },
+        'A': { name: "Amabilidad / Cordialidad", max: 60, min: 12 },
+        'C': { name: "Tenacidad / Responsabilidad", max: 60, min: 12 },
+        'S': { name: "Emocionalidad Negativa / Inestabilidad", max: 60, min: 12 },
+        'M': { name: "Apertura Mental", max: 60, min: 12 }
+    };
+
+    let currentIndex = 0;
+    const totalQuestions = allItems.length;
+    let userAnswers = {};
+
+    function renderQuestion() {
+        const container = document.getElementById('question-container');
+        const item = allItems[currentIndex];
+
+        const savedValue = userAnswers[item.id] !== undefined ? userAnswers[item.id] : null;
+
+        container.innerHTML = `
+            <div class="question-card" id="q-card">
+                <div class="question-number">Pregunta ${item.id}</div>
+                <div class="question-text">${item.text}</div>
+                <div class="options-grid">
+                    <div class="option-btn ${savedValue === 1 ? 'selected' : ''}" onclick="selectOption(${item.id}, 1)">
+                        <span class="opt-letter">1</span>
+                        <span class="opt-desc">Muy en desacuerdo</span>
+                    </div>
+                    <div class="option-btn ${savedValue === 2 ? 'selected' : ''}" onclick="selectOption(${item.id}, 2)">
+                        <span class="opt-letter">2</span>
+                        <span class="opt-desc">Algo en desacuerdo</span>
+                    </div>
+                    <div class="option-btn ${savedValue === 3 ? 'selected' : ''}" onclick="selectOption(${item.id}, 3)">
+                        <span class="opt-letter">3</span>
+                        <span class="opt-desc">Neutral</span>
+                    </div>
+                    <div class="option-btn ${savedValue === 4 ? 'selected' : ''}" onclick="selectOption(${item.id}, 4)">
+                        <span class="opt-letter">4</span>
+                        <span class="opt-desc">Algo de acuerdo</span>
+                    </div>
+                    <div class="option-btn ${savedValue === 5 ? 'selected' : ''}" onclick="selectOption(${item.id}, 5)">
+                        <span class="opt-letter">5</span>
+                        <span class="opt-desc">Muy de acuerdo</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('progress-text').innerText = `Pregunta ${currentIndex + 1} de ${totalQuestions}`;
+        document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / totalQuestions) * 100}%`;
+
+        document.getElementById('btn-prev').disabled = currentIndex === 0;
+
+        const btnNext = document.getElementById('btn-next');
+        const btnFinish = document.getElementById('btn-finish');
+
+        if (currentIndex === totalQuestions - 1) {
+            btnNext.style.display = 'none';
+            btnFinish.style.display = 'block';
+        } else {
+            btnFinish.style.display = 'none';
+            btnNext.style.display = 'block';
+        }
+    }
+
+    function selectOption(id, val) {
+        userAnswers[id] = val;
+
+        const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(btn => btn.classList.remove('selected'));
+        btns[val - 1].classList.add('selected');
+
+        document.getElementById('q-card').classList.remove('missed-question');
+
+        setTimeout(() => {
+            if (currentIndex < totalQuestions - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }, 350);
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        const currentItem = allItems[currentIndex];
+        if (userAnswers[currentItem.id] === undefined) {
+            const card = document.getElementById('q-card');
+            card.classList.add('missed-question');
+            setTimeout(() => card.classList.remove('missed-question'), 500);
+            return;
+        }
+
+        if (currentIndex < totalQuestions - 1) {
+            currentIndex++;
+            renderQuestion();
+        }
+    }
+
+    function finishTest() {
+        const currentItem = allItems[currentIndex];
+        if (userAnswers[currentItem.id] === undefined) {
+            const card = document.getElementById('q-card');
+            card.classList.add('missed-question');
+            setTimeout(() => card.classList.remove('missed-question'), 500);
+            return;
+        }
+        calcularResultados();
+    }
+
+    function autoFillMock() {
+        allItems.forEach(item => {
+            userAnswers[item.id] = Math.floor(Math.random() * 5) + 1;
+        });
+        calcularResultados();
+    }
+
+    function loadFromExcel() {
+        const text = document.getElementById('excel-paste-area').value.trim();
+        if (!text) { alert('Pega las respuestas primero.'); return; }
+        let lines = text.split(/\r?\n/).filter(l => l.trim() !== '');
+        
+        let answersCount = 0;
+        let itemIndex = 0;
+
+        for (let i = 0; i < lines.length && itemIndex < 60; i++) {
+            let line = lines[i];
+            let parts = line.split(/[\t,]+/);
+            let val = parseInt(parts[parts.length - 1].trim());
+            
+            if (isNaN(val)) {
+                val = parseInt(parts[0].trim());
+            }
+
+            if (!isNaN(val) && val >= 1 && val <= 5) {
+                let id = allItems[itemIndex].id;
+                userAnswers[id] = val;
+                answersCount++;
+                itemIndex++;
+            }
+        }
+        
+        if (answersCount >= 60) {
+            calcularResultados();
+        } else {
+            alert('Se cargaron ' + answersCount + ' respuestas de las 60 necesarias. Revisa el formato.');
+        }
+    }
+
+    function calcularResultados() {
+        let scores = { 'E': 0, 'A': 0, 'C': 0, 'S': 0, 'M': 0 };
+
+        allItems.forEach(item => {
+            let val = userAnswers[item.id];
+            if (val === undefined) val = 3;
+
+            let finalVal = item.R ? (6 - val) : val;
+            scores[item.D] += finalVal;
+        });
+
+        let results = Object.keys(scores).map(key => {
+            let info = domainsInfo[key];
+            let raw = scores[key];
+            let pct = Math.round(((raw - info.min) / (info.max - info.min)) * 100);
+            return {
+                id: key,
+                nombre: info.name,
+                raw: raw,
+                pct: pct
+            };
+        });
+
+        renderResults(results);
+    }
+
+    function getInterpretationText(domainId, pct) {
+        let level = pct >= 70 ? 'Alto' : pct >= 40 ? 'Medio' : 'Bajo';
+
+        const interpretations = {
+            'E': {
+                'Alto': "Resultados indican una persona muy dinámica, activa y locuaz. Tiende a asumir un rol dominante y asertivo en grupos, imponiendo su punto de vista. Especialmente recomendado para actividades gerenciales, liderazgo o ventas.",
+                'Medio': "Muestra un nivel equilibrado de energía. Es capaz de ser comunicativo en situaciones que lo requieren, pero también disfruta de momentos tranquilos. Actividad social moderada.",
+                'Bajo': "Tiende a describirse como poco dinámico, prefiriendo la sumisión, el trabajo solitario o tras bambalinas. Es taciturno e introvertido. Ideal para trabajos técnicos o analíticos que requieran poca interacción social intensa."
+            },
+            'A': {
+                'Alto': "Individuo muy empático, altruista y generoso. Presta gran atención a las necesidades ajenas y coopera eficazmente. Altamente apto para el trabajo en equipo, profesiones de asistencia (medicina, educación) y atención al cliente.",
+                'Medio': "Grado normal de cordialidad. Es capaz de cooperar adecuadamente, pero mantiene cierto nivel de escepticismo o distancia emocional cuando la situación lo requiere.",
+                'Bajo': "Persona altamente competitiva, franca y posiblemente cínica o ruda. Tiende a anteponer la lógica y el interés propio sobre la empatía. Útil en negociaciones duras, pero puede generar conflictos en equipos de trabajo cerrados."
+            },
+            'C': {
+                'Alto': "Sujeto extremadamente meticuloso, ordenado, perseverante y confiable. Planifica a largo plazo y rara vez abandona una tarea. Este es el mejor predictor general de éxito laboral y académico en casi cualquier área.",
+                'Medio': "Nivel razonable de organización. Cumple con sus obligaciones pero no se obsesiona con el perfeccionismo extremo. Balancea el deber con la flexibilidad.",
+                'Bajo': "Tendencia a la desorganización, la procrastinación y la falta de constancia. Puede ser percibido como perezoso o poco confiable. Requiere ambientes de trabajo muy flexibles o tareas de corta duración sin reglas estrictas."
+            },
+            'S': {
+                'Alto': "Indica una alta vulnerabilidad emocional. Experimenta con frecuencia ansiedad, preocupación, tensión y cambios de humor. Baja tolerancia al estrés. Poco adecuado para posiciones de toma de decisiones bajo presión o manejo de crisis.",
+                'Medio': "Reacciona emotivamente a eventos estresantes, pero posee la capacidad de recuperar la calma en un tiempo razonable. Nivel normativo de preocupaciones.",
+                'Bajo': "Individuo extremadamente estable, calmado y resiliente. No se altera fácilmente ante las dificultades y mantiene el control de sus impulsos. Excelente para profesiones de alto riesgo, emergencias o alta dirección directiva."
+            },
+            'M': {
+                'Alto': "Persona muy culta, curiosa, creativa y abierta a nuevas experiencias. Valora el arte y se adapta rápidamente a los cambios. Muy apto para la innovación, la investigación, roles creativos y de gestión del cambio.",
+                'Medio': "Combina el respeto por las tradiciones con una moderada disposición a intentar cosas nuevas. Pragmatismo equilibrado.",
+                'Bajo': "Muestra una marcada preferencia por la rutina, lo familiar y lo concreto. Poco interés por ideas abstractas o el arte. Sobresale en entornos estables, conservadores y en la ejecución de tareas procedimentales claras."
+            }
+        };
+
+        return {
+            text: interpretations[domainId][level],
+            badge: level
+        };
+    }
+
+    function renderResults(results) {
+        document.getElementById('quiz-view').style.display = 'none';
+        document.getElementById('results-view').style.display = 'block';
+
+        let chartHtml = '';
+        let interpHtml = '';
+
+        results.forEach(r => {
+            chartHtml += `
+                <div class="chart-row">
+                    <div class="chart-label">${r.nombre}</div>
+                    <div class="bar-container">
+                        <div class="bar" style="width: ${r.pct}%;"></div>
+                    </div>
+                    <div style="font-size: 0.9rem; text-align: right; color: var(--primary);">
+                        <strong>${r.pct}%</strong>
+                    </div>
+                </div>
+            `;
+
+            let interp = getInterpretationText(r.id, r.pct);
+            let badgeColor = interp.badge === 'Alto' ? '#10b981' : interp.badge === 'Medio' ? '#f59e0b' : '#ef4444';
+
+            // Para la escala S (Emocionalidad Negativa), "Alto" es malo clínicamente. Ajustar color:
+            if (r.id === 'S') {
+                 badgeColor = interp.badge === 'Alto' ? '#ef4444' : interp.badge === 'Medio' ? '#f59e0b' : '#10b981';
+            }
+
+            interpHtml += `
+                <div class="interp-card">
+                    <h4>
+                        ${r.nombre}
+                        <span class="badge" style="background-color: ${badgeColor}; color: white;">Nivel: ${interp.badge}</span>
+                    </h4>
+                    <p style="font-size:0.95rem; line-height: 1.6; color: var(--text-muted); margin-top: 10px;">
+                        ${interp.text}
+                    </p>
+                </div>
+            `;
+        });
+
+        document.getElementById('chart-rows').innerHTML = chartHtml;
+        document.getElementById('interpretations-container').innerHTML = `
+            <div class="interpretation-group">
+                <h3>Análisis Dimensional (Basado en el Modelo Big Five)</h3>
+                ${interpHtml}
+            </div>
+        `;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function downloadPDF() {
+        const btn = document.querySelector('.pdf-btn');
+        if (btn) btn.style.display = 'none';
+
+        const originalText = btn.innerHTML;
+        const element = document.getElementById('results-view');
+
+        if (!element) return;
+
+        html2canvas(element, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: window.getComputedStyle(document.body).backgroundColor || '#ffffff'
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'Resultados_BFI2.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+
+            if (btn) {
+                btn.style.display = 'inline-flex';
+                btn.innerHTML = originalText;
+            }
+        }).catch(err => {
+            console.error(err);
+            alert("Hubo un problema al generar la captura.");
+            if (btn) {
+                btn.style.display = 'inline-flex';
+                btn.innerHTML = originalText;
+            }
+        });
+    }
+
+    renderQuestion();
+</script>
+</body>
+</html>
