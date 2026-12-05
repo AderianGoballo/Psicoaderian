@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg-zavic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#291509"/>
+      <stop offset="55%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="glow-zavic" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#fcd34d" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#291509" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg-zavic)"/>
+  <circle cx="400" cy="255" r="245" fill="url(#glow-zavic)"/>
+
+  <!-- Brújula de Valores e Intereses -->
+  <circle cx="400" cy="260" r="165" fill="none" stroke="#fde68a" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="400" cy="260" r="115" fill="none" stroke="#fde68a" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="5 5"/>
+  <polygon points="400,115 426,234 545,260 426,286 400,405 374,286 255,260 374,234" fill="#fef3c7" fill-opacity="0.18" stroke="#fcd34d" stroke-width="2.5"/>
+
+  <!-- Balanza estilizada central -->
+  <line x1="400" y1="185" x2="400" y2="335" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <line x1="315" y1="215" x2="485" y2="215" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 290 285 Q 315 312 340 285 Z" fill="#fde68a" fill-opacity="0.85"/>
+  <line x1="315" y1="215" x2="292" y2="285" stroke="#fde68a" stroke-width="2"/>
+  <line x1="315" y1="215" x2="338" y2="285" stroke="#fde68a" stroke-width="2"/>
+  <path d="M 460 285 Q 485 312 510 285 Z" fill="#fde68a" fill-opacity="0.85"/>
+  <line x1="485" y1="215" x2="462" y2="285" stroke="#fde68a" stroke-width="2"/>
+  <line x1="485" y1="215" x2="508" y2="285" stroke="#fde68a" stroke-width="2"/>
+  <rect x="365" y="335" width="70" height="10" rx="5" fill="#ffffff"/>
+
+  <!-- Etiquetas de dimensiones -->
+  <g font-family="Montserrat, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#fef3c7" text-anchor="middle">
+    <text x="400" y="88">ÉTICA &amp; LEGALIDAD</text>
+    <text x="175" y="265">SERVICIO</text>
+    <text x="625" y="265">LIDERAZGO</text>
+    <text x="400" y="452">VALORES E INTERESES</text>
+  </g>
+</svg>

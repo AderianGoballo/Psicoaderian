@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Conductual DISC (Cleaver) | Psicoaderian Jesús Godoy</title>
+    <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <style>
+        :root {
+            /* LIGHT MODE - Esmeralda / Teal Monocromático */
+            --color-bg: #f0fdfa;
+            --color-bg-dark: #0f172a;
+            --color-bg-warm: #ffffff;
+            --color-texto: #0f172a;
+            --color-texto-claro: #334155;
+            --color-borde: #99f6e4;
+            --color-primary: #0d9488;
+            --color-primary-dark: #0f766e;
+            --color-primary-light: #ccfbf1;
+            --color-accent: #14b8a6;
+            --color-danger: #ef4444;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+
+            --bg-page: var(--color-bg);
+            --bg-card: var(--color-bg-warm);
+            --primary: var(--color-primary);
+            --primary-hover: var(--color-primary-dark);
+            --accent: var(--color-accent);
+            --text-main: var(--color-texto);
+            --text-muted: var(--color-texto-claro);
+            --border: var(--color-borde);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        html[data-theme="dark"] {
+            /* DARK MODE - Esmeralda / Teal Monocromático */
+            --color-bg: #042f2e;
+            --color-bg-dark: #0f172a;
+            --color-bg-warm: #0b3b39;
+            --color-texto: #f0fdfa;
+            --color-texto-claro: #cbd5e1;
+            --color-borde: #115e59;
+            --color-primary: #2dd4bf;
+            --color-primary-dark: #0d9488;
+            --color-primary-light: #062826;
+            --color-accent: #2dd4bf;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 !important;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .main-test-container {
+            padding-top: calc(var(--header-height, 72px) + 2rem);
+            padding-bottom: 2rem;
+            min-height: calc(100vh - var(--header-height, 72px));
+        }
+
+        .test-card {
+            max-width: 900px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            background: var(--bg-card);
+            padding: 40px;
+            border: 2px solid var(--border);
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .test-header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+        .test-header p { color: var(--text-muted); }
+
+        .instructions {
+            text-align: center;
+            background-color: rgba(13, 148, 136, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .progress-container { margin-bottom: 24px; }
+        .progress-bar {
+            width: 100%; height: 10px; background: var(--border);
+            border-radius: 5px; overflow: hidden; margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--accent);
+            width: 0%; transition: width 0.35s ease;
+        }
+        .progress-text {
+            display: flex; justify-content: space-between; align-items: center;
+            color: var(--text-muted); font-size: 0.9rem; font-weight: bold;
+        }
+
+        .step-pills {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 6px;
+            margin-bottom: 24px;
+        }
+        .step-pill {
+            height: 32px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-page);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .step-pill.done {
+            border-color: var(--color-success);
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--color-success);
+        }
+        .step-pill.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px 28px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: var(--primary); font-size: 1.05rem; font-weight: bold;
+            margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .question-subtitle {
+            text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 22px;
+        }
+
+        .disc-table-head {
+            display: grid;
+            grid-template-columns: 1fr 90px 90px;
+            gap: 12px;
+            padding: 0 14px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+        .disc-table-head span:nth-child(2),
+        .disc-table-head span:nth-child(3) { text-align: center; }
+
+        .disc-row {
+            display: grid;
+            grid-template-columns: 1fr 90px 90px;
+            gap: 12px;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-page);
+            margin-bottom: 10px;
+            transition: border-color 0.2s;
+        }
+
+        .disc-word-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .disc-word-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .disc-choice-btn {
+            width: 54px;
+            height: 42px;
+            margin: 0 auto;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 1.25rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .disc-choice-btn.plus:hover { border-color: var(--primary); }
+        .disc-choice-btn.plus.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
+        }
+        .disc-choice-btn.minus:hover { border-color: var(--color-danger); }
+        .disc-choice-btn.minus.selected {
+            background: var(--color-danger);
+            border-color: var(--color-danger);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+        }
+
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 26px; gap: 15px; flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 6px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-main); border: 1px solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: rgba(255,255,255,0.05); border-color: var(--text-muted);
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* RESULTADOS */
+        #results-view { display: none; text-align: center; }
+
+        .summary-banner {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            background: rgba(13, 148, 136, 0.08);
+            text-align: left;
+        }
+        .summary-banner h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.25rem; }
+        .summary-banner p { color: var(--text-main); font-size: 0.95rem; }
+
+        .flat-alert {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-warning);
+            background: rgba(245, 158, 11, 0.12);
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .profile-chart {
+            margin: 26px 0; border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; background: rgba(0,0,0,0.05);
+        }
+        .profile-chart-title {
+            text-align: left; font-size: 1.05rem; font-weight: 700;
+            color: var(--primary); margin-bottom: 14px;
+        }
+        .chart-row {
+            display: grid; grid-template-columns: 220px 1fr 65px; align-items: center;
+            gap: 15px; margin-bottom: 14px; border-bottom: 1px dashed var(--border); padding-bottom: 10px;
+        }
+        .chart-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .chart-label { font-size: 0.95rem; font-weight: bold; color: var(--primary); text-align: left; }
+        .bar-container {
+            width: 100%; background: var(--border); height: 24px;
+            border-radius: 12px; position: relative;
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+        }
+        .bar {
+            height: 100%; border-radius: 12px; position: absolute; left: 0;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 10px; font-size: 0.75rem; color: #ffffff; font-weight: bold;
+            background: var(--accent); transition: width 0.8s ease;
+        }
+        .chart-scale {
+            display: grid; grid-template-columns: 220px 1fr 65px; gap: 15px;
+            margin-bottom: 15px; color: var(--text-muted); font-size: 0.8rem;
+        }
+        .scale-markers {
+            display: flex; justify-content: space-between; position: relative; padding: 0 10px;
+        }
+        .scale-markers span { position: absolute; transform: translateX(-50%); }
+
+        .tri-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .interpretations-section { margin-top: 32px; text-align: left; }
+        .interpretation-group {
+            margin-bottom: 28px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border); border-radius: 8px; padding: 25px;
+        }
+        .interpretation-group h3 {
+            margin-bottom: 15px; padding-bottom: 10px;
+            border-bottom: 2px solid var(--border); color: var(--primary);
+        }
+        .interp-card {
+            margin-bottom: 18px; padding: 20px; border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+        }
+        .interp-card h4 {
+            color: var(--text-main); margin-bottom: 8px; font-size: 1.15rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .badge {
+            font-size: 0.8rem; padding: 4px 10px; border-radius: 20px;
+            background: var(--border); color: var(--text-main); white-space: nowrap;
+        }
+
+        .pdf-btn {
+            background-color: var(--color-accent); color: #ffffff; font-weight: bold;
+            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;
+            font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+        }
+        .pdf-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .test-card { padding: 24px 16px; }
+            .step-pills { grid-template-columns: repeat(6, 1fr); }
+            .disc-table-head, .disc-row { grid-template-columns: 1fr 62px 62px; gap: 8px; }
+            .disc-choice-btn { width: 46px; height: 38px; }
+            .tri-grid { grid-template-columns: 1fr; }
+            .chart-row, .chart-scale { grid-template-columns: 120px 1fr 50px; }
+            .chart-label { font-size: 0.8rem; }
+            .interp-card h4 { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="google-site-verification" content="mPQ5FOtFo_Id9mn5vo_gszM7l2HF2-7CEvO9QoZvQU8" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
+            </a>
+
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación principal">
+                <ul class="header__nav-list">
+                    <li><a href="index.html#quien-soy" class="header__nav-link">Quién Soy</a></li>
+                    <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link" style="color: var(--color-primary); font-weight: 700;">Tests</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-test-container">
+        <div class="container test-card">
+            <div class="test-header">
+                <h1>Perfil Conductual DISC (Estilo Cleaver)</h1>
+                <p>Evaluación de Empuje (D), Influencia (I), Constancia (S) y Apego a Normas (C)</p>
+            </div>
+
+            <div id="quiz-view">
+                <div class="instructions">
+                    <strong>Instrucciones:</strong> En cada uno de los 24 grupos de descriptores laborales, selecciona exactamente <strong>una opción con (+)</strong> que <em>más</em> se parezca a tu forma habitual de actuar en el trabajo y <strong>una opción con (−)</strong> que <em>menos</em> te represente. Deja las otras dos opciones sin marcar.
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <div class="progress-text">
+                        <span id="progress-label">Bloque 1 de 24</span>
+                        <span id="completed-label">Completados: 0 / 24</span>
+                    </div>
+                </div>
+
+                <div class="step-pills" id="step-pills"></div>
+
+                <div id="question-container"></div>
+
+                <div class="controls">
+                    <button class="btn btn-outline" id="btn-prev" onclick="prevBlock()" disabled>&#8592; Anterior</button>
+                    <label style="font-size: 0.85rem; color: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="chk-auto-advance" checked onchange="toggleAutoAdvance(this.checked)">
+                        Auto-avanzar al completar
+                    </label>
+                    <div style="display: flex; gap: 10px; margin-left: auto;">
+                        <button class="btn btn-outline" style="border-color: var(--accent); color: var(--accent); font-size: 0.85rem;" onclick="autoFillMock()">Simular Test</button>
+                        <button class="btn btn-primary" id="btn-next" onclick="nextBlock()">Siguiente &#8594;</button>
+                        <button class="btn btn-primary" id="btn-finish" onclick="finishTest()" style="display: none;">Finalizar Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-view">
+                <h2>Informe Conductual DISC</h2>
+                <p style="color: var(--text-muted); margin-bottom: 16px;">
+                    Este reporte contrasta tu estilo cotidiano (<strong>Comportamiento Natural T</strong>), cómo buscas proyectarte o motivarte (<strong>M / +</strong>) y cómo reaccionas ante exigencias o presión (<strong>L / −</strong>).
+                </p>
+
+                <div id="summary-banner" class="summary-banner"></div>
+
+                <div class="profile-chart">
+                    <div class="profile-chart-title">1. Perfil Natural / Diario (T = M − L normalizado)</div>
+                    <div class="chart-scale">
+                        <div>Factor DISC</div>
+                        <div class="scale-markers">
+                            <span style="left: 0%;">0%</span>
+                            <span style="left: 25%;">25%</span>
+                            <span style="left: 50%;">50%</span>
+                            <span style="left: 75%;">75%</span>
+                            <span style="left: 100%;">100%</span>
+                        </div>
+                        <div>Percentil</div>
+                    </div>
+                    <div id="chart-rows-t"></div>
+                </div>
+
+                <div class="tri-grid">
+                    <div class="profile-chart" style="margin: 0;">
+                        <div class="profile-chart-title">2. Motivación / Estilo Proyectado (+)</div>
+                        <div id="chart-rows-m"></div>
+                    </div>
+                    <div class="profile-chart" style="margin: 0;">
+                        <div class="profile-chart-title">3. Respuesta Bajo Presión (− invertido)</div>
+                        <div id="chart-rows-l"></div>
+                    </div>
+                </div>
+
+                <div class="interpretations-section" id="interpretations-container"></div>
+
+                <div class="controls" style="justify-content: center; margin-top: 36px;">
+                    <button class="btn btn-primary" onclick="location.reload()">Realizar Test Nuevamente</button>
+                    <button class="pdf-btn" onclick="downloadPNG()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Descargar resultados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo" style="background-color: #0f172a !important; color: rgba(255,255,255,0.8) !important;">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo" aria-label="Ir al inicio">
+                    <img src="logotipo-blanco.svg" alt="Logotipo" class="footer__logo-img" width="150" height="40">
+                </a>
+                <p class="footer__descripcion">
+                    Consultorio profesional de salud y bienestar integral.
+                </p>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h3 class="footer__titulo">Enlaces</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html#quien-soy">Quién Soy</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contacto">
+                <h3 class="footer__titulo">Contacto</h3>
+                <ul class="footer__contacto-lista">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <a href="mailto:aderiangodoypsi@gmail.com">aderiangodoypsi@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.08 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="tel:+584242631211">+584242631211</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Caracas/Los Teques, Venezuela</span>
+                    </li>
+                </ul>
+
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/aderianpsicoloco?igsh=MWVkcXJleTByaGU2dA==" class="footer__social-link" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jesús-alberto-godoy-de-oliveira-0183ab121?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="10" r="2"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><path d="M14 14a3 3 0 016 0v6"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@aderianpsicoloco" class="footer__social-link" aria-label="TikTok" title="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-14.6 6.4L3 21l3.2-3.2A8.5 8.5 0 1121 11.5z"/><path d="M9 10.5c.3-.8 1-1.3 1.8-1.3s1.5.5 1.8 1.3M13.2 14.3c.3.8 1 1.3 1.8 1.3s1.5-.5 1.8-1.3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__copyright">
+            <div class="container">
+                <p>&copy; 2026 Lic. Jesús Godoy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script>
+        // 24 bloques originales de 4 descriptores conductuales laborales (D, I, S, C)
+        const discBlocks = [
+            { id: 1, options: [
+                { text: "Convincente al exponer ideas", desc: "Logra persuadir y entusiasmar a quienes lo escuchan", factor: "I" },
+                { text: "Amable y considerado", desc: "Mantiene un trato cálido y respetuoso", factor: "S" },
+                { text: "Cuidadoso de los detalles", desc: "Revisa procedimientos antes de actuar", factor: "C" },
+                { text: "Orientado a tomar decisiones", desc: "Asume el mando con determinación propia", factor: "D" }
+            ]},
+            { id: 2, options: [
+                { text: "Competitivo y directo", desc: "Va al grano y busca superar metas exigentes", factor: "D" },
+                { text: "Animador del grupo", desc: "Genera un ambiente alegre y participativo", factor: "I" },
+                { text: "Sereno y estable", desc: "Prefiere entornos tranquilos y predecibles", factor: "S" },
+                { text: "Prudente ante el riesgo", desc: "Evalúa posibles fallos antes de comprometerse", factor: "C" }
+            ]},
+            { id: 3, options: [
+                { text: "Comprensivo y paciente", desc: "Sabe escuchar sin apresurar a los demás", factor: "S" },
+                { text: "Apegado a normas claras", desc: "Valora el orden, la ética y el cumplimiento", factor: "C" },
+                { text: "Firme frente a obstáculos", desc: "No cede fácilmente cuando defiende un objetivo", factor: "D" },
+                { text: "Expresivo y carismático", desc: "Conecta rápidamente con personas nuevas", factor: "I" }
+            ]},
+            { id: 4, options: [
+                { text: "Analítico y reflexivo", desc: "Recopila datos antes de emitir una conclusión", factor: "C" },
+                { text: "Resuelto y práctico", desc: "Prioriza resultados concretos sobre largas charlas", factor: "D" },
+                { text: "Motivador y optimista", desc: "Anima al equipo ante escenarios difíciles", factor: "I" },
+                { text: "Colaborador constante", desc: "Apoya de forma estable sin buscar protagonismo", factor: "S" }
+            ]},
+            { id: 5, options: [
+                { text: "Respetuoso de las pautas", desc: "Sigue lineamientos institucionales con precisión", factor: "C" },
+                { text: "Audaz ante nuevos retos", desc: "Se atreve a iniciar proyectos sin tener todo resuelto", factor: "D" },
+                { text: "Leal y confiable", desc: "Mantiene fidelidad a su equipo y compromisos", factor: "S" },
+                { text: "Cercano y simpático", desc: "Facilita la confianza interpersonal desde el inicio", factor: "I" }
+            ]},
+            { id: 6, options: [
+                { text: "Dispuesto a servir", desc: "Siempre está atento a cubrir necesidades ajenas", factor: "S" },
+                { text: "Entusiasta al comunicar", desc: "Transmite energía positiva en reuniones", factor: "I" },
+                { text: "Metódico y ordenado", desc: "Organiza su agenda y archivos con rigor", factor: "C" },
+                { text: "Enfocado en lograr metas", desc: "Mide su jornada por resultados alcanzados", factor: "D" }
+            ]},
+            { id: 7, options: [
+                { text: "Con gran fuerza de carácter", desc: "Se mantiene firme incluso bajo desacuerdo", factor: "D" },
+                { text: "Objetivo e imparcial", desc: "Juzga situaciones por hechos y criterios técnicos", factor: "C" },
+                { text: "Conciliador en el trato", desc: "Busca acuerdos para evitar fricciones innecesarias", factor: "S" },
+                { text: "Sociable y conversador", desc: "Disfruta dialogar y construir redes de contacto", factor: "I" }
+            ]},
+            { id: 8, options: [
+                { text: "Inspirador para otros", desc: "Logra que el equipo abrace una visión común", factor: "I" },
+                { text: "Constante en la rutina", desc: "Sostiene el ritmo de trabajo día tras día", factor: "S" },
+                { text: "Perfeccionista y exacto", desc: "Cuida que el trabajo salga sin errores", factor: "C" },
+                { text: "Asertivo y frontal", desc: "Dice lo que piensa de manera clara y directa", factor: "D" }
+            ]},
+            { id: 9, options: [
+                { text: "Ecuánime bajo presión", desc: "Conserva la calma cuando surgen imprevistos", factor: "S" },
+                { text: "Disciplinado con los plazos", desc: "Cumple horarios y entregas al pie de la letra", factor: "C" },
+                { text: "Impaciente por avanzar", desc: "Quiere ver movimiento rápido y soluciones ya", factor: "D" },
+                { text: "Jovial y espontáneo", desc: "Rompe el hielo con naturalidad y buen humor", factor: "I" }
+            ]},
+            { id: 10, options: [
+                { text: "Riguroso con la calidad", desc: "Verifica cada paso antes de dar por cerrado un tema", factor: "C" },
+                { text: "Generoso con su tiempo", desc: "Acompaña y respalda a compañeros con paciencia", factor: "S" },
+                { text: "Dinámico y expresivo", desc: "Se involucra con visibilidad y dinamismo social", factor: "I" },
+                { text: "Tenaz e incansable", desc: "Insiste hasta superar cualquier barrera operativa", factor: "D" }
+            ]},
+            { id: 11, options: [
+                { text: "Ambicioso por destacar", desc: "Busca liderar y asumir mayores responsabilidades", factor: "D" },
+                { text: "Alegre y optimista", desc: "Mantiene el ánimo alto incluso en días complejos", factor: "I" },
+                { text: "Atento a las personas", desc: "Percibe cómo se sienten los demás y los cuida", factor: "S" },
+                { text: "Diplomático al discrepar", desc: "Cuida las formas y evita confrontaciones bruscas", factor: "C" }
+            ]},
+            { id: 12, options: [
+                { text: "Abierto a nuevas amistades", desc: "Se integra con rapidez en grupos desconocidos", factor: "I" },
+                { text: "Bondadoso y solidario", desc: "Anteponer el bienestar común le resulta natural", factor: "S" },
+                { text: "Cauteloso al opinar", desc: "Prefiere observar primero antes de fijar postura", factor: "C" },
+                { text: "Determinado al actuar", desc: "Ejecuta decisiones sin dudar demasiado", factor: "D" }
+            ]},
+            { id: 13, options: [
+                { text: "Tranquilo y predecible", desc: "Ofrece estabilidad emocional a su equipo", factor: "S" },
+                { text: "Exigente con los estándares", desc: "Nota de inmediato inconsistencias o descuidos", factor: "C" },
+                { text: "Independiente de criterio", desc: "Prefiere autonomía para dirigir su propia labor", factor: "D" },
+                { text: "Ingenioso y ameno", desc: "Mantiene el interés de la audiencia con facilidad", factor: "I" }
+            ]},
+            { id: 14, options: [
+                { text: "Respetuoso de la jerarquía", desc: "Valora los canales formales y protocolos", factor: "C" },
+                { text: "Emprendedor e iniciador", desc: "Impulsa mejoras sin esperar a que se las pidan", factor: "D" },
+                { text: "Entusiasta y positivo", desc: "Ve oportunidades donde otros ven problemas", factor: "I" },
+                { text: "Servicial y accesible", desc: "Cualquier compañero siente confianza de pedirle ayuda", factor: "S" }
+            ]},
+            { id: 15, options: [
+                { text: "Valiente ante el conflicto", desc: "Enfrenta conversaciones difíciles sin evadirlas", factor: "D" },
+                { text: "Persuasivo en equipo", desc: "Consigue consensos apelando al entusiasmo", factor: "I" },
+                { text: "Modesto y conciliador", desc: "Cede en detalles menores para preservar la armonía", factor: "S" },
+                { text: "Discreto y reservado", desc: "Protege la confidencialidad y evita exhibirse", factor: "C" }
+            ]},
+            { id: 16, options: [
+                { text: "Flexible dentro de las reglas", desc: "Se adapta a cambios sin perder orden técnico", factor: "C" },
+                { text: "Debatidor argumentativo", desc: "Defiende con firmeza su punto de vista", factor: "D" },
+                { text: "Apacible y tolerante", desc: "Difícilmente pierde la paciencia con otros", factor: "S" },
+                { text: "Agradable y magnético", desc: "Cae bien rápidamente en cualquier entorno", factor: "I" }
+            ]},
+            { id: 17, options: [
+                { text: "Integrador social", desc: "Conecta personas y fomenta el compañerismo", factor: "I" },
+                { text: "Persistente en tareas largas", desc: "Tolera procesos extensos sin desesperarse", factor: "S" },
+                { text: "Seguro de sí mismo", desc: "Confía plenamente en su criterio para decidir", factor: "D" },
+                { text: "Mesurado al hablar", desc: "Elige cuidadosamente sus palabras antes de responder", factor: "C" }
+            ]},
+            { id: 18, options: [
+                { text: "Agradecido y conforme", desc: "Valora la estabilidad y continuidad laboral", factor: "S" },
+                { text: "Cálido y confiable", desc: "Transmite cercanía genuina al interactuar", factor: "I" },
+                { text: "Pacífico y prudente", desc: "Evita tensiones innecesarias y actúa con tacto", factor: "C" },
+                { text: "Enérgico y resolutivo", desc: "Afronta problemas con empuje inmediato", factor: "D" }
+            ]},
+            { id: 19, options: [
+                { text: "Innovador ante lo desconocido", desc: "Disfruta asumir desafíos inéditos", factor: "D" },
+                { text: "Receptivo a instrucciones", desc: "Escucha con atención para ejecutar sin errores", factor: "C" },
+                { text: "Cordial y afectuoso", desc: "Muestra calidez humana en el trato diario", factor: "I" },
+                { text: "Moderado y equilibrado", desc: "Evita reacciones extremas o impulsivas", factor: "S" }
+            ]},
+            { id: 20, options: [
+                { text: "Indulgente y empático", desc: "Comprende errores ajenos y brinda segundas oportunidades", factor: "S" },
+                { text: "Estructurado y detallista", desc: "Cuida la presentación, formato y coherencia", factor: "C" },
+                { text: "Vigoroso y activo", desc: "Trabaja a ritmo intenso para cumplir objetivos", factor: "D" },
+                { text: "Abierto al diálogo grupal", desc: "Prefiere construir ideas conversando con otros", factor: "I" }
+            ]},
+            { id: 21, options: [
+                { text: "Fluido al expresarse", desc: "Comunica con soltura y naturalidad verbal", factor: "I" },
+                { text: "Autocontrolado", desc: "Mantiene sus emociones reguladas en todo momento", factor: "S" },
+                { text: "Sistemático y formal", desc: "Prefiere métodos probados antes que improvisar", factor: "C" },
+                { text: "Decisivo con rapidez", desc: "Cierra pendientes sin postergar definiciones", factor: "D" }
+            ]},
+            { id: 22, options: [
+                { text: "Recatado ante desconocidos", desc: "Prefiere observar antes de tomar confianza", factor: "S" },
+                { text: "Preciso con las cifras", desc: "Sustenta su labor en datos verificables", factor: "C" },
+                { text: "Franco y transparente", desc: "Comunica críticas o acuerdos sin rodeos", factor: "D" },
+                { text: "Buen compañero de equipo", desc: "Mantiene la cohesión y moral del grupo", factor: "I" }
+            ]},
+            { id: 23, options: [
+                { text: "Tactuoso en temas delicados", desc: "Maneja conflictos cuidando normas y relaciones", factor: "C" },
+                { text: "Arriesgado cuando hace falta", desc: "Toma decisiones valientes en momentos clave", factor: "D" },
+                { text: "Elocuente y educado", desc: "Proyecta seguridad y buena presencia social", factor: "I" },
+                { text: "Satisfecho con un ritmo estable", desc: "Rinde mejor en procesos continuos y claros", factor: "S" }
+            ]},
+            { id: 24, options: [
+                { text: "Inquieto por mejorar", desc: "Busca constantemente agilizar y cambiar cosas", factor: "D" },
+                { text: "Popular y cercano", desc: "Suele ser bien recibido en distintos equipos", factor: "I" },
+                { text: "Cooperador y pacífico", desc: "Facilita la convivencia cotidiana en el trabajo", factor: "S" },
+                { text: "Consagrado a sus deberes", desc: "Cumple con alto sentido de responsabilidad ética", factor: "C" }
+            ]}
+        ];
+
+        const factorMeta = {
+            D: {
+                name: "Dominancia / Empuje (D)",
+                high: "Estilo orientado a resultados, toma de decisiones rápida, iniciativa y firmeza ante obstáculos. Sobresale en roles de liderazgo ejecutivo, resolución de crisis y metas exigentes.",
+                mid: "Equilibrio saludable entre firmeza y flexibilidad: sabe asumir el mando cuando la situación lo requiere sin caer en autoritarismo ni pasividad.",
+                low: "Estilo colaborativo, prudente y no confrontativo. Prefiere persuadir o consensuar antes que imponerse. Conviene acompañar con asertividad clara al fijar límites."
+            },
+            I: {
+                name: "Influencia / Relación (I)",
+                high: "Comunicación persuasiva, calidez interpersonal, optimismo y facilidad para motivar equipos. Excelente en docencia, facilitación, trabajo comunitario y relación con usuarios.",
+                mid: "Trato cordial y equilibrado: logra conectar de manera genuina y profesional sin depender de protagonismo constante ni extroversión excesiva.",
+                low: "Perfil reservado, reflexivo y orientado al análisis o a la tarea más que a la interacción social masiva. Prefiere conversaciones breves y con propósito claro."
+            },
+            S: {
+                name: "Constancia / Estabilidad (S)",
+                high: "Paciencia notable, escucha empática, lealtad institucional y serenidad bajo presión. Ideal para acompañamiento educativo, soporte continuo y construcción de confianza a largo plazo.",
+                mid: "Capacidad equilibrada para sostener procesos estables y adaptarse a cambios de ritmo cuando el proyecto lo exige.",
+                low: "Preferencia por el dinamismo, la variedad y los cambios frecuentes. Puede impacientarse ante rutinas largas o procesos demasiado lentos."
+            },
+            C: {
+                name: "Cumplimiento / Apego a Normas (C)",
+                high: "Rigor metodológico, atención al detalle, respeto por protocolos y pensamiento crítico. Excelente en aseguramiento de calidad, auditoría, reportes técnicos y cumplimiento normativo.",
+                mid: "Apego funcional a las reglas: respeta estándares e indicaciones manteniendo criterio práctico para resolver situaciones nuevas.",
+                low: "Estilo independiente y poco convencional; prioriza la agilidad general sobre el seguimiento estricto de procedimientos detallados."
+            }
+        };
+
+        let currentIndex = 0;
+        let autoAdvance = true;
+        let autoTimer = null;
+        const answers = {}; // { [blockId]: { plus: idx|null, minus: idx|null } }
+
+        function getAnswer(id) {
+            return answers[id] || { plus: null, minus: null };
+        }
+
+        function isComplete(id) {
+            const a = getAnswer(id);
+            return a.plus !== null && a.minus !== null && a.plus !== a.minus;
+        }
+
+        function countCompleted() {
+            return discBlocks.filter(b => isComplete(b.id)).length;
+        }
+
+        function toggleAutoAdvance(val) {
+            autoAdvance = val;
+        }
+
+        function selectChoice(blockId, optIdx, kind) {
+            const prev = getAnswer(blockId);
+            const next = { plus: prev.plus, minus: prev.minus };
+
+            if (kind === "plus") {
+                if (next.plus === optIdx) {
+                    next.plus = null;
+                } else {
+                    next.plus = optIdx;
+                    if (next.minus === optIdx) next.minus = null;
+                }
+            } else {
+                if (next.minus === optIdx) {
+                    next.minus = null;
+                } else {
+                    next.minus = optIdx;
+                    if (next.plus === optIdx) next.plus = null;
+                }
+            }
+            answers[blockId] = next;
+
+            const completedNow = next.plus !== null && next.minus !== null;
+            const completedBefore = prev.plus !== null && prev.minus !== null;
+
+            renderBlock();
+
+            if (autoAdvance && completedNow && !completedBefore && currentIndex < discBlocks.length - 1) {
+                clearTimeout(autoTimer);
+                autoTimer = setTimeout(() => {
+                    currentIndex++;
+                    renderBlock();
+                }, 240);
+            }
+        }
+
+        function renderPills() {
+            const host = document.getElementById("step-pills");
+            host.innerHTML = discBlocks.map((b, idx) => {
+                const cls = idx === currentIndex ? "active" : (isComplete(b.id) ? "done" : "");
+                return `<button type="button" class="step-pill ${cls}" onclick="jumpToBlock(${idx})">${b.id}</button>`;
+            }).join("");
+        }
+
+        function jumpToBlock(idx) {
+            currentIndex = idx;
+            renderBlock();
+        }
+
+        function renderBlock() {
+            const block = discBlocks[currentIndex];
+            const a = getAnswer(block.id);
+            const completed = countCompleted();
+
+            document.getElementById("progress-label").textContent = `Bloque ${currentIndex + 1} de ${discBlocks.length}`;
+            document.getElementById("completed-label").textContent = `Completados: ${completed} / ${discBlocks.length}`;
+            document.getElementById("progress-fill").style.width = `${Math.round((completed / discBlocks.length) * 100)}%`;
+
+            renderPills();
+
+            const rowsHtml = block.options.map((opt, idx) => `
+                <div class="disc-row">
+                    <div>
+                        <div class="disc-word-title">${opt.text}</div>
+                        <div class="disc-word-desc">${opt.desc}</div>
+                    </div>
+                    <button type="button" class="disc-choice-btn plus ${a.plus === idx ? "selected" : ""}" onclick="selectChoice(${block.id}, ${idx}, 'plus')" aria-label="Más como ${opt.text}">+</button>
+                    <button type="button" class="disc-choice-btn minus ${a.minus === idx ? "selected" : ""}" onclick="selectChoice(${block.id}, ${idx}, 'minus')" aria-label="Menos como ${opt.text}">−</button>
+                </div>
+            `).join("");
+
+            document.getElementById("question-container").innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Bloque ${block.id} de ${discBlocks.length}</div>
+                    <p class="question-subtitle">Marca uno con <strong>(+)</strong> y otro distinto con <strong>(−)</strong></p>
+                    <div class="disc-table-head">
+                        <span>Descriptor laboral</span>
+                        <span>+ Más</span>
+                        <span>− Menos</span>
+                    </div>
+                    ${rowsHtml}
+                </div>
+            `;
+
+            document.getElementById("btn-prev").disabled = currentIndex === 0;
+            document.getElementById("btn-next").style.display = currentIndex < discBlocks.length - 1 ? "inline-block" : "none";
+            document.getElementById("btn-finish").style.display = (currentIndex === discBlocks.length - 1 || completed === discBlocks.length) ? "inline-block" : "none";
+        }
+
+        function prevBlock() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderBlock();
+            }
+        }
+
+        function nextBlock() {
+            if (currentIndex < discBlocks.length - 1) {
+                currentIndex++;
+                renderBlock();
+            }
+        }
+
+        function autoFillMock() {
+            discBlocks.forEach(b => {
+                const p = Math.floor(Math.random() * 4);
+                let m = Math.floor(Math.random() * 4);
+                while (m === p) m = Math.floor(Math.random() * 4);
+                answers[b.id] = { plus: p, minus: m };
+            });
+            currentIndex = discBlocks.length - 1;
+            renderBlock();
+        }
+
+        function computeDiscResults() {
+            const plus = { D: 0, I: 0, S: 0, C: 0 };
+            const minus = { D: 0, I: 0, S: 0, C: 0 };
+            const net = { D: 0, I: 0, S: 0, C: 0 };
+            const pctT = { D: 0, I: 0, S: 0, C: 0 };
+            const pctM = { D: 0, I: 0, S: 0, C: 0 };
+            const pctL = { D: 0, I: 0, S: 0, C: 0 };
+
+            discBlocks.forEach(b => {
+                const a = getAnswer(b.id);
+                if (a.plus !== null) plus[b.options[a.plus].factor]++;
+                if (a.minus !== null) minus[b.options[a.minus].factor]++;
+            });
+
+            ["D", "I", "S", "C"].forEach(k => {
+                net[k] = plus[k] - minus[k];
+                pctT[k] = Math.round(((net[k] + 24) / 48) * 100);
+                pctM[k] = Math.round((plus[k] / 24) * 100);
+                pctL[k] = Math.round(((24 - minus[k]) / 24) * 100);
+            });
+
+            return { plus, minus, net, pctT, pctM, pctL };
+        }
+
+        function finishTest() {
+            const firstIncomplete = discBlocks.findIndex(b => !isComplete(b.id));
+            if (firstIncomplete !== -1) {
+                alert(`Aún falta completar el Bloque ${discBlocks[firstIncomplete].id} con (+) y (−).`);
+                currentIndex = firstIncomplete;
+                renderBlock();
+                return;
+            }
+
+            const res = computeDiscResults();
+            renderResults(res);
+        }
+
+        function renderResults(res) {
+            document.getElementById("quiz-view").style.display = "none";
+            document.getElementById("results-view").style.display = "block";
+
+            const keys = ["D", "I", "S", "C"];
+            const sorted = [...keys].sort((a, b) => res.pctT[b] - res.pctT[a]);
+            const top1 = sorted[0];
+            const top2 = sorted[1];
+            const isFlat = keys.every(k => res.pctT[k] >= 40 && res.pctT[k] <= 60);
+
+            document.getElementById("summary-banner").innerHTML = `
+                <h3>Perfil Predominante: ${factorMeta[top1].name} · Secundario: ${factorMeta[top2].name}</h3>
+                <p>
+                    En comportamiento diario (<strong>T</strong>), tu tendencia principal se apoya en <strong>${top1} (${res.pctT[top1]}%)</strong> complementada por <strong>${top2} (${res.pctT[top2]}%)</strong>.
+                    Tu proyección motivacional más fuerte (<strong>M</strong>) es <strong>${[...keys].sort((a,b) => res.pctM[b] - res.pctM[a])[0]}</strong>.
+                </p>
+                ${isFlat ? `<div class="flat-alert"><strong>Nota psicométrica (Perfil Aplanado):</strong> Todas tus dimensiones T se ubican en la banda media (40%–60%). Esto sugiere alta adaptabilidad situacional o respuestas muy equilibradas; conviene contrastar en entrevista qué estilo adoptas ante conflictos o plazos críticos.</div>` : ""}
+            `;
+
+            document.getElementById("chart-rows-t").innerHTML = keys.map(k => `
+                <div class="chart-row">
+                    <div class="chart-label">${factorMeta[k].name}</div>
+                    <div class="bar-container">
+                        <div class="bar" style="width: ${res.pctT[k]}%;"></div>
+                    </div>
+                    <div style="font-size: 0.9rem; text-align: right; color: var(--primary);">
+                        <strong>${res.pctT[k]}%</strong>
+                    </div>
+                </div>
+            `).join("");
+
+            document.getElementById("chart-rows-m").innerHTML = keys.map(k => `
+                <div class="chart-row" style="grid-template-columns: 110px 1fr 55px;">
+                    <div class="chart-label">${k} (+)</div>
+                    <div class="bar-container">
+                        <div class="bar" style="width: ${res.pctM[k]}%;"></div>
+                    </div>
+                    <div style="font-size: 0.85rem; text-align: right; color: var(--primary);"><strong>${res.plus[k]}/24</strong></div>
+                </div>
+            `).join("");
+
+            document.getElementById("chart-rows-l").innerHTML = keys.map(k => `
+                <div class="chart-row" style="grid-template-columns: 110px 1fr 55px;">
+                    <div class="chart-label">${k} (Presión)</div>
+                    <div class="bar-container">
+                        <div class="bar" style="width: ${res.pctL[k]}%;"></div>
+                    </div>
+                    <div style="font-size: 0.85rem; text-align: right; color: var(--primary);"><strong>${res.pctL[k]}%</strong></div>
+                </div>
+            `).join("");
+
+            const interpHtml = keys.map(k => {
+                const p = res.pctT[k];
+                const level = p >= 62 ? "Alto" : (p >= 40 ? "Medio" : "Bajo");
+                const badgeColor = level === "Alto" ? "#10b981" : (level === "Medio" ? "#f59e0b" : "#64748b");
+                const text = level === "Alto" ? factorMeta[k].high : (level === "Medio" ? factorMeta[k].mid : factorMeta[k].low);
+                return `
+                    <div class="interp-card">
+                        <h4>
+                            ${factorMeta[k].name} (Neto: ${res.net[k] >= 0 ? "+" + res.net[k] : res.net[k]} | M: ${res.plus[k]} / L: ${res.minus[k]})
+                            <span class="badge" style="background-color: ${badgeColor}; color: #ffffff;">Nivel: ${level} (${p}%)</span>
+                        </h4>
+                        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-top: 8px;">${text}</p>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("interpretations-container").innerHTML = `
+                <div class="interpretation-group">
+                    <h3>Análisis Conductual Laboral (Modelo DISC)</h3>
+                    ${interpHtml}
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function downloadPNG() {
+            const btn = document.querySelector(".pdf-btn");
+            if (btn) btn.style.display = "none";
+            const element = document.getElementById("results-view");
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: window.getComputedStyle(document.body).backgroundColor || "#ffffff"
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "Resultados_Cleaver_DISC.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                if (btn) btn.style.display = "inline-flex";
+            }).catch(() => {
+                alert("Hubo un problema al generar la captura.");
+                if (btn) btn.style.display = "inline-flex";
+            });
+        }
+
+        renderBlock();
+    </script>
+</body>
+</html>

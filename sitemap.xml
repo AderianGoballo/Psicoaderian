@@ -41,6 +41,21 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aderiangoballo.github.io/Psicoaderian/Test-cleaver-disc.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aderiangoballo.github.io/Psicoaderian/Test-valores-zavic.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://aderiangoballo.github.io/Psicoaderian/Test-personalidad-bfq.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aderiangoballo.github.io/Psicoaderian/tests.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

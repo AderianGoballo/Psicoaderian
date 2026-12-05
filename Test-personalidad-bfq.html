@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalidad Laboral BFQ (5 Dimensiones + 10 Subdimensiones) | Psicoaderian Jesús Godoy</title>
+    <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <style>
+        :root {
+            /* LIGHT MODE - Índigo / Violeta Monocromático */
+            --color-bg: #eef2ff;
+            --color-bg-dark: #1e1b4b;
+            --color-bg-warm: #ffffff;
+            --color-texto: #0f172a;
+            --color-texto-claro: #334155;
+            --color-borde: #c7d2fe;
+            --color-primary: #4f46e5;
+            --color-primary-dark: #3730a3;
+            --color-primary-light: #e0e7ff;
+            --color-accent: #6366f1;
+            --color-danger: #ef4444;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+
+            --bg-page: var(--color-bg);
+            --bg-card: var(--color-bg-warm);
+            --primary: var(--color-primary);
+            --primary-hover: var(--color-primary-dark);
+            --accent: var(--color-accent);
+            --text-main: var(--color-texto);
+            --text-muted: var(--color-texto-claro);
+            --border: var(--color-borde);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        html[data-theme="dark"] {
+            /* DARK MODE - Índigo / Violeta Monocromático */
+            --color-bg: #1e1b4b;
+            --color-bg-dark: #0f0d2e;
+            --color-bg-warm: #26235e;
+            --color-texto: #eef2ff;
+            --color-texto-claro: #cbd5e1;
+            --color-borde: #4338ca;
+            --color-primary: #818cf8;
+            --color-primary-dark: #4f46e5;
+            --color-primary-light: #1e1a52;
+            --color-accent: #818cf8;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 !important;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .main-test-container {
+            padding-top: calc(var(--header-height, 72px) + 2rem);
+            padding-bottom: 2rem;
+            min-height: calc(100vh - var(--header-height, 72px));
+        }
+
+        .test-card {
+            max-width: 900px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            background: var(--bg-card);
+            padding: 40px;
+            border: 2px solid var(--border);
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+        .test-header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+        .test-header p { color: var(--text-muted); }
+
+        .instructions {
+            text-align: center;
+            background-color: rgba(79, 70, 229, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .progress-container { margin-bottom: 24px; }
+        .progress-bar {
+            width: 100%; height: 10px; background: var(--border);
+            border-radius: 5px; overflow: hidden; margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--accent);
+            width: 0%; transition: width 0.3s ease;
+        }
+        .progress-text {
+            display: flex; justify-content: space-between;
+            color: var(--text-muted); font-size: 0.9rem; font-weight: bold;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.35s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: var(--primary); font-size: 1.05rem; font-weight: bold;
+            margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .question-text {
+            font-size: 1.35rem; font-weight: 600; margin-bottom: 30px;
+            color: var(--text-main); line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .option-btn {
+            background: var(--bg-page); border: 2px solid var(--border);
+            color: var(--text-main); padding: 14px 10px; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s ease; text-align: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .option-btn.selected {
+            background: var(--primary); border-color: var(--primary);
+            color: #ffffff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+        }
+        .opt-letter { font-size: 1.2rem; font-weight: 900; margin-bottom: 5px; }
+        .opt-desc { font-size: 0.74rem; opacity: 0.9; line-height: 1.2; }
+
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 28px; gap: 15px; flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 6px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-main); border: 1px solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: rgba(255,255,255,0.05); border-color: var(--text-muted);
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* RESULTADOS */
+        #results-view { display: none; text-align: center; }
+
+        .validity-banner {
+            margin: 20px 0;
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            text-align: left;
+            background: rgba(79, 70, 229, 0.08);
+        }
+        .validity-banner h3 {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; font-size: 1.15rem; margin-bottom: 6px;
+        }
+
+        .profile-chart {
+            margin: 26px 0; border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; background: rgba(0,0,0,0.05);
+        }
+        .profile-chart-title {
+            text-align: left; font-size: 1.05rem; font-weight: 700;
+            color: var(--primary); margin-bottom: 14px;
+        }
+        .chart-row {
+            display: grid; grid-template-columns: 230px 1fr 60px; align-items: center;
+            gap: 15px; margin-bottom: 14px; border-bottom: 1px dashed var(--border); padding-bottom: 10px;
+        }
+        .chart-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .chart-label { font-size: 0.92rem; font-weight: bold; color: var(--primary); text-align: left; }
+        .bar-container {
+            width: 100%; background: var(--border); height: 22px;
+            border-radius: 12px; position: relative;
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+        }
+        .bar {
+            height: 100%; border-radius: 12px; position: absolute; left: 0;
+            background: var(--accent); transition: width 0.8s ease;
+        }
+        .chart-scale {
+            display: grid; grid-template-columns: 230px 1fr 60px; gap: 15px;
+            margin-bottom: 15px; color: var(--text-muted); font-size: 0.8rem;
+        }
+        .scale-markers {
+            display: flex; justify-content: space-between; position: relative; padding: 0 10px;
+        }
+        .scale-markers span { position: absolute; transform: translateX(-50%); }
+
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            text-align: left;
+        }
+        .sub-box {
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-page);
+        }
+        .sub-head {
+            display: flex; justify-content: space-between; font-size: 0.85rem;
+            font-weight: 700; margin-bottom: 6px;
+        }
+
+        .interpretations-section { margin-top: 32px; text-align: left; }
+        .interpretation-group {
+            margin-bottom: 28px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border); border-radius: 8px; padding: 25px;
+        }
+        .interpretation-group h3 {
+            margin-bottom: 15px; padding-bottom: 10px;
+            border-bottom: 2px solid var(--border); color: var(--primary);
+        }
+        .interp-card {
+            margin-bottom: 18px; padding: 20px; border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+        }
+        .interp-card h4 {
+            color: var(--text-main); margin-bottom: 8px; font-size: 1.15rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .facets-line {
+            font-size: 0.88rem; color: var(--primary); font-weight: 600; margin-bottom: 6px;
+        }
+        .badge {
+            font-size: 0.8rem; padding: 4px 10px; border-radius: 20px;
+            background: var(--border); color: var(--text-main); white-space: nowrap;
+        }
+
+        .pdf-btn {
+            background-color: var(--color-accent); color: #ffffff; font-weight: bold;
+            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;
+            font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+        }
+        .pdf-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .test-card { padding: 24px 16px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .option-btn { flex-direction: row; justify-content: flex-start; gap: 14px; }
+            .opt-letter { margin-bottom: 0; }
+            .sub-grid { grid-template-columns: 1fr; }
+            .chart-row, .chart-scale { grid-template-columns: 130px 1fr 45px; }
+            .chart-label { font-size: 0.8rem; }
+            .interp-card h4, .validity-banner h3 { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="google-site-verification" content="mPQ5FOtFo_Id9mn5vo_gszM7l2HF2-7CEvO9QoZvQU8" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
+            </a>
+
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación principal">
+                <ul class="header__nav-list">
+                    <li><a href="index.html#quien-soy" class="header__nav-link">Quién Soy</a></li>
+                    <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link" style="color: var(--color-primary); font-weight: 700;">Tests</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-test-container">
+        <div class="container test-card">
+            <div class="test-header">
+                <h1>Personalidad Laboral (Modelo BFQ)</h1>
+                <p>5 Grandes Dimensiones · 10 Subdimensiones · Escala de Validez / Distorsión</p>
+            </div>
+
+            <div id="quiz-view">
+                <div class="instructions">
+                    <strong>Instrucciones:</strong> Lee cada afirmación y marca qué tan cierta es respecto a tu forma habitual de pensar, sentir y actuar (<strong>1 = Completamente falso para mí</strong> hasta <strong>5 = Completamente verdadero para mí</strong>). Responde con naturalidad; no existen respuestas buenas ni malas.
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <div class="progress-text">
+                        <span id="progress-label">Afirmación 1 de 66</span>
+                        <span id="completed-label">Respondidas: 0 / 66</span>
+                    </div>
+                </div>
+
+                <div id="question-container"></div>
+
+                <div class="controls">
+                    <button class="btn btn-outline" id="btn-prev" onclick="prevQuestion()" disabled>&#8592; Anterior</button>
+                    <div style="display: flex; gap: 10px; margin-left: auto;">
+                        <button class="btn btn-outline" style="border-color: var(--accent); color: var(--accent); font-size: 0.85rem;" onclick="autoFillMock()">Simular Test</button>
+                        <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" style="display: none;">Siguiente &#8594;</button>
+                        <button class="btn btn-primary" id="btn-finish" onclick="finishTest()" style="display: none;">Finalizar Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-view">
+                <h2>Informe Dimensional de Personalidad (BFQ)</h2>
+                <p style="color: var(--text-muted); margin-bottom: 16px;">
+                    Evaluación de las cinco dimensiones laborales (Energía, Afabilidad, Tesón, Estabilidad Emocional y Apertura Mental), sus diez facetas y la escala de sinceridad.
+                </p>
+
+                <div id="validity-banner" class="validity-banner"></div>
+
+                <div class="profile-chart">
+                    <div class="profile-chart-title">Perfil General (5 Dimensiones)</div>
+                    <div class="chart-scale">
+                        <div>Dimensión</div>
+                        <div class="scale-markers">
+                            <span style="left: 0%;">0%</span>
+                            <span style="left: 25%;">25%</span>
+                            <span style="left: 50%;">50%</span>
+                            <span style="left: 75%;">75%</span>
+                            <span style="left: 100%;">100%</span>
+                        </div>
+                        <div>%</div>
+                    </div>
+                    <div id="chart-rows-main"></div>
+                </div>
+
+                <div class="profile-chart">
+                    <div class="profile-chart-title">Desglose por Subdimensiones (10 Facetas)</div>
+                    <div class="sub-grid" id="subdimensions-grid"></div>
+                </div>
+
+                <div class="interpretations-section" id="interpretations-container"></div>
+
+                <div class="controls" style="justify-content: center; margin-top: 36px;">
+                    <button class="btn btn-primary" onclick="location.reload()">Realizar Test Nuevamente</button>
+                    <button class="pdf-btn" onclick="downloadPNG()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Descargar resultados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo" style="background-color: #0f172a !important; color: rgba(255,255,255,0.8) !important;">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo" aria-label="Ir al inicio">
+                    <img src="logotipo-blanco.svg" alt="Logotipo" class="footer__logo-img" width="150" height="40">
+                </a>
+                <p class="footer__descripcion">
+                    Consultorio profesional de salud y bienestar integral.
+                </p>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h3 class="footer__titulo">Enlaces</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html#quien-soy">Quién Soy</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contacto">
+                <h3 class="footer__titulo">Contacto</h3>
+                <ul class="footer__contacto-lista">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <a href="mailto:aderiangodoypsi@gmail.com">aderiangodoypsi@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.08 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="tel:+584242631211">+584242631211</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Caracas/Los Teques, Venezuela</span>
+                    </li>
+                </ul>
+
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/aderianpsicoloco?igsh=MWVkcXJleTByaGU2dA==" class="footer__social-link" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jesús-alberto-godoy-de-oliveira-0183ab121?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="10" r="2"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><path d="M14 14a3 3 0 016 0v6"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@aderianpsicoloco" class="footer__social-link" aria-label="TikTok" title="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-14.6 6.4L3 21l3.2-3.2A8.5 8.5 0 1121 11.5z"/><path d="M9 10.5c.3-.8 1-1.3 1.8-1.3s1.5.5 1.8 1.3M13.2 14.3c.3.8 1 1.3 1.8 1.3s1.5-.5 1.8-1.3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__copyright">
+            <div class="container">
+                <p>&copy; 2026 Lic. Jesús Godoy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script>
+        // 66 ítems originales: 10 subdimensiones × 6 ítems (3 directos + 3 inversos) + 6 de Validez (D)
+        const bfqItems = [
+            // --- ENERGÍA: Di (Dinamismo) ---
+            { id: 1, text: "Me considero una persona enérgica que imprime ritmo activo a sus tareas diarias.", D: "E", S: "Di", R: false },
+            { id: 2, text: "Suelo expresarme con entusiasmo cuando participo en actividades grupales.", D: "E", S: "Di", R: false },
+            { id: 3, text: "Disfruto involucrarme en proyectos que exigen dinamismo y movimiento continuo.", D: "E", S: "Di", R: false },
+            { id: 4, text: "Me resulta cansado mantener conversaciones largas en reuniones sociales.", D: "E", S: "Di", R: true },
+            { id: 5, text: "Prefiero trabajar en silencio y con poca interacción grupal durante la jornada.", D: "E", S: "Di", R: true },
+            { id: 6, text: "En grupos numerosos tiendo a permanecer callado antes que tomar la palabra.", D: "E", S: "Di", R: true },
+
+            // --- ENERGÍA: Do (Dominancia) ---
+            { id: 7, text: "Cuando creo tener la razón en un tema laboral, defiendo mi postura con firmeza.", D: "E", S: "Do", R: false },
+            { id: 8, text: "Me siento cómodo asumiendo la coordinación cuando falta liderazgo en un equipo.", D: "E", S: "Do", R: false },
+            { id: 9, text: "Suelo aportar argumentos claros para convencer a otros de adoptar una mejora.", D: "E", S: "Do", R: false },
+            { id: 10, text: "Evito competir con mis compañeros aunque estén en juego reconocimientos o metas.", D: "E", S: "Do", R: true },
+            { id: 11, text: "Prefiero ceder fácilmente en una discusión antes que defender mi punto de vista.", D: "E", S: "Do", R: true },
+            { id: 12, text: "Me cuesta imponer límites firmes cuando alguien incumple un acuerdo.", D: "E", S: "Do", R: true },
+
+            // --- AFABILIDAD: Cp (Cooperación / Empatía) ---
+            { id: 13, text: "Percibo con rapidez cuándo un compañero o estudiante necesita orientación o apoyo.", D: "A", S: "Cp", R: false },
+            { id: 14, text: "Considero que los mejores resultados se logran cooperando en lugar de competir.", D: "A", S: "Cp", R: false },
+            { id: 15, text: "Tomo en cuenta las opiniones y necesidades de los demás antes de decidir.", D: "A", S: "Cp", R: false },
+            { id: 16, text: "Pienso que cada persona debe resolver sus problemas sin esperar ayuda de colegas.", D: "A", S: "Cp", R: true },
+            { id: 17, text: "Me cuesta mostrar empatía cuando alguien comete errores por falta de atención.", D: "A", S: "Cp", R: true },
+            { id: 18, text: "Evito involucrarme demasiado en las dificultades personales de quienes me rodean.", D: "A", S: "Cp", R: true },
+
+            // --- AFABILIDAD: Co (Cordialidad / Amabilidad) ---
+            { id: 19, text: "Mantengo un trato respetuoso y cordial incluso con personas que piensan distinto.", D: "A", S: "Co", R: false },
+            { id: 20, text: "Por lo general confío en las buenas intenciones de la gente que acabo de conocer.", D: "A", S: "Co", R: false },
+            { id: 21, text: "Me resulta natural tratar con amabilidad y tacto a cualquier interlocutor.", D: "A", S: "Co", R: false },
+            { id: 22, text: "Suelo desconfiar inicialmente de las motivaciones reales de personas desconocidas.", D: "A", S: "Co", R: true },
+            { id: 23, text: "Cuando alguien me desagrada, dejo notar mi frialdad en el trato cotidiano.", D: "A", S: "Co", R: true },
+            { id: 24, text: "Creo que ser demasiado amable puede ser interpretado como debilidad laboral.", D: "A", S: "Co", R: true },
+
+            // --- TESÓN: Es (Escrupulosidad) ---
+            { id: 25, text: "Antes de entregar un documento o informe, reviso cuidadosamente cada detalle.", D: "T", S: "Es", R: false },
+            { id: 26, text: "Mantengo ordenados mis materiales, archivos y pendientes de trabajo.", D: "T", S: "Es", R: false },
+            { id: 27, text: "Me tomo el tiempo necesario para planificar pasos antes de iniciar una tarea compleja.", D: "T", S: "Es", R: false },
+            { id: 28, text: "Una vez que termino una actividad, rara vez vuelvo a verificar si tuvo fallas menores.", D: "T", S: "Es", R: true },
+            { id: 29, text: "Me aburre seguir metodologías estrictas o listas de comprobación paso a paso.", D: "T", S: "Es", R: true },
+            { id: 30, text: "Suelo actuar sobre la marcha sin detenerme a ordenar previamente mis prioridades.", D: "T", S: "Es", R: true },
+
+            // --- TESÓN: Pe (Perseverancia) ---
+            { id: 31, text: "Cuando me comprometo con una meta, insisto hasta cumplirla aunque surjan trabas.", D: "T", S: "Pe", R: false },
+            { id: 32, text: "Mantengo el esfuerzo constante incluso cuando los resultados tardan en aparecer.", D: "T", S: "Pe", R: false },
+            { id: 33, text: "Estoy dispuesto a dedicar energía adicional para cumplir con los plazos acordados.", D: "T", S: "Pe", R: false },
+            { id: 34, text: "Si un proyecto se complica demasiado desde el inicio, prefiero cambiar de objetivo.", D: "T", S: "Pe", R: true },
+            { id: 35, text: "Me desanimo con facilidad cuando los primeros intentos no salen como esperaba.", D: "T", S: "Pe", R: true },
+            { id: 36, text: "A menudo dejo actividades a medias cuando aparecen tareas más entretenidas.", D: "T", S: "Pe", R: true },
+
+            // --- ESTABILIDAD EMOCIONAL: Ce (Control de Emociones) ---
+            { id: 37, text: "Conservo la serenidad y claridad mental frente a situaciones laborales tensas.", D: "EE", S: "Ce", R: false },
+            { id: 38, text: "Recupero rápidamente el equilibrio emocional después de un contratiempo importante.", D: "EE", S: "Ce", R: false },
+            { id: 39, text: "Rara vez dejo que el estrés del día afecte la calidad de mi desempeño.", D: "EE", S: "Ce", R: false },
+            { id: 40, text: "Incluso problemas pequeños llegan a preocuparme más de lo necesario.", D: "EE", S: "Ce", R: true },
+            { id: 41, text: "Mi estado de ánimo suele experimentar altibajos notorios durante la semana.", D: "EE", S: "Ce", R: true },
+            { id: 42, text: "Me siento vulnerable o muy tenso cuando recibo observaciones críticas.", D: "EE", S: "Ce", R: true },
+
+            // --- ESTABILIDAD EMOCIONAL: Ci (Control de Impulsos) ---
+            { id: 43, text: "Logro mantener la paciencia aunque tenga que repetir una explicación varias veces.", D: "EE", S: "Ci", R: false },
+            { id: 44, text: "Pienso antes de responder para no reaccionar de manera impulsiva ante provocaciones.", D: "EE", S: "Ci", R: false },
+            { id: 45, text: "Tolero bien la frustración cuando las cosas no avanzan al ritmo que quisiera.", D: "EE", S: "Ci", R: false },
+            { id: 46, text: "Cuando me critican injustamente, me cuesta evitar responder con brusquedad.", D: "EE", S: "Ci", R: true },
+            { id: 47, text: "En ocasiones expreso mi fastidio sin medir del todo el impacto en los demás.", D: "EE", S: "Ci", R: true },
+            { id: 48, text: "Suelo perder la calma si me interrumpen repetidamente mientras trabajo concentrado.", D: "EE", S: "Ci", R: true },
+
+            // --- APERTURA MENTAL: Ac (Apertura a la Cultura) ---
+            { id: 49, text: "Me gusta mantenerme informado y aprender sobre disciplinas distintas a mi profesión.", D: "AM", S: "Ac", R: false },
+            { id: 50, text: "Disfruto leer análisis, libros o recursos formativos para ampliar mis conocimientos.", D: "AM", S: "Ac", R: false },
+            { id: 51, text: "Siento curiosidad genuina por comprender cómo funcionan ideas o tecnologías nuevas.", D: "AM", S: "Ac", R: false },
+            { id: 52, text: "Evito dedicar tiempo a aprender temas que no tengan aplicación práctica inmediata.", D: "AM", S: "Ac", R: true },
+            { id: 53, text: "Rara vez dedico ratos libres a la lectura cultural, científica o reflexiva.", D: "AM", S: "Ac", R: true },
+            { id: 54, text: "Las conversaciones sobre teoría, historia o filosofía suelen parecerme aburridas.", D: "AM", S: "Ac", R: true },
+
+            // --- APERTURA MENTAL: Ae (Apertura a la Experiencia) ---
+            { id: 55, text: "Me atraen las oportunidades para conocer culturas, costumbres y entornos diferentes.", D: "AM", S: "Ae", R: false },
+            { id: 56, text: "Considero que casi todo problema admite más de una solución creativa válida.", D: "AM", S: "Ae", R: false },
+            { id: 57, text: "Me adapto con entusiasmo cuando surgen cambios inesperados en mi rutina.", D: "AM", S: "Ae", R: false },
+            { id: 58, text: "Me siento más seguro aplicando métodos conocidos que probando enfoques nuevos.", D: "AM", S: "Ae", R: true },
+            { id: 59, text: "Las situaciones imprevistas fuera de mi zona habitual suelen incomodarme.", D: "AM", S: "Ae", R: true },
+            { id: 60, text: "Prefiero trabajar siempre bajo las mismas pautas sin introducir variaciones.", D: "AM", S: "Ae", R: true },
+
+            // --- VALIDEZ / DISTORSIÓN (D) ---
+            { id: 61, text: "A lo largo de toda mi vida jamás he dicho una sola mentira, ni siquiera pequeña.", D: "D", S: "D", R: false },
+            { id: 62, text: "Siempre he estado cien por ciento de acuerdo con las decisiones de todas las personas.", D: "D", S: "D", R: false },
+            { id: 63, text: "Nunca en mi vida he sentido miedo, duda o nerviosismo ante ningún peligro.", D: "D", S: "D", R: false },
+            { id: 64, text: "He cumplido absolutamente todas las normas sin excepción desde mi infancia.", D: "D", S: "D", R: false },
+            { id: 65, text: "Jamás he sentido molestia ni he criticado mentalmente a otra persona.", D: "D", S: "D", R: false },
+            { id: 66, text: "Estoy completamente seguro de que nunca he cometido un error en mis decisiones.", D: "D", S: "D", R: false }
+        ];
+
+        const dimensionsInfo = {
+            E: {
+                name: "Energía (E)",
+                facets: ["Di", "Do"],
+                high: "Perfil activo, comunicativo, persuasivo y con iniciativa para liderar dinámicas de grupo o asumir responsabilidades visibles.",
+                mid: "Nivel equilibrado de actividad social y asertividad: sabe tomar la palabra cuando hace falta sin invadir espacios ajenos.",
+                low: "Estilo reflexivo, reservado y de bajo protagonismo social; rinde mejor en acompañamiento individual o tareas técnicas concentradas."
+            },
+            A: {
+                name: "Afabilidad (A)",
+                facets: ["Cp", "Co"],
+                high: "Alta capacidad de cooperación, empatía y cordialidad. Excelente ajuste para docencia, tutoría, psicología y trabajo colaborativo.",
+                mid: "Trato amable y colaborativo combinado con sano criterio objetivo para mantener límites profesionales.",
+                low: "Estilo franco, competitivo y distante emocionalmente; prioriza el análisis frío sobre el consenso interpersonal."
+            },
+            T: {
+                name: "Tesón / Responsabilidad (T)",
+                facets: ["Es", "Pe"],
+                high: "Persona metódica, constante, organizada y confiable. Sostiene el esfuerzo frente a obstáculos hasta culminar sus metas.",
+                mid: "Cumplimiento equilibrado de plazos y estándares, combinando orden con flexibilidad práctica ante imprevistos.",
+                low: "Preferencia por la espontaneidad y tareas cortas; conviene reforzar hábitos de planificación y verificación."
+            },
+            EE: {
+                name: "Estabilidad Emocional (EE)",
+                facets: ["Ce", "Ci"],
+                high: "Notable serenidad, autocontrol de impulsos y resiliencia bajo presión. Mantiene la ecuanimidad en situaciones críticas.",
+                mid: "Respuesta emocional adaptativa: experimenta tensión normal ante retos exigentes, pero recupera la calma con rapidez.",
+                low: "Mayor sensibilidad emocional o reactividad ante críticas e imprevistos; se beneficia de pausas de regulación y retroalimentación clara."
+            },
+            AM: {
+                name: "Apertura Mental (AM)",
+                facets: ["Ac", "Ae"],
+                high: "Curiosidad intelectual, creatividad, flexibilidad al cambio y fuerte apertura intercultural para adaptarse a contextos nuevos.",
+                mid: "Equilibrio pragmático entre respeto por métodos probados y disposición a explorar ideas o experiencias nuevas.",
+                low: "Preferencia marcada por lo familiar, concreto y tradicional; destaca en rutinas estables con pautas definidas."
+            }
+        };
+
+        const subNames = {
+            Di: "Dinamismo (Di)",
+            Do: "Dominancia (Do)",
+            Cp: "Cooperación / Empatía (Cp)",
+            Co: "Cordialidad (Co)",
+            Es: "Escrupulosidad (Es)",
+            Pe: "Perseverancia (Pe)",
+            Ce: "Control de Emociones (Ce)",
+            Ci: "Control de Impulsos (Ci)",
+            Ac: "Apertura a la Cultura (Ac)",
+            Ae: "Apertura a la Experiencia (Ae)"
+        };
+
+        let currentIndex = 0;
+        const userAnswers = {};
+
+        function renderQuestion() {
+            const item = bfqItems[currentIndex];
+            const saved = userAnswers[item.id] ?? null;
+            const answeredCount = Object.keys(userAnswers).length;
+
+            document.getElementById("progress-label").textContent = `Afirmación ${currentIndex + 1} de ${bfqItems.length}`;
+            document.getElementById("completed-label").textContent = `Respondidas: ${answeredCount} / ${bfqItems.length}`;
+            document.getElementById("progress-fill").style.width = `${Math.round((answeredCount / bfqItems.length) * 100)}%`;
+
+            const labels = [
+                "Completamente falso",
+                "Bastante falso",
+                "Ni verdadero ni falso",
+                "Bastante verdadero",
+                "Completamente verdadero"
+            ];
+
+            const btns = [1, 2, 3, 4, 5].map((val, i) => `
+                <button type="button" class="option-btn ${saved === val ? "selected" : ""}" onclick="selectOption(${item.id}, ${val})">
+                    <span class="opt-letter">${val}</span>
+                    <span class="opt-desc">${labels[i]}</span>
+                </button>
+            `).join("");
+
+            document.getElementById("question-container").innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Afirmación ${item.id} de ${bfqItems.length}</div>
+                    <div class="question-text">${item.text}</div>
+                    <div class="options-grid">${btns}</div>
+                </div>
+            `;
+
+            document.getElementById("btn-prev").disabled = currentIndex === 0;
+            const showNext = saved !== null && currentIndex < bfqItems.length - 1;
+            const showFinish = answeredCount === bfqItems.length || (saved !== null && currentIndex === bfqItems.length - 1);
+            document.getElementById("btn-next").style.display = showNext ? "inline-block" : "none";
+            document.getElementById("btn-finish").style.display = showFinish ? "inline-block" : "none";
+        }
+
+        function selectOption(id, val) {
+            userAnswers[id] = val;
+            renderQuestion();
+            if (currentIndex < bfqItems.length - 1) {
+                setTimeout(() => {
+                    currentIndex++;
+                    renderQuestion();
+                }, 180);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < bfqItems.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function autoFillMock() {
+            bfqItems.forEach(item => {
+                userAnswers[item.id] = item.D === "D"
+                    ? (Math.random() < 0.7 ? 1 : 2)
+                    : Math.floor(Math.random() * 5) + 1;
+            });
+            currentIndex = bfqItems.length - 1;
+            renderQuestion();
+        }
+
+        function computeBfqResults() {
+            const subRaw = { Di: 0, Do: 0, Cp: 0, Co: 0, Es: 0, Pe: 0, Ce: 0, Ci: 0, Ac: 0, Ae: 0, D: 0 };
+            bfqItems.forEach(item => {
+                const raw = Number(userAnswers[item.id]);
+                const scored = item.R ? (6 - raw) : raw;
+                subRaw[item.S] += scored;
+            });
+
+            // Cada subdimensión tiene 6 ítems (rango 6..30); cada dimensión tiene 12 ítems (rango 12..60)
+            const subPct = {};
+            Object.keys(subRaw).forEach(k => {
+                subPct[k] = Math.round(((subRaw[k] - 6) / 24) * 100);
+            });
+
+            const dimPct = {};
+            const dimRaw = {};
+            Object.keys(dimensionsInfo).forEach(d => {
+                const [f1, f2] = dimensionsInfo[d].facets;
+                dimRaw[d] = subRaw[f1] + subRaw[f2];
+                dimPct[d] = Math.round(((dimRaw[d] - 12) / 48) * 100);
+            });
+
+            return { subRaw, subPct, dimRaw, dimPct };
+        }
+
+        function finishTest() {
+            const firstMissing = bfqItems.findIndex(item => userAnswers[item.id] === undefined);
+            if (firstMissing !== -1) {
+                alert(`Falta responder la afirmación ${bfqItems[firstMissing].id}.`);
+                currentIndex = firstMissing;
+                renderQuestion();
+                return;
+            }
+            renderResults(computeBfqResults());
+        }
+
+        function renderResults(res) {
+            document.getElementById("quiz-view").style.display = "none";
+            document.getElementById("results-view").style.display = "block";
+
+            // Escala de Validez (D): rango 6..30
+            const dPct = res.subPct.D;
+            let valLabel = "Válido y Sincero";
+            let valColor = "#10b981";
+            let valText = "Tus respuestas en los ítems de control muestran honestidad y coherencia natural, sin intentos de falsear una imagen irreal.";
+            if (dPct >= 65) {
+                valLabel = "Sesgo Positivo / Deseabilidad Social Alta";
+                valColor = "#ef4444";
+                valText = "Puntuación elevada en afirmaciones absolutas: indica tendencia a proyectar una imagen idealizada o libre de fallos, lo que en selección suele restar espontaneidad al perfil.";
+            } else if (dPct <= 10) {
+                valLabel = "Muy Autocrítico (Válido)";
+                valColor = "#f59e0b";
+                valText = "Rechazaste casi todas las afirmaciones absolutas con alta autocrítica; el perfil sigue siendo sincero, aunque conviene evitar subestimarte en entrevista.";
+            }
+
+            document.getElementById("validity-banner").innerHTML = `
+                <h3>
+                    <span>Escala de Validez / Distorsión (D): ${res.subRaw.D}/30 (${dPct}%)</span>
+                    <span class="badge" style="background-color: ${valColor}; color: #ffffff;">${valLabel}</span>
+                </h3>
+                <p style="font-size: 0.93rem; color: var(--text-muted);">${valText}</p>
+            `;
+
+            const dimKeys = ["E", "A", "T", "EE", "AM"];
+            document.getElementById("chart-rows-main").innerHTML = dimKeys.map(k => `
+                <div class="chart-row">
+                    <div class="chart-label">${dimensionsInfo[k].name}</div>
+                    <div class="bar-container">
+                        <div class="bar" style="width: ${res.dimPct[k]}%;"></div>
+                    </div>
+                    <div style="font-size: 0.9rem; text-align: right; color: var(--primary);"><strong>${res.dimPct[k]}%</strong></div>
+                </div>
+            `).join("");
+
+            const subKeys = Object.keys(subNames);
+            document.getElementById("subdimensions-grid").innerHTML = subKeys.map(s => `
+                <div class="sub-box">
+                    <div class="sub-head">
+                        <span>${subNames[s]}</span>
+                        <span style="color: var(--primary);">${res.subPct[s]}% (${res.subRaw[s]}/30)</span>
+                    </div>
+                    <div class="bar-container" style="height: 12px;">
+                        <div class="bar" style="width: ${res.subPct[s]}%;"></div>
+                    </div>
+                </div>
+            `).join("");
+
+            const interpHtml = dimKeys.map(k => {
+                const p = res.dimPct[k];
+                const level = p >= 67 ? "Alto" : (p >= 34 ? "Medio" : "Bajo");
+                const badgeColor = level === "Alto" ? "#10b981" : (level === "Medio" ? "#f59e0b" : "#ef4444");
+                const text = level === "Alto" ? dimensionsInfo[k].high : (level === "Medio" ? dimensionsInfo[k].mid : dimensionsInfo[k].low);
+                const [f1, f2] = dimensionsInfo[k].facets;
+                return `
+                    <div class="interp-card">
+                        <h4>
+                            ${dimensionsInfo[k].name}
+                            <span class="badge" style="background-color: ${badgeColor}; color: #ffffff;">Nivel: ${level} (${p}%)</span>
+                        </h4>
+                        <div class="facets-line">${subNames[f1]}: ${res.subPct[f1]}% · ${subNames[f2]}: ${res.subPct[f2]}%</div>
+                        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted);">${text}</p>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("interpretations-container").innerHTML = `
+                <div class="interpretation-group">
+                    <h3>Análisis por Dimensiones y Subdimensiones</h3>
+                    ${interpHtml}
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function downloadPNG() {
+            const btn = document.querySelector(".pdf-btn");
+            if (btn) btn.style.display = "none";
+            const element = document.getElementById("results-view");
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: window.getComputedStyle(document.body).backgroundColor || "#ffffff"
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "Resultados_Personalidad_BFQ.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                if (btn) btn.style.display = "inline-flex";
+            }).catch(() => {
+                alert("Hubo un problema al generar la captura.");
+                if (btn) btn.style.display = "inline-flex";
+            });
+        }
+
+        renderQuestion();
+    </script>
+</body>
+</html>

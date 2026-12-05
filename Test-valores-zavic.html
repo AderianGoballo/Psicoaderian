@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valores e Intereses Laborales (Estilo Zavic) | Psicoaderian Jesús Godoy</title>
+    <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <style>
+        :root {
+            /* LIGHT MODE - Ámbar / Terracota Monocromático */
+            --color-bg: #fffbeb;
+            --color-bg-dark: #1c1917;
+            --color-bg-warm: #ffffff;
+            --color-texto: #1c1917;
+            --color-texto-claro: #44403c;
+            --color-borde: #fde68a;
+            --color-primary: #b45309;
+            --color-primary-dark: #92400e;
+            --color-primary-light: #fef3c7;
+            --color-accent: #d97706;
+            --color-danger: #ef4444;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+
+            --bg-page: var(--color-bg);
+            --bg-card: var(--color-bg-warm);
+            --primary: var(--color-primary);
+            --primary-hover: var(--color-primary-dark);
+            --accent: var(--color-accent);
+            --text-main: var(--color-texto);
+            --text-muted: var(--color-texto-claro);
+            --border: var(--color-borde);
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        html[data-theme="dark"] {
+            /* DARK MODE - Ámbar / Terracota Monocromático */
+            --color-bg: #1c1917;
+            --color-bg-dark: #0c0a09;
+            --color-bg-warm: #292524;
+            --color-texto: #fef3c7;
+            --color-texto-claro: #d6d3d1;
+            --color-borde: #573614;
+            --color-primary: #f59e0b;
+            --color-primary-dark: #d97706;
+            --color-primary-light: #3b240b;
+            --color-accent: #fbbf24;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0 !important;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .main-test-container {
+            padding-top: calc(var(--header-height, 72px) + 2rem);
+            padding-bottom: 2rem;
+            min-height: calc(100vh - var(--header-height, 72px));
+        }
+
+        .test-card {
+            max-width: 900px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            background: var(--bg-card);
+            padding: 40px;
+            border: 2px solid var(--border);
+            position: relative;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .test-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .test-header h1 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+        .test-header p { color: var(--text-muted); }
+
+        .instructions {
+            text-align: center;
+            background-color: rgba(217, 119, 6, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            margin-bottom: 24px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .progress-container { margin-bottom: 20px; }
+        .progress-bar {
+            width: 100%; height: 10px; background: var(--border);
+            border-radius: 5px; overflow: hidden; margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--accent);
+            width: 0%; transition: width 0.35s ease;
+        }
+        .progress-text {
+            display: flex; justify-content: space-between; align-items: center;
+            color: var(--text-muted); font-size: 0.9rem; font-weight: bold;
+        }
+
+        .step-pills {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            margin-bottom: 22px;
+        }
+        .step-pill {
+            height: 32px; border-radius: 6px; border: 1px solid var(--border);
+            background: var(--bg-page); color: var(--text-muted);
+            font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+        }
+        .step-pill.done {
+            border-color: var(--color-success);
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--color-success);
+        }
+        .step-pill.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px 26px;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            color: var(--primary); font-size: 0.95rem; font-weight: bold;
+            margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .question-text {
+            font-size: 1.2rem; font-weight: 700; color: var(--text-main);
+            margin-bottom: 20px; line-height: 1.45;
+        }
+
+        .rank-legend {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+            font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;
+            padding: 8px 12px; border-radius: 6px; background: var(--bg-page);
+            border: 1px solid var(--border);
+        }
+
+        .zavic-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            align-items: center;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-page);
+            margin-bottom: 10px;
+        }
+        .zavic-opt-text { font-size: 0.98rem; color: var(--text-main); font-weight: 500; }
+        .zavic-opt-letter { font-weight: 800; color: var(--primary); margin-right: 6px; }
+
+        .rank-buttons { display: flex; gap: 6px; }
+        .rank-btn {
+            width: 40px; height: 38px; border-radius: 8px;
+            border: 2px solid var(--border); background: var(--bg-card);
+            color: var(--text-main); font-weight: 800; font-size: 0.95rem;
+            cursor: pointer; transition: all 0.15s ease;
+        }
+        .rank-btn:hover { border-color: var(--primary); }
+        .rank-btn.selected {
+            background: var(--primary); border-color: var(--primary); color: #ffffff;
+            box-shadow: 0 3px 10px rgba(180, 83, 9, 0.35);
+        }
+
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 26px; gap: 15px; flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px; border: none; border-radius: 6px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-main); border: 1px solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: rgba(255,255,255,0.05); border-color: var(--text-muted);
+        }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* RESULTADOS */
+        #results-view { display: none; text-align: center; }
+
+        .summary-banner {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            background: rgba(180, 83, 9, 0.08);
+            text-align: left;
+        }
+        .summary-banner h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.2rem; }
+
+        .profile-chart {
+            margin: 24px 0; border: 1px solid var(--border); border-radius: 8px;
+            padding: 20px; background: rgba(0,0,0,0.05);
+        }
+        .profile-chart-title {
+            text-align: left; font-size: 1.05rem; font-weight: 700;
+            color: var(--primary); margin-bottom: 14px;
+        }
+        .chart-row {
+            display: grid; grid-template-columns: 220px 1fr 70px; align-items: center;
+            gap: 15px; margin-bottom: 14px; border-bottom: 1px dashed var(--border); padding-bottom: 10px;
+        }
+        .chart-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .chart-label { font-size: 0.95rem; font-weight: bold; color: var(--primary); text-align: left; }
+        .bar-container {
+            width: 100%; background: var(--border); height: 24px;
+            border-radius: 12px; position: relative;
+            display: flex; flex-direction: column; justify-content: center; overflow: hidden;
+        }
+        .bar {
+            height: 100%; border-radius: 12px; position: absolute; left: 0;
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 10px; font-size: 0.75rem; color: #ffffff; font-weight: bold;
+            background: var(--accent); transition: width 0.8s ease;
+        }
+        .chart-scale {
+            display: grid; grid-template-columns: 220px 1fr 70px; gap: 15px;
+            margin-bottom: 15px; color: var(--text-muted); font-size: 0.8rem;
+        }
+        .scale-markers {
+            display: flex; justify-content: space-between; position: relative; padding: 0 10px;
+        }
+        .scale-markers span { position: absolute; transform: translateX(-50%); }
+
+        .interpretations-section { margin-top: 32px; text-align: left; }
+        .interpretation-group {
+            margin-bottom: 28px; background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border); border-radius: 8px; padding: 25px;
+        }
+        .interpretation-group h3 {
+            margin-bottom: 15px; padding-bottom: 10px;
+            border-bottom: 2px solid var(--border); color: var(--primary);
+        }
+        .interp-card {
+            margin-bottom: 18px; padding: 20px; border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+        }
+        .interp-card h4 {
+            color: var(--text-main); margin-bottom: 8px; font-size: 1.15rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        }
+        .badge {
+            font-size: 0.8rem; padding: 4px 10px; border-radius: 20px;
+            background: var(--border); color: var(--text-main); white-space: nowrap;
+        }
+
+        .pdf-btn {
+            background-color: var(--color-accent); color: #ffffff; font-weight: bold;
+            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;
+            font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.2s;
+        }
+        .pdf-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .test-card { padding: 24px 16px; }
+            .step-pills { grid-template-columns: repeat(5, 1fr); }
+            .zavic-row { grid-template-columns: 1fr; }
+            .rank-buttons { justify-content: flex-start; }
+            .chart-row, .chart-scale { grid-template-columns: 125px 1fr 55px; }
+            .chart-label { font-size: 0.8rem; }
+            .interp-card h4 { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <meta name="google-site-verification" content="mPQ5FOtFo_Id9mn5vo_gszM7l2HF2-7CEvO9QoZvQU8" />
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header" role="banner">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
+            </a>
+
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación principal">
+                <ul class="header__nav-list">
+                    <li><a href="index.html#quien-soy" class="header__nav-link">Quién Soy</a></li>
+                    <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link" style="color: var(--color-primary); font-weight: 700;">Tests</a></li>
+                </ul>
+            </nav>
+
+            <!-- Dark Mode Toggle -->
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+            </button>
+
+            <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mainNav">
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+                <span class="header__hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="main-test-container">
+        <div class="container test-card">
+            <div class="test-header">
+                <h1>Evaluación de Valores e Intereses (Estilo Zavic)</h1>
+                <p>20 Dilemas Laborales · 4 Valores Éticos y 4 Intereses Motivacionales</p>
+            </div>
+
+            <div id="quiz-view">
+                <div class="instructions">
+                    <strong>Instrucciones:</strong> En cada situación ordena las cuatro alternativas asignando el número <strong>4</strong> a la que consideres más importante o correcta, <strong>3</strong> a la segunda, <strong>2</strong> a la tercera y <strong>1</strong> a la menos relevante. <strong>No puedes repetir números dentro de la misma pregunta</strong> (si eliges un número ya asignado, se intercambiará automáticamente).
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                    <div class="progress-text">
+                        <span id="progress-label">Situación 1 de 20</span>
+                        <span id="completed-label">Completadas: 0 / 20</span>
+                    </div>
+                </div>
+
+                <div class="step-pills" id="step-pills"></div>
+
+                <div id="question-container"></div>
+
+                <div class="controls">
+                    <button class="btn btn-outline" id="btn-prev" onclick="prevSituation()" disabled>&#8592; Anterior</button>
+                    <div style="display: flex; gap: 10px; margin-left: auto;">
+                        <button class="btn btn-outline" style="border-color: var(--accent); color: var(--accent); font-size: 0.85rem;" onclick="autoFillMock()">Simular Test</button>
+                        <button class="btn btn-primary" id="btn-next" onclick="nextSituation()">Siguiente &#8594;</button>
+                        <button class="btn btn-primary" id="btn-finish" onclick="finishTest()" style="display: none;">Finalizar Test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-view">
+                <h2>Informe de Valores e Intereses</h2>
+                <p style="color: var(--text-muted); margin-bottom: 16px;">
+                    Los puntajes reflejan tus prioridades éticas (Valores) y tus motores de motivación profesional (Intereses) sobre una escala de 10 a 40 puntos por dimensión.
+                </p>
+
+                <div id="summary-banner" class="summary-banner"></div>
+
+                <div class="profile-chart">
+                    <div class="profile-chart-title">Bloque 1: Valores Éticos y Organizacionales</div>
+                    <div class="chart-scale">
+                        <div>Dimensión</div>
+                        <div class="scale-markers">
+                            <span style="left: 0%;">0%</span>
+                            <span style="left: 25%;">25%</span>
+                            <span style="left: 50%;">50%</span>
+                            <span style="left: 75%;">75%</span>
+                            <span style="left: 100%;">100%</span>
+                        </div>
+                        <div>Pts / %</div>
+                    </div>
+                    <div id="chart-values"></div>
+                </div>
+
+                <div class="profile-chart">
+                    <div class="profile-chart-title">Bloque 2: Intereses Motivacionales</div>
+                    <div class="chart-scale">
+                        <div>Dimensión</div>
+                        <div class="scale-markers">
+                            <span style="left: 0%;">0%</span>
+                            <span style="left: 25%;">25%</span>
+                            <span style="left: 50%;">50%</span>
+                            <span style="left: 75%;">75%</span>
+                            <span style="left: 100%;">100%</span>
+                        </div>
+                        <div>Pts / %</div>
+                    </div>
+                    <div id="chart-interests"></div>
+                </div>
+
+                <div class="interpretations-section" id="interpretations-container"></div>
+
+                <div class="controls" style="justify-content: center; margin-top: 36px;">
+                    <button class="btn btn-primary" onclick="location.reload()">Realizar Test Nuevamente</button>
+                    <button class="pdf-btn" onclick="downloadPNG()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Descargar resultados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo" style="background-color: #0f172a !important; color: rgba(255,255,255,0.8) !important;">
+        <div class="container footer__grid">
+            <div class="footer__col footer__col--brand">
+                <a href="index.html" class="footer__logo" aria-label="Ir al inicio">
+                    <img src="logotipo-blanco.svg" alt="Logotipo" class="footer__logo-img" width="150" height="40">
+                </a>
+                <p class="footer__descripcion">
+                    Consultorio profesional de salud y bienestar integral.
+                </p>
+            </div>
+
+            <div class="footer__col footer__col--links">
+                <h3 class="footer__titulo">Enlaces</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html#quien-soy">Quién Soy</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__col footer__col--contacto">
+                <h3 class="footer__titulo">Contacto</h3>
+                <ul class="footer__contacto-lista">
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.9 5.3a2 2 0 002.2 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <a href="mailto:aderiangodoypsi@gmail.com">aderiangodoypsi@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.8 19.8 0 012.08 4.18 2 2 0 014 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="tel:+584242631211">+584242631211</a>
+                    </li>
+                    <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>Caracas/Los Teques, Venezuela</span>
+                    </li>
+                </ul>
+
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/aderianpsicoloco?igsh=MWVkcXJleTByaGU2dA==" class="footer__social-link" aria-label="Instagram" title="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/jesús-alberto-godoy-de-oliveira-0183ab121?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="footer__social-link" aria-label="LinkedIn" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="8" cy="10" r="2"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><path d="M14 14a3 3 0 016 0v6"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@aderianpsicoloco" class="footer__social-link" aria-label="TikTok" title="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="WhatsApp" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-14.6 6.4L3 21l3.2-3.2A8.5 8.5 0 1121 11.5z"/><path d="M9 10.5c.3-.8 1-1.3 1.8-1.3s1.5.5 1.8 1.3M13.2 14.3c.3.8 1 1.3 1.8 1.3s1.5-.5 1.8-1.3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__copyright">
+            <div class="container">
+                <p>&copy; 2026 Lic. Jesús Godoy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+    <script>
+        // 20 situaciones dilemáticas originales (10 de Valores y 10 de Intereses)
+        const situations = [
+            // --- 10 SITUACIONES DE VALORES ---
+            { id: 1, block: "valores", prompt: "Al revisar un informe presupuestario detectas que un compañero alteró una cifra para justificar un gasto personal. Tú:", options: [
+                { letter: "a", text: "Documentas el hallazgo y lo reportas por el canal formal de auditoría.", scale: "legalidad" },
+                { letter: "b", text: "Conversas primero con él en privado para que corrija el error y devuelva el monto.", scale: "moral" },
+                { letter: "c", text: "No dices nada para no meterte en conflictos que no corresponden a tu cargo.", scale: "indiferencia" },
+                { letter: "d", text: "Le pides un beneficio a cambio de validar el documento sin observaciones.", scale: "corrupcion" }
+            ]},
+            { id: 2, block: "valores", prompt: "Encuentras un sobre cerrado sin nombre con dinero en efectivo y una tarjeta de acceso en la sala de reuniones:", options: [
+                { letter: "a", text: "Lo entregas inmediatamente en recepción o seguridad dejando constancia del registro.", scale: "legalidad" },
+                { letter: "b", text: "Preguntas entre los asistentes recientes de la sala para devolverlo personalmente a su dueño.", scale: "moral" },
+                { letter: "c", text: "Lo dejas sobre la mesa tal como estaba y te retiras sin comentar nada.", scale: "indiferencia" },
+                { letter: "d", text: "Guardas el dinero pensando que nadie podrá demostrar a quién pertenecía.", scale: "corrupcion" }
+            ]},
+            { id: 3, block: "valores", prompt: "Un participante de un curso que impartes te ofrece un obsequio costoso el día previo a publicar las calificaciones finales:", options: [
+                { letter: "a", text: "Rechazas el regalo con cortesía y le explicas las normas de imparcialidad académica.", scale: "legalidad" },
+                { letter: "b", text: "Le agradeces el gesto sin aceptar el objeto y le ofreces una tutoría extra para reforzar sus dudas.", scale: "moral" },
+                { letter: "c", text: "Le pides que deje el paquete en secretaría sin darle mayor importancia al asunto.", scale: "indiferencia" },
+                { letter: "d", text: "Aceptas el obsequio considerando que su desempeño igual merecía una nota favorable.", scale: "corrupcion" }
+            ]},
+            { id: 4, block: "valores", prompt: "Presencias un incidente de tránsito menor donde el conductor responsable intenta acelerar para marcharse del lugar:", options: [
+                { letter: "a", text: "Anotas la placa y llamas de inmediato a la autoridad de tránsito para rendir testimonio.", scale: "legalidad" },
+                { letter: "b", text: "Auxilias primero a la persona afectada y te aseguras de que reciba atención.", scale: "moral" },
+                { letter: "c", text: "Sigues tu camino porque tienes compromisos urgentes y no deseas perder tiempo.", scale: "indiferencia" },
+                { letter: "d", text: "Te acercas al responsable para negociar silencio a cambio de una compensación.", scale: "corrupcion" }
+            ]},
+            { id: 5, block: "valores", prompt: "Un proveedor externo te sugiere acelerar la firma de un contrato prometiendo una comisión privada si omites dos cotizaciones:", options: [
+                { letter: "a", text: "Rechazas la propuesta y notificas formalmente el intento de soborno al área de compras.", scale: "legalidad" },
+                { letter: "b", text: "Le recuerdas que todas las empresas merecen competir en igualdad y respeto ético.", scale: "moral" },
+                { letter: "c", text: "Evitas responder y delegas el expediente a otro colega para no incomodarte.", scale: "indiferencia" },
+                { letter: "d", text: "Aceptas evaluar la oferta si el proveedor garantiza calidad y discreción total.", scale: "corrupcion" }
+            ]},
+            { id: 6, block: "valores", prompt: "Al finalizar tu jornada notas que un colega olvidó cerrar su sesión bancaria y dejó documentos confidenciales visibles:", options: [
+                { letter: "a", text: "Cierras la pantalla, resguardas los papeles y reportas el incidente según el protocolo de seguridad.", scale: "legalidad" },
+                { letter: "b", text: "Proteges sus archivos y le envías un mensaje amable avisándole para su tranquilidad.", scale: "moral" },
+                { letter: "c", text: "Apagas tu propio equipo y te vas, ya que cada persona es responsable de su escritorio.", scale: "indiferencia" },
+                { letter: "d", text: "Revisas por curiosidad los montos salariales o datos privados antes de apagar el monitor.", scale: "corrupcion" }
+            ]},
+            { id: 7, block: "valores", prompt: "Te piden firmar como testigo que una capacitación se dictó durante 8 horas, aunque en realidad terminó en 3 horas:", options: [
+                { letter: "a", text: "Te niegas a firmar datos inexactos y solicitas ajustar el acta al tiempo real ejecutado.", scale: "legalidad" },
+                { letter: "b", text: "Propones completar las 5 horas pendientes con sesiones reales para cumplir honestamente con el grupo.", scale: "moral" },
+                { letter: "c", text: "Firmas rápidamente sin leer el detalle para evitar discusiones con el coordinador.", scale: "indiferencia" },
+                { letter: "d", text: "Firmas el documento si te aseguran el pago completo de honorarios por toda la jornada.", scale: "corrupcion" }
+            ]},
+            { id: 8, block: "valores", prompt: "Observas que en el estacionamiento de la institución alguien raya intencionalmente el vehículo de un compañero:", options: [
+                { letter: "a", text: "Avises de inmediato a vigilancia y entregas los datos precisos para el acta correspondiente.", scale: "legalidad" },
+                { letter: "b", text: "Le avisas al dueño afectado y lo acompañas solidariamente a resolver el problema.", scale: "moral" },
+                { letter: "c", text: "Prefieres no involucrarte para evitar represalias o problemas personales.", scale: "indiferencia" },
+                { letter: "d", text: "Pides al autor del daño que pague una suma aparte para no mencionarlo.", scale: "corrupcion" }
+            ]},
+            { id: 9, block: "valores", prompt: "Un amigo cercano te pide usar tu clave de acceso interno para descargar bases de datos restringidas de clientes:", options: [
+                { letter: "a", text: "Le explicas que la normativa de protección de datos prohíbe compartir credenciales.", scale: "legalidad" },
+                { letter: "b", text: "Le niegas el acceso con tacto para no traicionar la confianza depositada en tu rol.", scale: "moral" },
+                { letter: "c", text: "Le dices que lo consulte directamente con soporte porque tú prefieres no enterarte.", scale: "indiferencia" },
+                { letter: "d", text: "Le compartes los registros si te promete incluirte como socio en su proyecto comercial.", scale: "corrupcion" }
+            ]},
+            { id: 10, block: "valores", prompt: "Un nuevo integrante del equipo tiene dificultades para comprender el software interno y retrasa entregas menores:", options: [
+                { letter: "a", text: "Solicitas al área de formación que le asignen el manual oficial y los pasos de cumplimiento.", scale: "legalidad" },
+                { letter: "b", text: "Dedicas unos minutos de tu tiempo a explicarle con paciencia hasta que logre dominarlo.", scale: "moral" },
+                { letter: "c", text: "Te limitas a tus propias metas dejando que cada quien resuelva su adaptación.", scale: "indiferencia" },
+                { letter: "d", text: "Aprovechas su retraso para atribuirle fallos ajenos y quedar mejor ante la jefatura.", scale: "corrupcion" }
+            ]},
+
+            // --- 10 SITUACIONES DE INTERESES ---
+            { id: 11, block: "intereses", prompt: "Si contaras con capital y respaldo suficiente para iniciar un proyecto propio, elegirías orientarlo hacia:", options: [
+                { letter: "a", text: "Un modelo de negocio altamente rentable que multiplique la inversión inicial.", scale: "economico" },
+                { letter: "b", text: "Una organización influyente con capacidad de decisión en políticas públicas o gremiales.", scale: "politico" },
+                { letter: "c", text: "Un programa comunitario gratuito que mejore la educación y salud de zonas vulnerables.", scale: "social" },
+                { letter: "d", text: "Una institución dedicada a preservar tradiciones, principios espirituales y valores familiares.", scale: "tradicion" }
+            ]},
+            { id: 12, block: "intereses", prompt: "Al elegir una nueva oportunidad laboral, el factor que inclina más tu decisión es:", options: [
+                { letter: "a", text: "Un paquete salarial competitivo con bonificaciones por productividad.", scale: "economico" },
+                { letter: "b", text: "La posibilidad de liderar equipos amplios y ascender a cargos directivos.", scale: "politico" },
+                { letter: "c", text: "El impacto humano positivo que el puesto genera en la vida de las personas.", scale: "social" },
+                { letter: "d", text: "Un ambiente respetuoso de las costumbres, el orden moral y la estabilidad tradicional.", scale: "tradicion" }
+            ]},
+            { id: 13, block: "intereses", prompt: "Durante tu tiempo libre prefieres participar en actividades donde puedas:", options: [
+                { letter: "a", text: "Aprender sobre inversiones, emprendimiento y finanzas personales.", scale: "economico" },
+                { letter: "b", text: "Debatir propuestas de liderazgo ciudadano o coordinar comités organizativos.", scale: "politico" },
+                { letter: "c", text: "Realizar voluntariado apoyando directamente a niños, adultos mayores o estudiantes.", scale: "social" },
+                { letter: "d", text: "Asistir a encuentros espirituales, culturales o ceremonias tradicionales de tu comunidad.", scale: "tradicion" }
+            ]},
+            { id: 14, block: "intereses", prompt: "Un amigo busca consejo sobre qué camino profesional seguir tras egresar de la universidad. Le sugieres priorizar:", options: [
+                { letter: "a", text: "Sectores con alta remuneración económica y rápido retorno financiero.", scale: "economico" },
+                { letter: "b", text: "Espacios donde pueda ejercer autoridad, negociar acuerdos y proyectar liderazgo.", scale: "politico" },
+                { letter: "c", text: "Carreras de servicio orientadas a acompañar y transformar realidades sociales.", scale: "social" },
+                { letter: "d", text: "Instituciones sólidas que honren principios éticos, disciplina y valores tradicionales.", scale: "tradicion" }
+            ]},
+            { id: 15, block: "intereses", prompt: "Si tuvieras que organizar un evento institucional anual, enfocarías el programa principal en:", options: [
+                { letter: "a", text: "Generar alianzas comerciales y patrocinios que aseguren superávit financiero.", scale: "economico" },
+                { letter: "b", text: "Posicionar el prestigio de la dirección frente a autoridades y líderes de opinión.", scale: "politico" },
+                { letter: "c", text: "Recaudar ayuda solidaria y crear espacios de integración humana para los participantes.", scale: "social" },
+                { letter: "d", text: "Respetar solemnemente el protocolo histórico y los valores fundacionales de la entidad.", scale: "tradicion" }
+            ]},
+            { id: 16, block: "intereses", prompt: "Cuando lees noticias o artículos de actualidad, te detienes con mayor frecuencia en temas relacionados con:", options: [
+                { letter: "a", text: "Mercados, innovación comercial y estrategias para generar riqueza.", scale: "economico" },
+                { letter: "b", text: "Liderazgo institucional, reformas de gestión y dinámicas de poder.", scale: "politico" },
+                { letter: "c", text: "Historias de superación comunitaria, educación inclusiva y bienestar colectivo.", scale: "social" },
+                { letter: "d", text: "Reflexiones sobre el sentido trascendente, filosofía moral y preservación de valores.", scale: "tradicion" }
+            ]},
+            { id: 17, block: "intereses", prompt: "En un grupo de trabajo multidisciplinario, el rol en el que te sientes más motivado es:", options: [
+                { letter: "a", text: "Optimizar costos, presupuestos y rentabilidad de cada acción del proyecto.", scale: "economico" },
+                { letter: "b", text: "Coordinar la estrategia general, asignar responsabilidades y representar al grupo.", scale: "politico" },
+                { letter: "c", text: "Cuidar el clima humano, escuchar inquietudes y apoyar a quien lo necesite.", scale: "social" },
+                { letter: "d", text: "Velar porque se mantenga el orden formal, la disciplina y el respeto a los principios.", scale: "tradicion" }
+            ]},
+            { id: 18, block: "intereses", prompt: "Si recibieras un reconocimiento público por tu trayectoria profesional, te enorgullecería que destacaran:", options: [
+                { letter: "a", text: "Tu capacidad para construir solvencia económica y resultados financieros sobresalientes.", scale: "economico" },
+                { letter: "b", text: "Tu habilidad para dirigir organizaciones complejas y lograr metas estratégicas.", scale: "politico" },
+                { letter: "c", text: "Tu entrega genuina y el impacto positivo en la vida de cientos de personas.", scale: "social" },
+                { letter: "d", text: "Tu coherencia inquebrantable con tus convicciones morales y espirituales.", scale: "tradicion" }
+            ]},
+            { id: 19, block: "intereses", prompt: "Ante un excedente de tiempo en tu jornada laboral, prefieres invertirlo en:", options: [
+                { letter: "a", text: "Diseñar propuestas que reduzcan gastos o generen nuevos ingresos para el área.", scale: "economico" },
+                { letter: "b", text: "Preparar presentaciones ejecutivas para ganar respaldo a nuevas iniciativas.", scale: "politico" },
+                { letter: "c", text: "Orientar y dar seguimiento cercano a compañeros o beneficiarios del servicio.", scale: "social" },
+                { letter: "d", text: "Revisar los lineamientos éticos y ordenar la documentación conforme a la tradición del área.", scale: "tradicion" }
+            ]},
+            { id: 20, block: "intereses", prompt: "Para sentir verdadera satisfacción profesional al final de un año de trabajo, necesitas comprobar que:", options: [
+                { letter: "a", text: "Tus ingresos, ahorros y patrimonio crecieron de forma tangible.", scale: "economico" },
+                { letter: "b", text: "Ampliaste tu ámbito de influencia, autonomía y capacidad de decisión.", scale: "politico" },
+                { letter: "c", text: "Contribuiste de manera directa al bienestar, aprendizaje o alivio de otras personas.", scale: "social" },
+                { letter: "d", text: "Actuaste en paz con tu conciencia, respetando el orden y tus principios rectores.", scale: "tradicion" }
+            ]}
+        ];
+
+        const scalesMeta = {
+            moral: {
+                group: "valores", name: "Moral / Ética Personal", inverted: false,
+                high: "Fuerte adhesión a principios éticos de honestidad, cuidado del otro y rectitud personal incluso cuando nadie observa.",
+                mid: "Criterio ético práctico y normativo; busca actuar correctamente manteniendo equilibrio con la realidad cotidiana.",
+                low: "Tendencia a priorizar criterios pragmáticos o de conveniencia por encima de consideraciones morales tradicionales."
+            },
+            legalidad: {
+                group: "valores", name: "Legalidad / Apego Normativo", inverted: false,
+                high: "Alto respeto por reglamentos, procedimientos institucionales, transparencia y canales formales de cumplimiento.",
+                mid: "Respeto funcional de las normas establecidas, con apertura a dialogar soluciones en casos ambiguos.",
+                low: "Preferencia por resolver situaciones de manera informal sin apegarse estrictamente a reglamentos establecidos."
+            },
+            indiferencia: {
+                group: "valores", name: "Indiferencia / Desapego", inverted: true,
+                high: "Alerta: tendencia a evitar el involucramiento ante irregularidades o necesidades del entorno por comodidad o evasión.",
+                mid: "Nivel selectivo de implicación: elige en qué problemas intervenir para no desgastarse innecesariamente.",
+                low: "Excelente compromiso cívico y organizacional: no permanece pasivo ante fallos éticos o problemas del equipo."
+            },
+            corrupcion: {
+                group: "valores", name: "Ventaja Indebida / Corrupción", inverted: true,
+                high: "Alerta crítica: alta propensión a justificar atajos, beneficios personales indebidos o flexibilización ética.",
+                mid: "Tolerancia intermedia ante zonas grises; conviene reforzar marcos de cumplimiento claro y supervisión.",
+                low: "Integridad sobresaliente: rechaza de forma consistente el cohecho, la ventaja ilícita y la manipulación."
+            },
+            economico: {
+                group: "intereses", name: "Interés Económico", inverted: false,
+                high: "Fuerte orientación hacia el rendimiento financiero, la eficiencia de costos y la recompensa material tangible.",
+                mid: "Valoración equilibrada de la estabilidad económica junto con otros satisfactores profesionales.",
+                low: "El dinero no es el motor principal de sus decisiones laborales; prioriza otros valores o propósitos."
+            },
+            politico: {
+                group: "intereses", name: "Interés Político / Liderazgo", inverted: false,
+                high: "Clara motivación por dirigir, influir en decisiones estratégicas, ganar autonomía y asumir puestos de autoridad.",
+                mid: "Disposición moderada para coordinar grupos sin buscar poder ni protagonismo jerárquico constante.",
+                low: "Prefiere roles técnicos, colaborativos o de acompañamiento antes que competir por cargos de mando."
+            },
+            social: {
+                group: "intereses", name: "Interés Social / Servicio", inverted: false,
+                high: "Vocación genuina de servicio, empatía y satisfacción profunda al enseñar, acompañar o ayudar a otras personas.",
+                mid: "Trato humano cordial equilibrado con metas operativas o individuales.",
+                low: "Orientación marcada hacia tareas técnicas, analíticas o financieras más que al servicio directo."
+            },
+            tradicion: {
+                group: "intereses", name: "Orden / Tradición y Principios", inverted: false,
+                high: "Valoración marcada de la estructura formal, el respeto a costumbres institucionales y convicciones trascendentes.",
+                mid: "Respeto saludable por la estructura y las normas manteniendo apertura al cambio y la diversidad.",
+                low: "Estilo laico, pragmático y flexible frente a costumbres tradicionales o estructuras muy rígidas."
+            }
+        };
+
+        let currentIndex = 0;
+        const answers = {}; // { [sitId]: { a: rank, b: rank, c: rank, d: rank } }
+
+        function getSitAnswer(id) {
+            return answers[id] || { a: null, b: null, c: null, d: null };
+        }
+
+        function isComplete(id) {
+            const ans = getSitAnswer(id);
+            const vals = Object.values(ans);
+            return vals.every(v => v !== null) && new Set(vals).size === 4;
+        }
+
+        function countCompleted() {
+            return situations.filter(s => isComplete(s.id)).length;
+        }
+
+        function setRank(sitId, letter, rankVal) {
+            if (!answers[sitId]) answers[sitId] = { a: null, b: null, c: null, d: null };
+            const current = answers[sitId];
+            const prevOwner = Object.keys(current).find(k => current[k] === rankVal);
+            const oldValOfThis = current[letter];
+
+            if (current[letter] === rankVal) {
+                current[letter] = null;
+            } else {
+                if (prevOwner && prevOwner !== letter) {
+                    current[prevOwner] = oldValOfThis;
+                }
+                current[letter] = rankVal;
+            }
+            renderSituation();
+        }
+
+        function jumpTo(idx) {
+            currentIndex = idx;
+            renderSituation();
+        }
+
+        function renderPills() {
+            document.getElementById("step-pills").innerHTML = situations.map((s, idx) => {
+                const cls = idx === currentIndex ? "active" : (isComplete(s.id) ? "done" : "");
+                return `<button type="button" class="step-pill ${cls}" onclick="jumpTo(${idx})">${s.id}</button>`;
+            }).join("");
+        }
+
+        function renderSituation() {
+            const sit = situations[currentIndex];
+            const ans = getSitAnswer(sit.id);
+            const completed = countCompleted();
+
+            document.getElementById("progress-label").textContent = `Situación ${currentIndex + 1} de ${situations.length}`;
+            document.getElementById("completed-label").textContent = `Completadas: ${completed} / ${situations.length}`;
+            document.getElementById("progress-fill").style.width = `${Math.round((completed / situations.length) * 100)}%`;
+
+            renderPills();
+
+            const blockTag = sit.block === "valores" ? "Valores Éticos" : "Intereses Motivacionales";
+            const rowsHtml = sit.options.map(opt => {
+                const selectedRank = ans[opt.letter];
+                const btns = [4, 3, 2, 1].map(r => `
+                    <button type="button" class="rank-btn ${selectedRank === r ? "selected" : ""}" onclick="setRank(${sit.id}, '${opt.letter}', ${r})" aria-label="Asignar prioridad ${r} a opción ${opt.letter}">${r}</button>
+                `).join("");
+                return `
+                    <div class="zavic-row">
+                        <div class="zavic-opt-text"><span class="zavic-opt-letter">${opt.letter})</span>${opt.text}</div>
+                        <div class="rank-buttons">${btns}</div>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("question-container").innerHTML = `
+                <div class="question-card">
+                    <div class="question-number">Situación ${sit.id} de ${situations.length} · ${blockTag}</div>
+                    <div class="question-text">${sit.prompt}</div>
+                    <div class="rank-legend">
+                        <span><strong>4</strong> = Más importante / correcta</span>
+                        <span><strong>3</strong> = Segunda</span>
+                        <span><strong>2</strong> = Tercera</span>
+                        <span><strong>1</strong> = Menos relevante</span>
+                    </div>
+                    ${rowsHtml}
+                </div>
+            `;
+
+            document.getElementById("btn-prev").disabled = currentIndex === 0;
+            document.getElementById("btn-next").style.display = currentIndex < situations.length - 1 ? "inline-block" : "none";
+            document.getElementById("btn-finish").style.display = (currentIndex === situations.length - 1 || completed === situations.length) ? "inline-block" : "none";
+        }
+
+        function prevSituation() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderSituation();
+            }
+        }
+
+        function nextSituation() {
+            if (currentIndex < situations.length - 1) {
+                currentIndex++;
+                renderSituation();
+            }
+        }
+
+        function autoFillMock() {
+            situations.forEach(s => {
+                const ranks = [4, 3, 2, 1].sort(() => Math.random() - 0.5);
+                answers[s.id] = { a: ranks[0], b: ranks[1], c: ranks[2], d: ranks[3] };
+            });
+            currentIndex = situations.length - 1;
+            renderSituation();
+        }
+
+        function computeZavicResults() {
+            const scores = {
+                moral: 0, legalidad: 0, indiferencia: 0, corrupcion: 0,
+                economico: 0, politico: 0, social: 0, tradicion: 0
+            };
+
+            situations.forEach(s => {
+                const ans = getSitAnswer(s.id);
+                s.options.forEach(opt => {
+                    scores[opt.scale] += Number(ans[opt.letter] || 0);
+                });
+            });
+
+            return scores;
+        }
+
+        function finishTest() {
+            const firstIncomplete = situations.findIndex(s => !isComplete(s.id));
+            if (firstIncomplete !== -1) {
+                alert(`Falta asignar los valores 4, 3, 2 y 1 sin repetir en la Situación ${situations[firstIncomplete].id}.`);
+                currentIndex = firstIncomplete;
+                renderSituation();
+                return;
+            }
+
+            renderResults(computeZavicResults());
+        }
+
+        function renderResults(scores) {
+            document.getElementById("quiz-view").style.display = "none";
+            document.getElementById("results-view").style.display = "block";
+
+            const valKeys = ["moral", "legalidad", "indiferencia", "corrupcion"];
+            const intKeys = ["economico", "politico", "social", "tradicion"];
+
+            const topInterest = [...intKeys].sort((a, b) => scores[b] - scores[a])[0];
+            const integrityHealthy = (scores.moral + scores.legalidad) >= 56 && (scores.corrupcion + scores.indiferencia) <= 44;
+
+            document.getElementById("summary-banner").innerHTML = `
+                <h3>Síntesis de Integridad y Motivación</h3>
+                <p>
+                    <strong>Índice Ético-Normativo:</strong> ${integrityHealthy
+                        ? "Perfil confiable, con sólida orientación hacia el cumplimiento normativo y la ética profesional."
+                        : "Perfil mixto en valores organizacionales; conviene explorar criterios de toma de decisiones bajo presión."}
+                    <br>
+                    <strong>Motor Motivacional Dominante:</strong> ${scalesMeta[topInterest].name} (${scores[topInterest]} / 40 pts).
+                </p>
+            `;
+
+            const renderRows = (keys) => keys.map(k => {
+                const s = scores[k];
+                const pct = Math.round(((s - 10) / 30) * 100);
+                const barColor = scalesMeta[k].inverted
+                    ? (pct >= 60 ? "#ef4444" : (pct >= 35 ? "#f59e0b" : "#10b981"))
+                    : "var(--accent)";
+                return `
+                    <div class="chart-row">
+                        <div class="chart-label">${scalesMeta[k].name}</div>
+                        <div class="bar-container">
+                            <div class="bar" style="width: ${pct}%; background: ${barColor};"></div>
+                        </div>
+                        <div style="font-size: 0.85rem; text-align: right; color: var(--primary);"><strong>${s}/40 (${pct}%)</strong></div>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("chart-values").innerHTML = renderRows(valKeys);
+            document.getElementById("chart-interests").innerHTML = renderRows(intKeys);
+
+            const buildCards = (keys) => keys.map(k => {
+                const s = scores[k];
+                const pct = Math.round(((s - 10) / 30) * 100);
+                const level = pct >= 67 ? "Alto" : (pct >= 34 ? "Medio" : "Bajo");
+                let badgeColor = level === "Alto" ? "#10b981" : (level === "Medio" ? "#f59e0b" : "#64748b");
+                if (scalesMeta[k].inverted) {
+                    badgeColor = level === "Alto" ? "#ef4444" : (level === "Medio" ? "#f59e0b" : "#10b981");
+                }
+                const text = level === "Alto" ? scalesMeta[k].high : (level === "Medio" ? scalesMeta[k].mid : scalesMeta[k].low);
+                return `
+                    <div class="interp-card">
+                        <h4>
+                            ${scalesMeta[k].name} (${s} pts)
+                            <span class="badge" style="background-color: ${badgeColor}; color: #ffffff;">Nivel: ${level} (${pct}%)</span>
+                        </h4>
+                        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-top: 8px;">${text}</p>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("interpretations-container").innerHTML = `
+                <div class="interpretation-group">
+                    <h3>Interpretación de Valores Éticos</h3>
+                    ${buildCards(valKeys)}
+                </div>
+                <div class="interpretation-group">
+                    <h3>Interpretación de Intereses Laborales</h3>
+                    ${buildCards(intKeys)}
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function downloadPNG() {
+            const btn = document.querySelector(".pdf-btn");
+            if (btn) btn.style.display = "none";
+            const element = document.getElementById("results-view");
+            html2canvas(element, {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: window.getComputedStyle(document.body).backgroundColor || "#ffffff"
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "Resultados_Valores_Intereses.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                if (btn) btn.style.display = "inline-flex";
+            }).catch(() => {
+                alert("Hubo un problema al generar la captura.");
+                if (btn) btn.style.display = "inline-flex";
+            });
+        }
+
+        renderSituation();
+    </script>
+</body>
+</html>
