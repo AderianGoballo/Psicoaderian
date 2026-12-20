@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https:'+location.href.substring(5));</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Detalle del artículo de blog - Salud y Bienestar">
+    <meta name="description" content="Artículo de blog - Salud Mental y Bienestar | Psicoaderian Jesús Godoy">
     <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.instagram.com https://www.tiktok.com https://calendar.google.com; object-src 'none';">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-    <meta name="theme-color" content="#8B4513">
+    <meta name="theme-color" content="#003399">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
     <title id="pageTitle">Cargando artículo... | Psicoaderian Jesús Godoy</title>
 
@@ -19,12 +19,134 @@
     <link rel="preconnect" href="https://calendar.google.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
 
-    
-        <meta name="google-site-verification" content="mPQ5FOtFo_Id9mn5vo_gszM7l2HF2-7CEvO9QoZvQU8" />
+    <meta name="google-site-verification" content="mPQ5FOtFo_Id9mn5vo_gszM7l2HF2-7CEvO9QoZvQU8" />
 
     <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <style>
+        .blog-post-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+            margin-top: 1rem;
+            font-size: 0.92rem;
+            color: var(--color-texto-claro);
+        }
+
+        .blog-post-meta__item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .blog-post-meta__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.28rem 0.8rem;
+            border-radius: var(--radius-full);
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        [data-theme="dark"] .blog-post-meta__badge {
+            background: rgba(0, 85, 255, 0.2);
+            color: #9ec0ff;
+        }
+
+        .blog-detail__image {
+            max-height: 480px;
+            object-fit: cover;
+            border: 1px solid var(--color-borde);
+        }
+
+        .blog-detail__text blockquote {
+            margin: 1.5rem 0;
+            padding: 1rem 1.4rem;
+            border-left: 4px solid var(--color-primary);
+            background: var(--color-bg-soft);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            font-style: italic;
+            color: var(--color-texto);
+        }
+
+        .blog-detail__text a {
+            color: var(--color-primary);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .blog-detail__text hr {
+            border: none;
+            border-top: 1px solid var(--color-borde);
+            margin: 2rem 0;
+        }
+
+        .blog-detail__text strong {
+            color: var(--color-texto);
+            font-weight: 700;
+        }
+
+        .blog-detail__text ol {
+            list-style: decimal;
+            padding-left: 1.6rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .blog-detail__text ul {
+            list-style: disc;
+            padding-left: 1.6rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .blog-detail__navigation {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-top: 1px solid var(--color-borde);
+        }
+
+        .blog-share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--color-borde);
+            background: var(--color-bg-soft);
+            color: var(--color-texto);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .blog-share-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .related-blogs {
+            background: var(--color-bg-soft);
+            padding: 3rem 0;
+        }
+
+        .related-blogs__title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--color-texto);
+        }
+    </style>
 </head>
-    <body>
+<body>
 
     <!-- HEADER -->
     <header class="header" id="header" role="banner">
@@ -39,6 +161,7 @@
                     <li><a href="servicios.html" class="header__nav-link">Servicios</a></li>
                     <li><a href="index.html#agendar-cita" class="header__nav-link">Agendar Cita</a></li>
                     <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
+                    <li><a href="tests.html" class="header__nav-link">Tests</a></li>
                 </ul>
             </nav>
 
@@ -62,13 +185,16 @@
     </header>
 
     <main id="blogPostContent">
-        <!-- Contenido cargado dinámicamente -->
         <section class="section page-header">
             <div class="container">
                 <div class="section__header">
-                    <span class="section__pretitle" id="blogCategory">...</span>
+                    <span class="section__pretitle" id="blogCategory">Blog</span>
                     <h1 class="section__title" id="blogTitle">Cargando artículo...</h1>
-                    <p class="section__subtitle" id="blogDate">...</p>
+                    <div class="blog-post-meta" id="blogMeta">
+                        <span class="blog-post-meta__item" id="blogAuthor"></span>
+                        <span class="blog-post-meta__item" id="blogDate">...</span>
+                        <span class="blog-post-meta__badge" id="blogReadingTime" style="display: none;"></span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -77,7 +203,7 @@
             <div class="container">
                 <div class="blog-detail__content">
                     <img src="" alt="" id="blogImage" class="blog-detail__image" style="display: none;">
-                    
+
                     <div class="blog-detail__text" id="blogBody">
                         <!-- El contenido del blog se inyectará aquí -->
                     </div>
@@ -85,7 +211,18 @@
 
                 <div class="blog-detail__navigation">
                     <a href="blogs.html" class="btn btn--primary">← Volver al Blog</a>
+                    <button type="button" class="blog-share-btn" id="blogShareBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                        <span>Compartir enlace</span>
+                    </button>
                 </div>
+            </div>
+        </section>
+
+        <section class="related-blogs" id="relatedBlogsSection" style="display: none;">
+            <div class="container">
+                <h2 class="related-blogs__title">Otros artículos que te pueden interesar</h2>
+                <div class="blogs__grid" id="relatedBlogsGrid"></div>
             </div>
         </section>
     </main>
@@ -109,6 +246,7 @@
                     <li><a href="servicios.html">Servicios</a></li>
                     <li><a href="index.html#agendar-cita">Agendar Cita</a></li>
                     <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="tests.html">Test Psicológicos</a></li>
                 </ul>
             </div>
 

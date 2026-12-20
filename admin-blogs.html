@@ -4,548 +4,278 @@
     <meta charset="UTF-8">
     <script>if(location.protocol==='http:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')location.replace('https:'+location.href.substring(5));</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Panel de Administración - Gestión de Blogs">
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.instagram.com https://www.tiktok.com https://cdn.quilljs.com https://calendar.google.com; object-src 'none';">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Acceso restringido">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; object-src 'none';">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
     <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
     <link rel="icon" type="image/svg+xml" href="logo.svg">
-    <title>Dashboard Admin | Psicoaderian Jesús Godoy</title>
+    <title>Acceso Restringido | Psicoaderian Jesús Godoy</title>
 
-    <!-- Precarga de fuentes -->
-    <link rel="preconnect" href="https://psicoaderian.surge.sh">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://calendar.google.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap">
-    
-    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
-
-    
-    
-
-    <style>
-        :root {
-            --admin-primary: #8B4513;
-            --admin-secondary: #DAA520;
-            --admin-bg: #f8f9fa;
-            --admin-card-bg: #ffffff;
-            --admin-text: #2D1C10;
-        }
-
-        [data-theme="dark"] {
-            --admin-bg: #1a1a1a;
-            --admin-card-bg: #2d2d2d;
-            --admin-text: #f5f5f5;
-        }
-
-        .admin-main {
-            padding: calc(var(--header-height) + 2rem) 0 4rem;
-            background-color: var(--admin-bg);
-            min-height: 100vh;
-            color: var(--admin-text);
-        }
-
-        .admin-dashboard {
-            display: grid;
-            gap: 2rem;
-        }
-
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-
-        .admin-card {
-            background: var(--admin-card-bg);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            box-shadow: var(--sombra-md);
-            border: 1px solid var(--color-borde);
-        }
-
-        /* List View */
-        .blog-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .blog-list-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem;
-            background: var(--color-bg);
-            border: 1px solid var(--color-borde);
-            border-radius: var(--radius-md);
-            transition: transform 0.2s;
-        }
-
-        .blog-list-item:hover {
-            transform: translateX(5px);
-            border-color: var(--admin-secondary);
-        }
-
-        .blog-info h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .blog-info span {
-            font-size: 0.85rem;
-            opacity: 0.7;
-        }
-
-        .blog-actions {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        /* Editor View */
-        .editor-container {
-            display: none; /* Hidden by default */
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .editor-container.active {
-            display: flex;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .form-label {
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .form-control {
-            padding: 0.75rem;
-            border: 1px solid var(--color-borde);
-            border-radius: var(--radius-md);
-            background: var(--color-bg);
-            color: var(--admin-text);
-            font-family: inherit;
-        }
-
-        #editor {
-            height: 400px;
-            background: var(--color-bg);
-            color: var(--admin-text);
-            border-radius: 0 0 var(--radius-md) var(--radius-md);
-        }
-
-        .ql-toolbar {
-            background: #eee;
-            border-radius: var(--radius-md) var(--radius-md) 0 0;
-        }
-
-        .editor-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        /* JSON Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.7);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--admin-card-bg);
-            width: 100%;
-            max-width: 800px;
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .json-box {
-            background: #1e1e1e;
-            color: #d4d4d4;
-            padding: 1rem;
-            border-radius: var(--radius-md);
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.85rem;
-            height: 300px;
-            overflow: auto;
-            white-space: pre-wrap;
-        }
-
-        .btn--danger { background-color: #dc3545; color: white; }
-        .btn--success { background-color: #28a745; color: white; }
-    </style>
-    <meta name="google-site-verification" content="mPQ5FOtFo_Id9mn5vo_gszM7l2HF2-7CEvO9QoZvQU8" />
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css?v=1780427202206">
+    <style>
+        .gate-main {
+            min-height: 100vh;
+            padding: calc(var(--header-height) + 2.5rem) 1rem 4rem;
+            background: var(--color-bg-soft);
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        .gate-card {
+            width: 100%;
+            max-width: 440px;
+            margin-top: 3rem;
+            background: var(--color-bg);
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+        [data-theme="dark"] .gate-card {
+            background: var(--color-bg-soft);
+        }
+        .gate-card h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+            color: var(--color-texto);
+        }
+        .gate-card p {
+            font-size: 0.9rem;
+            color: var(--color-texto-claro);
+            margin-bottom: 1.25rem;
+        }
+        .gate-input {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1.5px solid var(--color-borde);
+            border-radius: var(--radius-md);
+            background: var(--color-bg-soft);
+            color: var(--color-texto);
+            font-family: inherit;
+            font-size: 0.95rem;
+            margin-bottom: 0.85rem;
+        }
+        .gate-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-bg);
+        }
+        .gate-error {
+            display: none;
+            color: #dc2626;
+            background: rgba(220, 38, 38, 0.08);
+            padding: 0.65rem 0.85rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.85rem;
+        }
+        .gate-actions {
+            display: flex;
+            gap: 0.65rem;
+            justify-content: flex-end;
+        }
+        .vault-panel {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .vault-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: var(--color-bg);
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.5rem;
+        }
+        .vault-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .vault-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: var(--color-bg);
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+        }
+        .vault-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+            color: var(--color-texto);
+        }
+        .vault-item small {
+            color: var(--color-texto-claro);
+        }
+        .vault-item__actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+    </style>
 </head>
 <body>
-
-    <header class="header" id="header">
+    <header class="header" id="header" role="banner">
         <div class="header__container container">
-            <a href="index.html" class="header__logo">
-                <img width="40" height="40" src="isotipo.svg" alt="Logo" class="header__logo-img">
+            <a href="index.html" class="header__logo" aria-label="Ir al inicio">
+                <img width="40" height="40" src="isotipo.svg" alt="Isotipo" class="header__logo-img">
             </a>
-            <nav class="header__nav">
+            <nav class="header__nav" id="mainNav" role="navigation" aria-label="Navegación">
                 <ul class="header__nav-list">
-                    <li><a href="blogs.html" class="header__nav-link">Ver Blogs</a></li>
+                    <li><a href="index.html" class="header__nav-link">Inicio</a></li>
+                    <li><a href="blogs.html" class="header__nav-link">Blog</a></li>
                 </ul>
             </nav>
             <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Cambiar a modo oscuro">
-                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="5"/>
                     <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
                 </svg>
-                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none; width: 20px; height: 20px;">
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                 </svg>
             </button>
         </div>
     </header>
 
-    <main class="admin-main">
-        <div class="container">
-            <div class="admin-dashboard">
-                
-                <!-- DASHBOARD HOME -->
-                <div id="dashboardHome">
-                    <div class="admin-header">
-                        <h1>Panel de Blogs</h1>
-                        <button class="btn btn--secondary" onclick="showEditor()">+ Nuevo Artículo</button>
-                    </div>
-
-                    <div class="admin-card">
-                        <div class="blog-list" id="blogListContainer">
-                            <p>Cargando artículos...</p>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 2rem; text-align: center;">
-                        <button class="btn btn--success" onclick="exportJSON()">Generar blogs.json Final</button>
-                        <p style="font-size: 0.8rem; margin-top: 0.5rem; opacity: 0.7;">
-                            Copia el JSON generado y actualiza el archivo blogs.json en tu proyecto.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- EDITOR FORM -->
-                <div id="editorView" class="editor-container admin-card">
-                    <h2 id="editorTitle">Nuevo Artículo</h2>
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label">Título</label>
-                            <input type="text" id="postTitle" class="form-control" placeholder="Título del artículo">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Categoría</label>
-                            <select id="postCategory" class="form-control">
-                                <option value="Mindfulness">Mindfulness</option>
-                                <option value="Relaciones">Relaciones</option>
-                                <option value="Bienestar">Bienestar</option>
-                                <option value="General">General</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Fecha</label>
-                            <input type="date" id="postDate" class="form-control">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Imagen (Nombre de archivo)</label>
-                            <input type="text" id="postImage" class="form-control" placeholder="ej: blog-img.webp">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Resumen (Excerpt)</label>
-                        <textarea id="postExcerpt" class="form-control" style="height: 80px;" placeholder="Breve descripción para la tarjeta..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Contenido Rico (Texto, Fuentes, Links, Multimedia)</label>
-                        <div id="editor"></div>
-                    </div>
-                    <div class="editor-actions">
-                        <button class="btn" onclick="hideEditor()">Cancelar</button>
-                        <button class="btn btn--primary" onclick="savePost()">Guardar Cambios</button>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <main class="gate-main" id="vaultRoot">
+        <!-- Gate or authenticated panel rendered dynamically by JS -->
     </main>
 
-    <!-- MODAL PARA JSON -->
-    <div id="jsonModal" class="modal">
-        <div class="modal-content">
-            <h2>blogs.json Generado</h2>
-            <p>Copia todo este contenido y pégalo en tu archivo <strong>blogs.json</strong>.</p>
-            <div id="jsonDisplay" class="json-box"></div>
-            <div class="editor-actions">
-                <button class="btn btn--primary" onclick="copyJSON()">Copiar al Portapapeles</button>
-                <button class="btn" onclick="closeModal()">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="script.js" defer></script>
     <script>
-        let blogs = [];
-        let currentEditId = null;
-        let quill;
+        document.addEventListener('psico:blogs-ready', () => {
+            const sys = window.PsicoBlogSystem;
+            const root = document.getElementById('vaultRoot');
+            if (!sys || !root) return;
 
-        // Initialize Quill Editor
-        function initQuill() {
-            const toolbarOptions = [
-                [{ 'font': [] }],
-                [{ 'header': [1, 2, 3, false] }],
-                ['bold', 'italic', 'underline', 'strike'],
-                [{ 'color': [] }, { 'background': [] }],
-                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-                [{ 'align': [] }],
-                ['link', 'image', 'video'],
-                ['clean']
-            ];
+            const renderGate = () => {
+                document.title = 'Acceso Restringido | Psicoaderian Jesús Godoy';
+                root.innerHTML = `
+                    <section class="gate-card" aria-labelledby="gateHeading">
+                        <h1 id="gateHeading">Acceso Restringido</h1>
+                        <p>Esta sección requiere verificación de editor.</p>
+                        <form id="gateForm" autocomplete="off">
+                            <input type="password" id="gatePass" class="gate-input" placeholder="Clave de editor" required autofocus>
+                            <div id="gateErr" class="gate-error"></div>
+                            <div class="gate-actions">
+                                <a href="blogs.html" class="btn">Volver</a>
+                                <button type="submit" class="btn btn--primary">Verificar</button>
+                            </div>
+                        </form>
+                    </section>
+                `;
 
-            quill = new Quill('#editor', {
-                modules: { toolbar: toolbarOptions },
-                theme: 'snow'
-            });
-        }
+                const form = document.getElementById('gateForm');
+                const pass = document.getElementById('gatePass');
+                const err = document.getElementById('gateErr');
 
-        // Fetch Blogs
-        async function fetchBlogs() {
-            try {
-                const response = await fetch('blogs.json');
-                blogs = await response.json();
-                renderList();
-            } catch (err) {
-                console.error("Error cargando blogs:", err);
-                // Si falla, inicializar con array vacío
-                blogs = JSON.parse(localStorage.getItem('admin_blogs_backup')) || [];
-                renderList();
-            }
-        }
-
-        function renderList() {
-            // Batch Read
-            const container = document.getElementById('blogListContainer');
-            if (!container) return;
-
-            // Prepare Content
-            let contentHtml = '';
-            if (blogs.length === 0) {
-                contentHtml = '<p>No hay artículos. ¡Crea uno nuevo!</p>';
-            } else {
-                contentHtml = blogs.map(blog => `
-                    <div class="blog-list-item">
-                        <div class="blog-info">
-                            <h3>${blog.title}</h3>
-                            <span>${blog.category} | ${blog.date}</span>
-                        </div>
-                        <div class="blog-actions">
-                            <button class="btn btn--secondary btn--sm" onclick="showEditor(${blog.id})">Editar</button>
-                            <button class="btn btn--danger btn--sm" onclick="deletePost(${blog.id})">Eliminar</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
-            
-            // Batch Write
-            window.requestAnimationFrame(() => {
-                container.innerHTML = contentHtml;
-            });
-            
-            // Side effect
-            localStorage.setItem('admin_blogs_backup', JSON.stringify(blogs));
-        }
-
-        function showEditor(id = null) {
-            currentEditId = id;
-            
-            let titleText = 'Nuevo Artículo';
-            let postTitle = '';
-            let postCategory = 'General';
-            let postDate = new Date().toISOString().split('T')[0];
-            let postImage = '';
-            let postExcerpt = '';
-            let postContent = '';
-
-            if (id !== null) {
-                const blog = blogs.find(b => b.id == id);
-                if (blog) {
-                    titleText = 'Editar Artículo';
-                    postTitle = blog.title || '';
-                    postCategory = blog.category || 'General';
-                    postDate = blog.date || '';
-                    postImage = blog.image || '';
-                    postExcerpt = blog.excerpt || '';
-                    postContent = blog.content || '';
-                }
-            }
-
-            // Batch Read DOM elements needed for write
-            const home = document.getElementById('dashboardHome');
-            const editorView = document.getElementById('editorView');
-            const editorTitle = document.getElementById('editorTitle');
-            const titleInput = document.getElementById('postTitle');
-            const catInput = document.getElementById('postCategory');
-            const dateInput = document.getElementById('postDate');
-            const imgInput = document.getElementById('postImage');
-            const excerptInput = document.getElementById('postExcerpt');
-
-            // Batch Write
-            window.requestAnimationFrame(() => {
-                if(home) home.style.display = 'none';
-                if(editorView) editorView.classList.add('active');
-                if(editorTitle) editorTitle.textContent = titleText;
-                if(titleInput) titleInput.value = postTitle;
-                if(catInput) catInput.value = postCategory;
-                if(dateInput) dateInput.value = postDate;
-                if(imgInput) imgInput.value = postImage;
-                if(excerptInput) excerptInput.value = postExcerpt;
-                if(quill) quill.root.innerHTML = postContent;
-            });
-        }
-
-        function hideEditor() {
-            const home = document.getElementById('dashboardHome');
-            const editorView = document.getElementById('editorView');
-            window.requestAnimationFrame(() => {
-                if(home) home.style.display = 'block';
-                if(editorView) editorView.classList.remove('active');
-            });
-        }
-
-        function savePost() {
-            // Batch Reads at the start
-            const tVal = document.getElementById('postTitle').value;
-            const cVal = document.getElementById('postCategory').value;
-            const dVal = document.getElementById('postDate').value;
-            const iVal = document.getElementById('postImage').value;
-            const eVal = document.getElementById('postExcerpt').value;
-            const contentVal = quill ? quill.root.innerHTML : '';
-
-            const id = currentEditId !== null ? currentEditId : (blogs.length > 0 ? Math.max(...blogs.map(b => b.id)) + 1 : 1);
-            
-            const postData = {
-                id: id,
-                title: tVal,
-                category: cVal,
-                date: dVal,
-                image: iVal,
-                excerpt: eVal,
-                content: contentVal
-            };
-
-            if (currentEditId !== null) {
-                const index = blogs.findIndex(b => b.id == currentEditId);
-                if (index !== -1) {
-                    blogs[index] = postData;
-                }
-            } else {
-                blogs.unshift(postData);
-            }
-
-            renderList();
-            hideEditor();
-        }
-
-        function deletePost(id) {
-            if (confirm('¿Estás seguro de que quieres eliminar este artículo?')) {
-                blogs = blogs.filter(b => b.id !== id);
-                renderList();
-            }
-        }
-
-        function exportJSON() {
-            const json = JSON.stringify(blogs, null, 2);
-            window.requestAnimationFrame(() => {
-                const jsonDisplay = document.getElementById('jsonDisplay');
-                jsonDisplay.textContent = json;
-                document.getElementById('jsonModal').classList.add('active');
-            });
-        }
-
-        function closeModal() {
-            window.requestAnimationFrame(() => {
-                document.getElementById('jsonModal').classList.remove('active');
-            });
-        }
-
-        function copyJSON() {
-            const jsonText = document.getElementById('jsonDisplay').textContent;
-            navigator.clipboard.writeText(jsonText).then(() => {
-                alert('JSON copiado al portapapeles. Ahora pégalo en blogs.json.');
-            });
-        }
-
-        // Initialize
-        initQuill();
-        fetchBlogs();
-
-        // Dark Mode support
-        const darkModeBtn = document.getElementById('darkModeToggle');
-        if (darkModeBtn) {
-            const sunIcon = darkModeBtn.querySelector('.sun-icon');
-            const moonIcon = darkModeBtn.querySelector('.moon-icon');
-            const headerLogo = document.querySelector('.header__logo-img');
-
-            const updateIcons = (isDark) => {
-                window.requestAnimationFrame(() => {
-                    if (isDark) {
-                        sunIcon.style.display = 'none';
-                        moonIcon.style.display = 'block';
-                        if (headerLogo) headerLogo.src = 'logotipo-blanco.svg';
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    err.style.display = 'none';
+                    const res = await sys.auth.verifyPassword(pass.value);
+                    if (res.ok) {
+                        renderAuthenticatedPanel();
+                    } else if (res.locked) {
+                        err.textContent = `Demasiados intentos fallidos. Espera ${res.remainingSeconds} segundos.`;
+                        err.style.display = 'block';
+                        pass.value = '';
                     } else {
-                        sunIcon.style.display = 'block';
-                        moonIcon.style.display = 'none';
-                        if (headerLogo) headerLogo.src = 'isotipo.svg';
+                        err.textContent = `Clave incorrecta. Intentos restantes: ${res.attemptsLeft}.`;
+                        err.style.display = 'block';
+                        pass.select();
                     }
                 });
             };
 
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                window.requestAnimationFrame(() => {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    updateIcons(true);
-                });
-            }
+            const renderAuthenticatedPanel = () => {
+                if (!sys.auth.isAuthenticated()) {
+                    renderGate();
+                    return;
+                }
+                document.title = 'Gestión de Blog | Psicoaderian Jesús Godoy';
+                const blogs = sys.store.getAll();
+                const esc = sys.utils.escapeHtml;
 
-            darkModeBtn.addEventListener('click', () => {
-                const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                window.requestAnimationFrame(() => {
-                    document.documentElement.setAttribute('data-theme', theme);
-                    localStorage.setItem('theme', theme);
-                    updateIcons(theme === 'dark');
+                root.innerHTML = `
+                    <section class="vault-panel">
+                        <div class="vault-header">
+                            <div>
+                                <h1 style="font-size:1.45rem; margin-bottom:0.2rem;">Gestión Privada del Blog</h1>
+                                <small style="color:var(--color-texto-claro);">Sincronizado con el editor integrado en blogs.html</small>
+                            </div>
+                            <div class="vault-item__actions">
+                                <a href="blogs.html" class="btn btn--primary">Abrir editor en blogs.html</a>
+                                <button type="button" class="btn" id="vaultNewBtn">+ Nuevo Artículo</button>
+                                <button type="button" class="btn" id="vaultExportBtn">Exportar blogs.json</button>
+                                <button type="button" class="btn" id="vaultLogoutBtn">Cerrar sesión</button>
+                            </div>
+                        </div>
+                        <div class="vault-list" id="vaultList">
+                            ${blogs.length === 0 ? '<p>No hay artículos publicados.</p>' : blogs.map(b => `
+                                <article class="vault-item">
+                                    <div>
+                                        <h3>${esc(b.title)}</h3>
+                                        <small>${esc(b.category)} • ${esc(sys.utils.formatBlogDate(b.date))} • ${sys.utils.estimateReadingTime(b.content)} min</small>
+                                    </div>
+                                    <div class="vault-item__actions">
+                                        <a href="blog-post.html?id=${encodeURIComponent(b.id)}" class="btn">Ver</a>
+                                        <button type="button" class="btn btn--primary" data-edit="${esc(b.id)}">Editar</button>
+                                        <button type="button" class="btn" style="background:#dc2626;color:#fff;" data-del="${esc(b.id)}" data-title="${esc(b.title)}">Eliminar</button>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+
+                document.getElementById('vaultNewBtn').addEventListener('click', () => {
+                    sys.ui.openEditorModal(null);
                 });
+                document.getElementById('vaultExportBtn').addEventListener('click', () => {
+                    sys.ui.openExportModal();
+                });
+                document.getElementById('vaultLogoutBtn').addEventListener('click', () => {
+                    sys.ui.deactivateEditorMode();
+                    renderGate();
+                });
+
+                root.querySelectorAll('[data-edit]').forEach(btn => {
+                    btn.addEventListener('click', () => sys.ui.openEditorModal(btn.dataset.edit));
+                });
+                root.querySelectorAll('[data-del]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        sys.ui.confirmDelete(btn.dataset.del, btn.dataset.title, false);
+                        renderAuthenticatedPanel();
+                    });
+                });
+            };
+
+            document.addEventListener('psico:blogs-changed', () => {
+                if (sys.auth.isAuthenticated()) renderAuthenticatedPanel();
             });
-        }
+
+            if (sys.auth.isAuthenticated()) {
+                renderAuthenticatedPanel();
+            } else {
+                renderGate();
+            }
+        });
     </script>
 </body>
 </html>
