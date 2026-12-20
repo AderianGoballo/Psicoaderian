@@ -50,12 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (sunIcon) sunIcon.style.display = isDark ? 'none' : 'block';
         if (moonIcon) moonIcon.style.display = isDark ? 'block' : 'none';
         if (headerLogo) headerLogo.src = isDark ? 'logotipo-blanco.svg' : 'isotipo.svg';
-
-        allImages.forEach(img => {
-            const src = img.getAttribute('src');
-            if (src && (src.includes('logo.svg') || src.includes('logotipo-blanco.svg'))) {
-                img.src = isDark ? 'logotipo-blanco.svg' : 'logo.svg';
-            }
+        document.querySelectorAll('.footer__logo-img').forEach(img => {
+            img.src = 'logotipo-blanco.svg';
         });
 
         if (heroCarousel) {
@@ -194,11 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (sunIcon) sunIcon.style.display = isD ? 'none' : 'block';
                 if (moonIcon) moonIcon.style.display = isD ? 'block' : 'none';
                 if (headerLogo) headerLogo.src = isD ? 'logotipo-blanco.svg' : 'isotipo.svg';
-                allImages.forEach(img => {
-                    const s = img.getAttribute('src');
-                    if (s && (s.includes('logo.svg') || s.includes('logotipo-blanco.svg'))) {
-                        img.src = isD ? 'logotipo-blanco.svg' : 'logo.svg';
-                    }
+                document.querySelectorAll('.footer__logo-img').forEach(img => {
+                    img.src = 'logotipo-blanco.svg';
                 });
             });
         });
